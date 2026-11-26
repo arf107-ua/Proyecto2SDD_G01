@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Search Book">
+  <Entity>ent1</Entity>
+  <Query entity="ent1">
+    <Input id="p0" param="enu1.att60" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Book a_book
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld1" name="ISBN" type="string" localized="false" attributeId="att8"></Field>
+    <Field id="fld14" name="title" type="string" localized="false" attributeId="att10"></Field>
+    <Field id="fld9" name="author" type="string" localized="false" attributeId="att17"></Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu1" linkId="ln4" action="validate"/>
+    <wr:ValidationLink elementId="enu1" linkId="ln5" action="validate"/>
+  </wr:Validation>
+</Descriptor>

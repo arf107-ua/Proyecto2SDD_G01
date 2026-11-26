@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+  <session-factory>
+    <property name="webratio.database.id">db5</property>
+    <!-- Database connection settings -->
+    <property name="connection.driver_class">org.apache.derby.jdbc.ClientDriver</property>
+    <property name="connection.url">jdbc:derby://localhost:50124/BookStoreDB;create=true</property>
+    <property name="connection.username">manager</property>
+    <property name="connection.password">bWFuYWdlcg==</property>
+    <property name="webratio.connection.cryptedPassword">true</property>
+    <!-- JDBC connection pool (use the built-in) -->
+    <property name="connection.pool_size">15</property>
+    <property name="connection.provider_class">com.webratio.rtx.hibernate.DBCPConnectionProvider</property>
+    <!-- LOB persisters -->
+    <property name="webratio.lob.blobPersister">com.webratio.rtx.lob.JDBCBlobPersister</property>
+    <property name="webratio.format_number">rtrim(cast(?1 as char(50)))</property>
+    <property name="webratio.format_date">?1</property>
+    <property name="webratio.format_time">?1</property>
+    <property name="webratio.format_timestamp">?1</property>
+    <property name="webratio.interval_to_seconds">{fn TIMESTAMPDIFF(SQL_TSI_SECOND, ?1, ?2)}</property>
+    <property name="webratio.extract_time">?1</property>
+    <!-- SQL dialect -->
+    <property name="dialect">org.hibernate.dialect.DerbyDialect</property>
+    <!-- Enable Hibernate's automatic session context management -->
+    <property name="current_session_context_class">thread</property>
+    <!-- Disable the second-level cache  -->
+    <property name="cache.provider_class">org.hibernate.cache.NoCacheProvider</property>
+    <!-- Echo all executed SQL to stdout -->
+    <property name="show_sql">false</property>
+    <property name="format_sql">true</property>
+    <property name="derby.system.home">/Users/jaimegomez/Documents/proyectos WR/.metadata/.plugins/com.webratio.commons.db/derby</property>
+    <mapping resource="com/webratio/webapp/User.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Group.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Module.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Book.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Author.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Category.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/EditorialReview.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Comment.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/Order.hbm.xml"/>
+    <mapping resource="com/webratio/webapp/OrderItem.hbm.xml"/>
+  </session-factory>
+</hibernate-configuration>

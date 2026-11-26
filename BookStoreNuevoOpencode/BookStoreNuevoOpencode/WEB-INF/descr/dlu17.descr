@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.DeleteUnitService" name="Delete Editorial Review">
+  <Entity>ent9</Entity>
+  <CascadeDeleteRoles/>
+  <FetchMode keyCondition="kcond49">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Editorial Review</ModelName>
+    <ParentContainer>hym52</ParentContainer>
+    <ParentModule>hym52</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="dlu17">kcond49.att33</OperationParam>
+      <Params>pwu16.block|pwu16.sortCriteria|mc|sp|pwu16.newSortAttribute|cmplink|link|rcond29.att60|smc</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln241</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

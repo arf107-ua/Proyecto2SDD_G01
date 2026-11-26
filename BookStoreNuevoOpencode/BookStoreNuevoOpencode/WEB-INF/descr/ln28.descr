@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu7</Target>
+  <Secure>false</Secure>
+  <Source>pwu13</Source>
+  <SourcePage>page42</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>acond27|acond28|pwu13.newSortAttribute|pwu13.sortCriteria</Params>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="miu7.icp179" sourceUnit="pwu13" sourceParam="data[].att45"/>
+  </ContextPropagations>
+  <PageActions>
+    <Close pages=""/>
+    <Open page="shell:miu7"/>
+    <WindowConfiguration title="Order Details" width="800" height="600" resizable="false" autoResizing="false" closable="true" maximizable="false" minimizable="false" draggable="true" modal="false" className="" showEffect="fade" hideEffect="fade"/>
+  </PageActions>
+</Descriptor>

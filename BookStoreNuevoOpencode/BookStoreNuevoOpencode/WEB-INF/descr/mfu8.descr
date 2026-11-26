@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Book">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent1</Entity>
+  <ModifiedAttributes>att14</ModifiedAttributes>
+  <ModifiedRoles/>
+  <FetchMode keyCondition="kcond16">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Book</ModelName>
+    <ParentContainer>opg10</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu8">kcond16.att60</OperationParam>
+      <OperationParam unit="mfu8">mfu8.att14</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln97</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

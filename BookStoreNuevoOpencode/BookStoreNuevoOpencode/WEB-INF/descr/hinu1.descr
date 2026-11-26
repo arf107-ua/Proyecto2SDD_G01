@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.HierarchicalIndexUnitService" name="Categories">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Level id="hinu1">
+    <Parent/>
+    <Results maxResults="" blockFactor="20" blockWindow="2"/>
+    <ChildLevels/>
+    <Entity>ent6</Entity>
+    <Query entity="ent6">
+      <Output id="att62" name="oid" index="0"/>
+      <Output id="att19" name="category" index="1"/>
+      <HQL>select a_category.oid, a_category.category from Category a_category order by $$SORT_CRITERIA$$</HQL>
+    </Query>
+    <SortAttributes>
+      <Attribute id="att19" dynamic="true" order="asc">a_category.category</Attribute>
+      <Attribute id="att19" dynamic="false" order="asc">a_category.category</Attribute>
+    </SortAttributes>
+  </Level>
+</Descriptor>

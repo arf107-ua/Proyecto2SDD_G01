@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Highlighted Books">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="" blockWindow=""/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent1">
+    <Input id="p0" param="acond1" type="boolean" implied="false" expandStyle="in" value="true" attribute="att23"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att10" name="title" index="1"/>
+    <HQL>select a_book.oid, a_book.title from Book a_book
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.highlighted in(?)}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att10" dynamic="true" order="asc">a_book.title</Attribute>
+    <Attribute id="att10" dynamic="false" order="asc">a_book.title</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu7" linkId="ln67" action="validate"/>
+    <wr:Condition elementId="pwu7">cexpr3</wr:Condition>
+  </wr:Validation>
+</Descriptor>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Category Key">icp135</Parameter>
+  <Parameter name="Category's #Books">icp136</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>hym43</ParentContainer>
+    <ParentModule>hym43</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu53">icp135</OperationParam>
+      <OperationParam unit="icu53">icp136</OperationParam>
+      <Params>kcond37.att62|mc|sfld12_output|kcond11.att62|enu17.att62|sfld12_label|switch6.switch|rcond23.att62</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln208</Link>
+      <Link resultCode="success" transport="true">ln228</Link>
+      <Link resultCode="error" transport="true">ln228</Link>
+      <Link resultCode="success" transport="true">ln229</Link>
+      <Link resultCode="error" transport="true">ln229</Link>
+      <Link resultCode="success" transport="true">ln230</Link>
+      <Link resultCode="error" transport="true">ln230</Link>
+      <Link resultCode="success" transport="true">ln231</Link>
+      <Link resultCode="error" transport="true">ln231</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

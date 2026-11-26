@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.User" table="`USER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="username" column="`USERNAME`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="password" column="`PASSWORD`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="email" column="`EMAIL`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="firstName" column="`FIRST_NAME`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="lastName" column="`LAST_NAME`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="gender" column="`GENDER`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="birthdate" column="`BIRTHDATE`" type="java.sql.Date" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="shippingAddress" column="`SHIPPING_ADDRESS`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <set name="userToGroup" table="`USER_GROUP`" schema="APP" inverse="false" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`USER_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Group" not-found="exception" embed-xml="true" unique="false">
+        <column name="`GROUP_OID`"/>
+      </many-to-many>
+    </set>
+    <many-to-one name="userToDefaultGroup" class="com.webratio.webapp.Group" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`GROUP_OID`"/>
+    </many-to-one>
+    <set name="userToOrder" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`USER_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.Order" not-found="exception" embed-xml="true"/>
+    </set>
+  </class>
+  <!-- mapping for relationship 'UserToGroup[User2Group]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_User_to_userToGroup" table="`USER_GROUP`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`USER_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`GROUP_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'UserToDefault Group[User2DefaultGroup]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_User_to_userToDefaultGroup" table="`USER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`GROUP_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'UserToOrder[rel28]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_User_to_userToOrder" table="`ORDER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`USER_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

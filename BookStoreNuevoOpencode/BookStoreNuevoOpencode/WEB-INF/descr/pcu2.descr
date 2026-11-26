@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.controlflow.rtx.ParameterCollectorUnitService" name="Collect Comment Information">
+  <Parameter value="">pcp5</Parameter>
+  <Parameter value="">pcp6</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Collect Comment Information</ModelName>
+    <ParentContainer>opg12</ParentContainer>
+    <ParentModule>hym56</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="pcu2">pcp5</OperationParam>
+      <OperationParam unit="pcu2">pcp6</OperationParam>
+      <Params>cru8.att50|mc|sp|cmplink|link|cru8.entityBeans|smc|fld28_slot|cru8.rel22.att60</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln109</Link>
+      <Link resultCode="error">kln21</Link>
+      <Link resultCode="success" transport="true">ln123</Link>
+      <Link resultCode="error" transport="true">ln123</Link>
+      <Link resultCode="error.opg12">kln21</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

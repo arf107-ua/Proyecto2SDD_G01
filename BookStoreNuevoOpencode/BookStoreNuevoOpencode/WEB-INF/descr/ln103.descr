@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>lgu3</Target>
+  <Secure>false</Secure>
+  <Source>enu4</Source>
+  <SourcePage>mpage3</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="lgu3.username" sourceUnit="enu4" sourceParam="fld31"/>
+    <ContextPropagation targetParam="lgu3.password" sourceUnit="enu4" sourceParam="fld32"/>
+  </ContextPropagations>
+</Descriptor>

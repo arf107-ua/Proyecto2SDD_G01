@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Save Cart">
+  <Module operation="false" singleLayout="false">hym55</Module>
+  <InputCollectorId>icu70</InputCollectorId>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Save Cart</ModelName>
+    <ParentContainer>hym1</ParentContainer>
+    <ParentModule>hym1</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>pwu10.sortCriteria|mc|sp|pwu10.newSortAttribute|cmplink|link|mssu4.shownMessages|kcond8.att45|var11|smc</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln60</Link>
+      <Link resultCode="success" transport="true">ln72</Link>
+      <Link resultCode="error" transport="true">ln72</Link>
+      <Link resultCode="success" transport="true">ln78</Link>
+      <Link resultCode="error" transport="true">ln78</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

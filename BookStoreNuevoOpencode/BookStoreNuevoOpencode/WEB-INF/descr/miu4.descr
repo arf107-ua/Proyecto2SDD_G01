@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Edit Parent">
+  <Module operation="false" singleLayout="false">hym42</Module>
+  <InputCollectorId>icu51</InputCollectorId>
+  <InputParameter>icp133</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Edit Parent</ModelName>
+    <ParentContainer>area5</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area5</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu4">miu4.icp133</OperationParam>
+      <Params>enu3.att60|mssu45.shownMessages|sp|pwu15.sortCriteria|link|pwu15.newSortAttribute|fld17_slot|cmplink|acond33|fld24_slot|fld16_slot|acond32|fld30_slot|pwu15.block|smc|acond34</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln3</Link>
+    </OutgoingLinks>
+    <Ajax>true</Ajax>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

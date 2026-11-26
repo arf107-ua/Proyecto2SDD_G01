@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="User's Cart">
+  <Module operation="false" singleLayout="false">hym1</Module>
+  <InputCollectorId>icu1</InputCollectorId>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>User's Cart</ModelName>
+    <ParentContainer>area6</ParentContainer>
+    <MasterPage ignore="false">mpage3</MasterPage>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>kcond4.att60|pwu8.block|link|hinu1.current.att62|var6|rcond15.att60|miu11.icp3|pwu8.sortCriteria|hinu1.newSortAttribute|cmplink|rcond5.att62|pwu8.newSortAttribute|var10|pwu5.sortCriteria|pwu7.newSortAttribute|enu12.att60|sp|pwu6.sortCriteria|pwu5.block|rcond6.att60|pwu7.sortCriteria|hinu1.block|sfld4_presel|pwu5.newSortAttribute|pwu6.newSortAttribute|pwu6.block|hinu1.sortCriteria|smc|mssu1.shownMessages</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success.okcu3">oln11</Link>
+      <Link resultCode="success.okcu2">oln4</Link>
+    </OutgoingLinks>
+    <Ajax>true</Ajax>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

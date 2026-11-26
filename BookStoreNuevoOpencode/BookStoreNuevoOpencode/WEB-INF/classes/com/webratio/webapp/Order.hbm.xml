@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.Order" table="`ORDER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="date" column="`DATE`" type="java.sql.Timestamp" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="status" column="`STATUS`" type="java.lang.Boolean" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <many-to-one name="orderToUser" class="com.webratio.webapp.User" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`USER_OID`"/>
+    </many-to-one>
+    <set name="orderToOrderItem" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`ORDER_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.OrderItem" not-found="exception" embed-xml="true"/>
+    </set>
+    <many-to-one name="totalAmountBean" class="com.webratio.webapp.Order_TotalAmountBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <many-to-one name="fullNameBean" class="com.webratio.webapp.Order_FullNameBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+  </class>
+  <!-- mapping for derived attribute 'total amount[att47]' -->
+  <class name="com.webratio.webapp.Order_TotalAmountBean" table="`ORDER_TOTAL_AMOUNT_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for derived attribute 'full name[att7]' -->
+  <class name="com.webratio.webapp.Order_FullNameBean" table="`ORDER_FULL_NAME_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.String" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'OrderToUser[rel27]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Order_to_orderToUser" table="`ORDER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`USER_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'OrderToOrder Item[role6]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Order_to_orderToOrderItem" table="`ORDER_ITEM`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`ORDER_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

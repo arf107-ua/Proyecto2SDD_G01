@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Book">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent1</Entity>
+  <ModifiedAttributes>att14|att17|att11|att37|att10|att23|att36|att39|att9|att12|att38|att8|att40</ModifiedAttributes>
+  <ModifiedRoles>rel31|rel13|rel8|rel14|role8|rel21|rel19</ModifiedRoles>
+  <FetchMode>ENTITY</FetchMode>
+  <Query entity="ent1">
+    <Input id="p0" param="kcond58.att60" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Book a_book
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Book</ModelName>
+    <ParentContainer>area3</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area3</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu25">mfu25.entityBeans</OperationParam>
+      <OperationParam unit="mfu25">kcond58.att60</OperationParam>
+      <Params>sp|enu16.att60|link|acond5|pwu3.block|mssu46.shownMessages|acond7|var14|pwu3.sortCriteria|cmplink|pwu3.newSortAttribute|pwu3.current.att60|smc|acond26</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln286</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

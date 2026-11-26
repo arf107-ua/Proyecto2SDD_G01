@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Similar Categories">
+  <MaxResults/>
+  <Query entity="ent6">
+    <Input id="p0" param="kcond23.att62" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att62" name="oid" index="0"/>
+    <Output id="att19" name="category" index="1"/>
+    <HQL>select a_category.oid, a_category.category from Category a_category
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_category.oid not in(?)}))</Where>
+    </HQL>
+  </Query>
+</Descriptor>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="List Categories">
+  <UseFirstRowAsDefaultCurrent>true</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="" blockWindow=""/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent6">
+    <Output id="att62" name="oid" index="0"/>
+    <Output id="att13" name="books" index="1"/>
+    <Output id="att19" name="category" index="2"/>
+    <Output id="rel10_att62" name="subCategoryToCategory_oid" index="3" useId="true"/>
+    <HQL>select a_category.oid, d_books.value, a_category.category, a_category.subCategoryToCategory.oid from Category a_category left join a_category.booksBean d_books order by $$SORT_CRITERIA$$</HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att19" dynamic="true" order="asc">a_category.category</Attribute>
+    <Attribute id="att19" dynamic="false" order="asc">a_category.category</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu4" linkId="ln10" action="validate"/>
+    <wr:ValidationLink elementId="pwu4" linkId="ln22" action="validate"/>
+    <wr:ValidationLink elementId="pwu4" linkId="ln77" action="validate"/>
+  </wr:Validation>
+</Descriptor>

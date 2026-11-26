@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Category Key">icp10</Parameter>
+  <Parameter name="Category Object">icp11</Parameter>
+  <Parameter name="Parent Category Key">icp12</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>opm3</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu4">icp10</OperationParam>
+      <OperationParam unit="icu4">icp11</OperationParam>
+      <OperationParam unit="icu4">icp12</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln27</Link>
+      <Link resultCode="success" transport="true">ln9</Link>
+      <Link resultCode="error" transport="true">ln9</Link>
+      <Link resultCode="success" transport="true">ln30</Link>
+      <Link resultCode="error" transport="true">ln30</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

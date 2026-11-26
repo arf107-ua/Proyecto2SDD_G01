@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="User Information">
+  <Entity>User</Entity>
+  <Query entity="User">
+    <Input id="p0" param="enu20.userOID" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from User a_user
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_user.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld44" name="username" type="string" localized="false" attributeId="userName"></Field>
+    <Field id="fld45" name="password" type="password" localized="false" attributeId="password"></Field>
+    <Field id="fld46" name="email" type="string" localized="false" attributeId="email"></Field>
+    <Field id="fld47" name="first name" type="string" localized="false" attributeId="att2"></Field>
+    <Field id="fld48" name="last name" type="string" localized="false" attributeId="att3"></Field>
+    <Field id="fld60" name="birth date" type="date" localized="true" attributeId="att5"></Field>
+    <Field id="fld61" name="shipping address" type="string" localized="false" attributeId="att18"></Field>
+    <Field id="fld62" name="confirm password" type="password" localized="false"></Field>
+    <Field id="fld63" name="captcha" type="string" localized="false"></Field>
+    <SelectionField id="sfld13" name="gender" type="string" localized="false" value="" splitOutput="" attributeId="att4">
+      <Slot id="slot2" label="true" output="true" value="Male|Female"/>
+    </SelectionField>
+    <MultiSelectionField id="msfld1" name="terms and conditions" type="string" localized="false" value="" splitOutput="">
+      <Slot id="slot1" label="true" output="true" value="Accept Terms and Conditions"/>
+    </MultiSelectionField>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu20" linkId="ln126" action="validate"/>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld44" id="mnd3" name="Mandatory UserName" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld45" id="mnd11" name="Mandatory password" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld46" id="mnd13" name="Mandatory e-mail" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <EMailValidationRule service="com.webratio.units.validation.EMailValidationRuleService" elementId="fld46" id="email1" name="email validation" customErrorMessage="true"/>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld47" id="mnd15" name="Mandatory name" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld48" id="mnd16" name="Mandatory Last name" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld60" id="mnd17" name="Mandatory Birthdate" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld61" id="mnd1" name="Mandatory shipping address" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <CompareValidationRule service="com.webratio.units.validation.CompareValidationRuleService" elementId="fld62" id="cmp1" name="Require Same Password" customErrorMessage="true">
+      <Predicate>eq</Predicate>
+      <IgnoreCase>false</IgnoreCase>
+      <ValueField>fld45</ValueField>
+    </CompareValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld62" id="mnd18" name="Mandatory password" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <CaptchaValidationRule service="com.webratio.units.validation.CaptchaValidationRuleService" elementId="fld63" id="captcha1" name="Captcha validation" customErrorMessage="true">
+      <Config ignoreCase="true"/>
+    </CaptchaValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="msfld1" id="mnd19" name="Mandatory terms and conditions" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="sfld13" id="mnd2" name="Mandatory Field" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

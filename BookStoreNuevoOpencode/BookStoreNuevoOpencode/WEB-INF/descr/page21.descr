@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Book Details">
+  <ParentContainer>area6</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage>mpage3</MasterPage>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations knownEffects="#pr#">
+    <Navigation name="0" nonContextual="true" interPage="always" links="page21"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page21.link"/>
+    <Navigation name="2" links="page21.auto-link"/>
+    <Navigation name="3" links="page21.auto-link" selectiveRefresh="true"/>
+    <Navigation name="4" links="ln52|validation-failed"/>
+    <Navigation name="5" links="ln52|validation-failed" selectiveRefresh="true"/>
+    <Navigation name="6" links="ln12|impl" postPropagatedLink="ln12"/>
+    <Navigation name="7" links="ln12|impl" selectiveRefresh="true" postPropagatedLink="ln12"/>
+    <Navigation name="8" links="ln12|oln116" effects="#pr#"/>
+    <Navigation name="9" links="ln12|oln116" selectiveRefresh="true" effects="#pr#"/>
+    <Navigation name="10" links="ln15|ln51|oln29"/>
+    <Navigation name="11" links="ln15|ln51|oln29" selectiveRefresh="true"/>
+    <Navigation name="12" links="ln38|impl" postPropagatedLink="ln38"/>
+    <Navigation name="13" links="ln38|impl" selectiveRefresh="true" postPropagatedLink="ln38"/>
+    <Navigation name="14" links="ln38|oln24"/>
+    <Navigation name="15" links="ln38|oln24" selectiveRefresh="true"/>
+    <Navigation name="16" links="ln43|kln22"/>
+    <Navigation name="17" links="ln43|kln22" selectiveRefresh="true"/>
+    <Navigation name="18" links="ln43|oln10"/>
+    <Navigation name="19" links="ln43|oln10" selectiveRefresh="true"/>
+    <Navigation name="20" links="ln47|impl" postPropagatedLink="ln47"/>
+    <Navigation name="21" links="ln47|impl" selectiveRefresh="true" postPropagatedLink="ln47"/>
+    <Navigation name="22" interPage="always" links="ln51|oln29"/>
+    <Navigation name="23" links="ln52|impl" postPropagatedLink="ln52"/>
+    <Navigation name="24" links="ln52|impl" selectiveRefresh="true" postPropagatedLink="ln52"/>
+    <Navigation name="25" links="ln52|oln31"/>
+    <Navigation name="26" links="ln52|oln31" selectiveRefresh="true"/>
+    <Navigation name="27" interPage="always" links="ln64"/>
+    <Navigation name="28" interPage="always" links="ln67"/>
+    <Navigation name="29" interPage="always" links="ln68"/>
+    <Navigation name="30" interPage="always" links="miu10.enter|kln22"/>
+    <Navigation name="31" interPage="always" links="miu10.enter|oln10"/>
+    <Navigation name="32" interPage="always" links="miu15.enter|oln116" effects="#pr#"/>
+    <Navigation name="33" interPage="always" links="miu8.enter|oln24"/>
+    <Navigation name="34" links="pwu5Block"/>
+    <Navigation name="35" links="pwu5Block" selectiveRefresh="true"/>
+    <Navigation name="36" links="pwu5First"/>
+    <Navigation name="37" links="pwu5First" selectiveRefresh="true"/>
+    <Navigation name="38" links="pwu5Last"/>
+    <Navigation name="39" links="pwu5Last" selectiveRefresh="true"/>
+    <Navigation name="40" links="pwu5Next"/>
+    <Navigation name="41" links="pwu5Next" selectiveRefresh="true"/>
+    <Navigation name="42" links="pwu5Previous"/>
+    <Navigation name="43" links="pwu5Previous" selectiveRefresh="true"/>
+    <Navigation name="44" links="pwu5att50"/>
+    <Navigation name="45" links="pwu5att50" selectiveRefresh="true"/>
+    <Navigation name="46" links="pwu6Block"/>
+    <Navigation name="47" links="pwu6Block" selectiveRefresh="true"/>
+    <Navigation name="48" links="pwu6First"/>
+    <Navigation name="49" links="pwu6First" selectiveRefresh="true"/>
+    <Navigation name="50" links="pwu6Last"/>
+    <Navigation name="51" links="pwu6Last" selectiveRefresh="true"/>
+    <Navigation name="52" links="pwu6Next"/>
+    <Navigation name="53" links="pwu6Next" selectiveRefresh="true"/>
+    <Navigation name="54" links="pwu6Previous"/>
+    <Navigation name="55" links="pwu6Previous" selectiveRefresh="true"/>
+    <Navigation name="56" links="pwu6att24"/>
+    <Navigation name="57" links="pwu6att24" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="48|56|46|52|54|50" futile="" renewed="rcond15.att60"/>
+    <UselessPreserve navs="44|42|40|36|34|38" futile="" renewed="rcond6.att60"/>
+    <UselessPreserve navs="2|20|10|6|4|23|18|16|25|26|14|12" effects="-" futile=""/>
+    <UselessPreserve navs="20|10|6|4|23|18|16|25|26|14|12" effects="#pr#" futile=""/>
+    <UselessPreserve navs="21|3|7|5|24|13" effects="-" futile="kcond4.att60|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|mssu1.shownMessages|pwu5.sortCriteria"/>
+    <UselessPreserve navs="21|7|5|24|13" effects="#pr#" futile="kcond4.att60|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|mssu1.shownMessages|pwu5.sortCriteria"/>
+    <UselessPreserve navs="49|57|47|55|51|53" futile="kcond4.att60|pwu5.newSortAttribute|mssu1.shownMessages|pwu5.sortCriteria"/>
+    <UselessPreserve navs="45|43|41|35|39|37" futile="kcond4.att60|pwu6.newSortAttribute|pwu6.sortCriteria|mssu1.shownMessages"/>
+    <UselessPreserve navs="15|11" futile="mssu1.shownMessages"/>
+    <UselessPreserve navs="19|17" futile="kcond4.att60|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria"/>
+    <UselessPreserve navs="9|8" effects="-" futile="pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria"/>
+    <UselessPreserve navs="3|2|9|8" effects="#pr#" futile="pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria"/>
+  </UselessPreserves>
+  <LinkSequence>ln2|ln3|ln7|ln8</LinkSequence>
+  <UnitComputations>
+    <UnitComputation unit="dau3">
+      <NavigationCondition selectiveRefresh="true" navs="3|15|9|26|11" effects="#pr#"/>
+      <NavigationCondition selectiveRefresh="true" navs="15|9|26|11" effects="-"/>
+    </UnitComputation>
+    <UnitComputation unit="pwu5" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="45|43|41|35|15|9|26|39|11|37" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|45|43|41|35|15|9|26|39|11|37" effects="#pr#"/>
+      <RefreshFormAll navs="10|22|33|25|14|27|28|29" inputs="rcond6.att60"/>
+      <RefreshForm selectiveRefresh="true" navs="15|26|11" inputs="rcond6.att60"/>
+      <RefreshFormAll navs="20|1|0|30|6|32|31|23|18|8|16|12"/>
+      <RefreshFormAll selectiveRefresh="true" navs="9"/>
+      <RefreshForm selectiveRefresh="true" navs="43|41|35|39|37" inputs="pwu5.block"/>
+      <RefreshForm navs="42|40|36|34|38" inputs="pwu5.block"/>
+      <RefreshForm selectiveRefresh="true" navs="45" inputs="pwu5.newSortAttribute|pwu5.sortCriteria"/>
+      <RefreshForm navs="44" inputs="pwu5.newSortAttribute|pwu5.sortCriteria"/>
+    </UnitComputation>
+    <UnitComputation unit="enu12" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="5|15|9|26|11" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|5|15|9|26|11" effects="#pr#"/>
+      <RefreshFormAll navs="10|22|33|25|14|27|28|29" inputs="sfld4_presel|enu12.att60"/>
+      <RefreshForm selectiveRefresh="true" navs="15|26|11" inputs="sfld4_presel|enu12.att60"/>
+      <RefreshFormAll navs="20|1|0|30|6|32|31|23|18|8|16|12"/>
+      <RefreshFormAll selectiveRefresh="true" navs="9"/>
+    </UnitComputation>
+    <UnitComputation unit="gctu7">
+      <NavigationCondition selectiveRefresh="true" navs="9" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|9" effects="#pr#"/>
+    </UnitComputation>
+    <UnitComputation unit="pwu6" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="49|3|57|47|55|51|53|15|9|26|11" effects="#pr#"/>
+      <NavigationCondition selectiveRefresh="true" navs="49|57|47|55|51|53|15|9|26|11" effects="-"/>
+      <RefreshFormAll navs="10|22|33|25|14|27|28|29" inputs="rcond15.att60"/>
+      <RefreshForm selectiveRefresh="true" navs="15|26|11" inputs="rcond15.att60"/>
+      <RefreshFormAll navs="20|1|0|30|6|32|31|23|18|8|16|12"/>
+      <RefreshFormAll selectiveRefresh="true" navs="9"/>
+      <RefreshForm selectiveRefresh="true" navs="57" inputs="pwu6.sortCriteria|pwu6.newSortAttribute"/>
+      <RefreshForm navs="56" inputs="pwu6.sortCriteria|pwu6.newSortAttribute"/>
+      <RefreshForm selectiveRefresh="true" navs="49|47|55|51|53" inputs="pwu6.block"/>
+      <RefreshForm navs="48|46|52|54|50" inputs="pwu6.block"/>
+    </UnitComputation>
+    <UnitComputation unit="mssu1">
+      <NavigationCondition selectiveRefresh="true" navs="19|17|9|26" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|19|17|9|26" effects="#pr#"/>
+    </UnitComputation>
+    <UnitComputation unit="seu13">
+      <NavigationCondition selectiveRefresh="true" navs="9" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|9" effects="#pr#"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln12</ManualLink>
+    <ManualLink>ln15</ManualLink>
+    <ManualLink>ln43</ManualLink>
+    <ManualLink>pwu5att50</ManualLink>
+    <ManualLink>pwu5First</ManualLink>
+    <ManualLink>pwu5Previous</ManualLink>
+    <ManualLink>pwu5Next</ManualLink>
+    <ManualLink>pwu5Last</ManualLink>
+    <ManualLink>pwu5Block</ManualLink>
+    <ManualLink>ln52</ManualLink>
+    <ManualLink>ln47</ManualLink>
+    <ManualLink>ln38</ManualLink>
+    <ManualLink>pwu6att24</ManualLink>
+    <ManualLink>pwu6First</ManualLink>
+    <ManualLink>pwu6Previous</ManualLink>
+    <ManualLink>pwu6Next</ManualLink>
+    <ManualLink>pwu6Last</ManualLink>
+    <ManualLink>pwu6Block</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables>
+    <Variable id="var1" name="cartvisibility" type="integer" unitId="seu13" parameter="dataSize" value="0">
+      <NavigationCondition selectiveRefresh="true" navs="9" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|9" effects="#pr#"/>
+    </Variable>
+  </Variables>
+  <Conditions>
+    <Condition id="cexpr6" name="seecart" variables="var1" xml:space="preserve">cartvisibility != 0</Condition>
+    <Condition id="cexpr17" name="seeloggeduserlinks" xml:space="preserve">UserCtxParam == '0'</Condition>
+  </Conditions>
+  <Layouts>
+    <Layout id="page21_grid_0">
+      <Layout id="page21_cell_0">
+        <Layout id="mssu1_0" unitId="mssu1"></Layout>
+      </Layout>
+      <Layout id="page21_cell_6">
+        <Layout id="gctu7_0" unitId="gctu7"></Layout>
+      </Layout>
+      <Layout id="page21_cell_12">
+        <Layout id="pwu6_0" unitId="pwu6"></Layout>
+      </Layout>
+      <Layout id="page21_cell_18">
+        <Layout id="enu12_0" unitId="enu12"></Layout>
+      </Layout>
+      <Layout id="page21_cell_24">
+        <Layout id="dau3_0" unitId="dau3"></Layout>
+      </Layout>
+      <Layout id="page21_cell_36">
+        <Layout id="pwu5_0" unitId="pwu5"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>kcond4.att60|mssu1.shownMessages|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria</Params>
+    </PreservedContextParams>
+    <PreservedContextParams selectiveRefresh="true">
+      <Params>kcond4.att60|mssu1.shownMessages</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Book Details</ModelName>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="dau3">kcond4.att60</PageParam>
+      <PageParam unit="pwu5">pwu5.block</PageParam>
+      <PageParam unit="pwu5">rcond6.att60</PageParam>
+      <PageParam unit="pwu5">pwu5.newSortAttribute</PageParam>
+      <PageParam unit="pwu5">pwu5.sortCriteria</PageParam>
+      <PageParam preservedByForm="true" formPreserveGroup="sfld4_presel" unit="enu12">sfld4_presel</PageParam>
+      <PageParam preservedByForm="true" unit="enu12">enu12.att60</PageParam>
+      <PageParam unit="pwu6">pwu6.sortCriteria</PageParam>
+      <PageParam unit="pwu6">rcond15.att60</PageParam>
+      <PageParam unit="pwu6">pwu6.block</PageParam>
+      <PageParam unit="pwu6">pwu6.newSortAttribute</PageParam>
+      <PageParam unit="mssu1">mssu1.shownMessages</PageParam>
+      <PageParam>hinu1.newSortAttribute</PageParam>
+      <PageParam>hinu1.sortCriteria</PageParam>
+      <PageParam>hinu1.current.att62</PageParam>
+      <PageParam>hinu1.block</PageParam>
+      <PageParam>pwu8.block</PageParam>
+      <PageParam>rcond5.att62</PageParam>
+      <PageParam>pwu8.sortCriteria</PageParam>
+      <PageParam>pwu8.newSortAttribute</PageParam>
+      <PageParam>pwu7.newSortAttribute</PageParam>
+      <PageParam>pwu7.sortCriteria</PageParam>
+      <PageParam>var6</PageParam>
+      <PageParam>var10</PageParam>
+      <PageParam>hinu3.current.att62</PageParam>
+      <PageParam>rcond8.att62</PageParam>
+      <PageParam>rcond3.att62</PageParam>
+      <PageParam>pwu11.newSortAttribute</PageParam>
+      <PageParam>pwu11.sortCriteria</PageParam>
+      <PageParam>var13</PageParam>
+      <PageParam>miu15.icp184</PageParam>
+      <PageParam>miu8.icp180</PageParam>
+      <PageParam>miu18.icp2</PageParam>
+      <PageParam>miu18.icp5</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

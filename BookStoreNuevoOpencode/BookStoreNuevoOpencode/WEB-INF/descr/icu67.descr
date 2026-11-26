@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Order Key">icp3</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>hym54</ParentContainer>
+    <ParentModule>hym54</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu67">icp3</OperationParam>
+      <Params>rcond7.att45|mc|kcond53.att45|rcond30.att45</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln255</Link>
+      <Link resultCode="success" transport="true">ln49</Link>
+      <Link resultCode="error" transport="true">ln49</Link>
+      <Link resultCode="success" transport="true">ln1</Link>
+      <Link resultCode="error" transport="true">ln1</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

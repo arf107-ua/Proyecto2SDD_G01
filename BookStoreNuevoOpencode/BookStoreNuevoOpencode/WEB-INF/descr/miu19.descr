@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Save Book">
+  <Module operation="true" singleLayout="false">opm2</Module>
+  <InputCollectorId>icu3</InputCollectorId>
+  <InputParameter>icp4</InputParameter>
+  <InputParameter>icp6</InputParameter>
+  <InputParameter>icp7</InputParameter>
+  <InputParameter>icp8</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Save Book</ModelName>
+    <ParentContainer>area5</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area5</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu19">miu19.icp4</OperationParam>
+      <OperationParam unit="miu19">miu19.icp6</OperationParam>
+      <OperationParam unit="miu19">miu19.icp7</OperationParam>
+      <OperationParam unit="miu19">miu19.icp8</OperationParam>
+      <Params>enu3.att60|mssu45.shownMessages|sp|pwu15.sortCriteria|link|pwu15.newSortAttribute|fld17_slot|cmplink|acond33|fld24_slot|acond32|fld16_slot|pwu15.block|fld30_slot|smc|acond34</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln43</Link>
+      <Link resultCode="error">kln19</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

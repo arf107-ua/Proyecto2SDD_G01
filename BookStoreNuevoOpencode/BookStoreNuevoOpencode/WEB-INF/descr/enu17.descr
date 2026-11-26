@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Category Information">
+  <Entity>ent6</Entity>
+  <Query entity="ent6">
+    <Input id="p0" param="enu17.att62" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Category a_category
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_category.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <SelectionField id="sfld12" name="Category" type="string" localized="false" value="" splitOutput="">
+      <Slot id="sfld12_label" label="true" output="false"/>
+      <Slot id="sfld12_output" label="false" output="true"/>
+    </SelectionField>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu17" linkId="ln232" action="validate"/>
+  </wr:Validation>
+</Descriptor>

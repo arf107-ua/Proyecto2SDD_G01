@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Authors">icp4</Parameter>
+  <Parameter name="Book Object">icp6</Parameter>
+  <Parameter name="Category Key">icp7</Parameter>
+  <Parameter name="Book Key">icp8</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>opm2</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu3">icp4</OperationParam>
+      <OperationParam unit="icu3">icp8</OperationParam>
+      <OperationParam unit="icu3">icp6</OperationParam>
+      <OperationParam unit="icu3">icp7</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln73</Link>
+      <Link resultCode="success" transport="true">ln81</Link>
+      <Link resultCode="error" transport="true">ln81</Link>
+      <Link resultCode="success" transport="true">ln82</Link>
+      <Link resultCode="error" transport="true">ln82</Link>
+      <Link resultCode="success" transport="true">ln83</Link>
+      <Link resultCode="error" transport="true">ln83</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

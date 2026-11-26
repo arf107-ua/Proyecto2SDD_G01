@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Registration">
+  <ParentContainer>hym53</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations knownEffects="#pr#">
+    <Navigation name="0" nonContextual="true" interPage="always" links="page70"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page70.link"/>
+    <Navigation name="2" links="page70.auto-link"/>
+    <Navigation name="3" links="page70.auto-link" selectiveRefresh="true"/>
+    <Navigation name="4" links="ln126|validation-failed"/>
+    <Navigation name="5" links="ln126|validation-failed" selectiveRefresh="true"/>
+    <Navigation name="6" interPage="always" links="icu65.enter|oln246" effects="#pr#"/>
+    <Navigation name="7" links="ln126|impl" postPropagatedLink="ln126"/>
+    <Navigation name="8" links="ln126|impl" selectiveRefresh="true" postPropagatedLink="ln126"/>
+    <Navigation name="9" links="ln126|kln18"/>
+    <Navigation name="10" links="ln126|kln18" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="4" futile="" renewed="cru9.User2Group.groupOID|cru9.User2DefaultGroup.groupOID"/>
+    <UselessPreserve navs="3|2|10|7|9" effects="#pr#" futile=""/>
+    <UselessPreserve navs="2|10|7|9" effects="-" futile=""/>
+    <UselessPreserve navs="5" futile="cru9.User2Group.groupOID|cru9.User2DefaultGroup.groupOID|mssu5.shownMessages"/>
+    <UselessPreserve navs="8" effects="#pr#" futile="mssu5.shownMessages"/>
+    <UselessPreserve navs="3|8" effects="-" futile="mssu5.shownMessages"/>
+  </UselessPreserves>
+  <LinkSequence>ln125</LinkSequence>
+  <UnitComputations>
+    <UnitComputation unit="enu20" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="10|5|8" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" effects="#pr#"/>
+      <RefreshFormAll navs="1|0|7|6"/>
+    </UnitComputation>
+    <UnitComputation unit="mssu5">
+      <NavigationCondition selectiveRefresh="true" navs="10" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|10" effects="#pr#"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln126</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page70_grid_0">
+      <Layout id="page70_cell_0">
+        <Layout id="mssu5_0" unitId="mssu5"></Layout>
+      </Layout>
+      <Layout id="page70_cell_12">
+        <Layout id="enu20_0" unitId="enu20"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>mssu5.shownMessages|mc</Params>
+    </PreservedContextParams>
+    <PreservedContextParams selectiveRefresh="true">
+      <Params>mssu5.shownMessages|mc</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Registration</ModelName>
+    <ParentModule>hym53</ParentModule>
+    <NavigationAncestors/>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="mssu5">mssu5.shownMessages</PageParam>
+      <PageParam>scu10.timein</PageParam>
+      <PageParam>cru9.entityBeans</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>mc</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

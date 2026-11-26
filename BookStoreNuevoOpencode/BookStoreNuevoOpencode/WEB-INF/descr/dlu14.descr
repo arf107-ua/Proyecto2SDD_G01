@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.DeleteUnitService" name="Delete Category">
+  <Entity>ent6</Entity>
+  <CascadeDeleteRoles/>
+  <FetchMode keyCondition="kcond37">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Category</ModelName>
+    <ParentContainer>hym43</ParentContainer>
+    <ParentModule>hym43</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="dlu14">kcond37.att62</OperationParam>
+      <Params>mc|sfld12_output|kcond11.att62|enu17.att62|sfld12_label|rcond23.att62</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln207</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

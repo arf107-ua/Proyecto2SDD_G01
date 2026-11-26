@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.session.rtx.GetUnitService" name="Get Current User">
+  <ContextParameters>UserCtxParam</ContextParameters>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Get Current User</ModelName>
+    <ParentContainer>opg6</ParentContainer>
+    <ParentModule>hym55</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>true</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>cru3.rel27.userOID|cru5.role5.att45|mc|cru3.att6|ocp6|cru3.att72|cru5.role7.att60|cru5.att31</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="error">kln11</Link>
+      <Link resultCode="success" transport="true">ln112</Link>
+      <Link resultCode="error" transport="true">ln112</Link>
+      <Link resultCode="error.opg6">kln11</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

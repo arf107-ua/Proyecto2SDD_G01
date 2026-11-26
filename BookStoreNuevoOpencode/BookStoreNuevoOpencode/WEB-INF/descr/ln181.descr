@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page42</Target>
+  <Secure>false</Secure>
+  <Source>enu22</Source>
+  <SourcePage>page42</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>acond27|acond28|pwu13.newSortAttribute|pwu13.sortCriteria</Params>
+  </PreservedContextParams>
+  <ContextPropagations></ContextPropagations>
+</Descriptor>

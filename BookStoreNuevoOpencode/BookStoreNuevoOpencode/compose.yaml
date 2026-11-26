@@ -1,0 +1,16 @@
+services:
+  bookstore:
+    build: .
+    ports:
+      - "127.0.0.1:8088:8080"
+    volumes:
+      - bookstore-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+volumes:
+  bookstore-data:

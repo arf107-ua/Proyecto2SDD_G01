@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.OperationModuleService">
+  <InputCollectorUnit name="Input" id="icu66">
+    <InputParameter id="icp186" name="Cart Item Key"/>
+    <InputParameter id="icp187" name="Operation"/>
+    <InputParameter id="icp188" name="Value"/>
+  </InputCollectorUnit>
+  <OKCollectorUnits>okcu17</OKCollectorUnits>
+  <KOCollectorUnits>kocu3</KOCollectorUnits>
+  <OperationUnits>icu66|kocu3|okcu17|scu6|dlu3|mfu6|inn7</OperationUnits>
+</Descriptor>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <filter-def name="ownerFilter">
+    <filter-param name="ownerId" type="int"/>
+  </filter-def>
+  <class name="com.webratio.webapp.cart.Cart" table="`CART`" persister="com.webratio.rtx.hibernate.LazySingleTableEntityPersister" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="org.hibernate.id.IncrementGenerator"/>
+    </id>
+    <property name="date" column="`DATE`" type="java.sql.Timestamp" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="WROWNERID" column="`WROWNERID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <set name="cartToItemCart" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`CART_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.cart.CartItem" not-found="exception" embed-xml="true"/>
+    </set>
+    <many-to-one name="totalAmountBean" class="com.webratio.webapp.cart.Cart_TotalAmountBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <filter name="ownerFilter" condition="WROWNERID = :ownerId"/>
+  </class>
+  <!-- mapping for derived attribute 'total amount[att29]' -->
+  <class name="com.webratio.webapp.cart.Cart_TotalAmountBean" table="`CART_TOTAL_AMOUNT_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'CartToItem Cart[role1]' -->
+  <class entity-name="com.webratio.webapp.cart.Rel_Cart_to_cartToItemCart" table="`CART_ITEM`" dynamic-update="true" dynamic-insert="true" persister="com.webratio.rtx.hibernate.LazySingleTableEntityPersister" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`CART_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

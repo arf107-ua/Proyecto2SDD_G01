@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Edit Editorial Reviews">
+  <Module operation="false" singleLayout="false">hym52</Module>
+  <InputCollectorId>icu64</InputCollectorId>
+  <InputParameter>icp184</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Edit Editorial Reviews</ModelName>
+    <ParentContainer>area3</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area3</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu14">miu14.icp184</OperationParam>
+      <Params>sp|enu16.att60|link|pwu3.block|acond5|mssu46.shownMessages|acond7|var14|pwu3.sortCriteria|cmplink|pwu3.newSortAttribute|pwu3.current.att60|smc|acond26</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln30</Link>
+      <Link resultCode="error">kln20</Link>
+    </OutgoingLinks>
+    <Ajax>true</Ajax>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Category">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent6</Entity>
+  <ModifiedAttributes>att19</ModifiedAttributes>
+  <ModifiedRoles>rel10|rel7|role4|role3|rel9</ModifiedRoles>
+  <FetchMode>ENTITY</FetchMode>
+  <Query entity="ent6">
+    <Input id="p0" param="kcond7.att62" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Category a_category
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_category.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Category</ModelName>
+    <ParentContainer>opg2</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu4">mfu4.rel10.att62</OperationParam>
+      <OperationParam unit="mfu4">mfu4.entityBeans</OperationParam>
+      <OperationParam unit="mfu4">kcond7.att62</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln9</Link>
+      <Link resultCode="error">kln7</Link>
+      <Link resultCode="error.opg2">kln7</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Cart Items">
+  <MaxResults/>
+  <Query entity="ent5">
+    <HQL>from CartItem a_cartItem</HQL>
+  </Query>
+</Descriptor>

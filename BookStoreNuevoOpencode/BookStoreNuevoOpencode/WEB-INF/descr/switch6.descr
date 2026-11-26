@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.controlflow.rtx.SwitchUnitService" name="Category's #Books">
+  <Case value="0"/>
+  <DefaultCase>true</DefaultCase>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Category's #Books</ModelName>
+    <ParentContainer>hym43</ParentContainer>
+    <ParentModule>hym43</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="switch6">switch6.switch</OperationParam>
+      <Params>kcond37.att62|mc|sfld12_output|kcond11.att62|enu17.att62|sfld12_label|rcond23.att62</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success.0">oln205</Link>
+      <Link resultCode="success">oln206</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

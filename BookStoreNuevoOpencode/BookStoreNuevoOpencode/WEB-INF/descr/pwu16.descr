@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Editorial Reviews">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="5" blockWindow="5"/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent9">
+    <Input id="p0" param="rcond29.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att33" name="oid" index="0"/>
+    <Output id="att35" name="review" index="1"/>
+    <Output id="att34" name="reviewer" index="2"/>
+    <Output id="att49" name="addedOn" index="3"/>
+    <HQL>select a_editorialReview.oid, a_editorialReview.review, a_editorialReview.reviewer, a_editorialReview.addedOn from EditorialReview a_editorialReview
+      <Where defaultPolicy="fill" allImplied="false">(({[p0](a_editorialReview.editorialReviewToBook.oid in(?))}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att49" dynamic="true" order="desc">a_editorialReview.addedOn</Attribute>
+    <Attribute id="att49" dynamic="false" order="desc">a_editorialReview.addedOn</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu16" linkId="ln261" action="validate"/>
+  </wr:Validation>
+</Descriptor>

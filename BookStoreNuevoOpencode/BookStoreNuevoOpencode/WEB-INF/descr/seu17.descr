@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Rating">
+  <MaxResults/>
+  <Query entity="ent1">
+    <Input id="p0" param="kcond9.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att14" name="rating" index="1"/>
+    <HQL>select a_book.oid, a_book.rating from Book a_book
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Select Rating</ModelName>
+    <ParentContainer>opg10</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="seu17">kcond9.att60</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln98</Link>
+      <Link resultCode="success" transport="true">ln116</Link>
+      <Link resultCode="error" transport="true">ln116</Link>
+      <Link resultCode="success" transport="true">ln41</Link>
+      <Link resultCode="error" transport="true">ln41</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

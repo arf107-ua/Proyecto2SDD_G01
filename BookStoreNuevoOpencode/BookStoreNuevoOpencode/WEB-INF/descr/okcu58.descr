@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Output">
+  <Type>OK</Type>
+  <JumpToModuleInstance>true</JumpToModuleInstance>
+  <Parameter name="Book Key" value="">ocp57</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Output</ModelName>
+    <ParentContainer>hym50</ParentContainer>
+    <ParentModule>hym50</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="okcu58">ocp57</OperationParam>
+      <Params>mc|sp|cmplink|link|pwu14.sortCriteria|kcond2.att60|kcond3.att61|pwu14.newSortAttribute|rcond26.att61|smc</Params>
+    </OperationParams>
+    <OutgoingLinks></OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu18</Target>
+  <Secure>false</Secure>
+  <Source>enu12</Source>
+  <SourcePage>page21</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>kcond4.att60|mssu1.shownMessages|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria</Params>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params>pwu6.newSortAttribute|pwu6.sortCriteria|mssu1.shownMessages|kcond4.att60|pwu5.newSortAttribute|pwu5.sortCriteria</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="miu18.icp5" sourceUnit="enu12" sourceParam="sfld4"/>
+    <ContextPropagation targetParam="miu18.icp2" sourceUnit="enu12" sourceParam="key.att60"/>
+  </ContextPropagations>
+</Descriptor>

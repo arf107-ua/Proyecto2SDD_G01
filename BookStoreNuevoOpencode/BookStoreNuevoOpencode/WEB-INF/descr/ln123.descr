@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>cru8</Target>
+  <Secure>false</Secure>
+  <Source>pcu2</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="cru8.rel22.att60" sourceUnit="pcu2" sourceParam="pcp6"/>
+    <ContextPropagation targetParam="cru8.entityBeans" sourceUnit="pcu2" sourceParam="pcp5"/>
+  </ContextPropagations>
+</Descriptor>

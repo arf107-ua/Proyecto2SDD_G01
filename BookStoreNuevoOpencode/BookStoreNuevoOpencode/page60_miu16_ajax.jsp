@@ -1,0 +1,135 @@
+<%@ taglib prefix="html" uri="http://struts.apache.org/tags-html" %>
+	<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+	<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+	<%@ taglib prefix="bean" uri="http://struts.apache.org/tags-bean" %>
+	<%@ taglib prefix="webratio" uri="http://www.webratio.com/2006/TagLib/JSP20" %>
+	<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ page contentType="text/xml; charset=UTF-8"%>
+<webratio:Page page="page60"/>
+<PageRefresh>
+		<![CDATA[
+			<html:form action="form_page60_miu16.do${wrAjax ? '#!ajax=true' : ''}" styleId="page60_miu16FormBean" enctype="multipart/form-data">
+		]]>
+		<HiddenFields page="page60_miu16">
+			<![CDATA[
+			<html:hidden property="CSRFToken"/>
+			<html:hidden property="lastURL" styleId="lastURL_page60_miu16"/>
+				<input type="hidden" name="ln87" value="<webratio:Link link="ln87"/>">
+					<input type="hidden" name="ln87_sr" value="<webratio:Link link="ln87" selectiveRefresh="true"/>">
+				<input type="hidden" name="ln88" value="<webratio:Link link="ln88"/>">
+		]]>
+		</HiddenFields>
+		<LinkData>
+			<![CDATA[<webratio:LinkData page="page60"/>]]>
+		</LinkData>
+		<c:if test="${webratio:isLayoutRefreshed('page60_grid_0', pageContext)}">
+			<ControlData control="page60_grid_0" type="text/html">
+				<![CDATA[<webratio:CollectScripts var="inlineScripts" enabled="${wrBoxed}" eventHandlerWrapper="wr.keepScoped">
+<div class="container_12">
+				<div class="grid_12 alpha omega agrd_24">
+					<div class="wr-ajaxDiv" id="page60_cell_0"></div>
+				</div>
+					<div class="clear"></div>
+</div>
+</webratio:CollectScripts>
+					<c:if test="${wrBoxed and not(empty inlineScripts)}">
+							<script type="text/javascript">
+								wr.runScoped("${wrClientAppName}", function(ajaxRequest, WRAjaxRequest, $H, WRAjax, WRAjaxRequestUtils, WRAjaxRequestQueue, WREvent, WREventUtils, Form) {
+									${inlineScripts}
+								});
+							</script>
+					</c:if>]]>
+			</ControlData>
+		</c:if>
+		<c:if test="${webratio:isLayoutRefreshed('page60_cell_0,page60_grid_0', pageContext)}">
+			<ControlData control="page60_cell_0" type="text/html">
+				<![CDATA[<webratio:CollectScripts var="inlineScripts" enabled="${wrBoxed}" eventHandlerWrapper="wr.keepScoped">
+	<div class="wr-ajaxDiv" id="enu18_0"></div>
+</webratio:CollectScripts>
+					<c:if test="${wrBoxed and not(empty inlineScripts)}">
+							<script type="text/javascript">
+								wr.runScoped("${wrClientAppName}", function(ajaxRequest, WRAjaxRequest, $H, WRAjax, WRAjaxRequestUtils, WRAjaxRequestQueue, WREvent, WREventUtils, Form) {
+									${inlineScripts}
+								});
+							</script>
+					</c:if>]]>
+			</ControlData>
+		</c:if>
+		<c:if test="${webratio:isLayoutRefreshed('enu18_0,page60_cell_0,page60_grid_0', pageContext)}">
+			<ControlData control="enu18_0" type="text/html">
+				<![CDATA[<webratio:CollectScripts var="inlineScripts" enabled="${wrBoxed}" eventHandlerWrapper="wr.keepScoped">
+<div class="frame">
+	<div class="frame-title">Review Information</div>
+	<div class="frame-content">
+	 <div class="plain ">
+		<div class="plain EntryUnit">
+		    <html:hidden property="enu18Key" styleId="enu18Key"></html:hidden> 
+				<table>
+					<tr>
+						<td colspan="3" class="error">
+							<html:errors property="enu18" />
+						</td>
+					</tr>
+					<tr class="row">
+							<th valign="middle" class=" header">
+								reviewer
+							</th>
+						<td valign="middle" nowrap="nowrap" class=" value">
+								<html:text  size="25" styleId="fld38" styleClass="wr-submitButtons:ln87  field" property="fld38" readonly="false"/>
+						</td>
+								<td class="error"><span class=" error"><html:errors property="fld38"/></span></td>
+					 	</tr>
+					<tr class="row">
+							<th valign="middle" class=" header">
+								review
+							</th>
+						<td valign="middle" nowrap="nowrap" class=" value">
+								<html:textarea styleId="fld39" styleClass=" field" style="box-sizing:border-box; width:352px; height:271px" property="fld39" readonly="false"/>		
+				<script type="text/javascript">
+					if (CKEDITOR.instances['fld39']) {
+						CKEDITOR.instances['fld39'].destroy(true);
+					}
+					CKEDITOR.replace('fld39', {
+						width    : 350,
+						height   : 200,
+						toolbar  : 'WebRatioDefault',
+						language : '<%= ((java.util.Locale) session.getAttribute(org.apache.struts.Globals.LOCALE_KEY)).getLanguage() %>',
+						baseHref : '<%= wrBaseURI %>',
+						readOnly : false
+					});
+				</script>
+						</td>
+								<td class="error"><span class=" error"><html:errors property="fld39"/></span></td>
+					 	</tr>
+					<tr>
+						<td colspan="3">
+					<table>
+				      <tr>
+			<c:if test="${webratio:isTargetAccessible('ln87', pageContext)}">
+					  <td> <c:if test="${webratio:isTargetAccessible('ln87', pageContext)}">
+ 			<input title="Save" onclick="return ajaxRequest('page60_miu16FormBean', $H({isForm: true, pressedLink: 'button:ln87', selectiveRefresh: true, sourcePage: 'page60_miu16'})) " class=" button"  id="button:ln87" name="button:ln87" type="submit" value="Save">
+	</c:if>
+ </td>
+			</c:if>
+					</tr>
+				    </table>
+				   </td>
+			   </tr>
+		  </table>
+		</div>
+	</div>
+</div>
+</div></webratio:CollectScripts>
+					<c:if test="${wrBoxed and not(empty inlineScripts)}">
+							<script type="text/javascript">
+								wr.runScoped("${wrClientAppName}", function(ajaxRequest, WRAjaxRequest, $H, WRAjax, WRAjaxRequestUtils, WRAjaxRequestQueue, WREvent, WREventUtils, Form) {
+									${inlineScripts}
+								});
+							</script>
+					</c:if>]]>
+			</ControlData>
+		</c:if>
+		<![CDATA[
+		</html:form>
+	]]>
+</PageRefresh>

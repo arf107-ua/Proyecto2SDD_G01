@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Get Parent">
+  <Module operation="true" singleLayout="false">opm4</Module>
+  <InputCollectorId>icu5</InputCollectorId>
+  <InputParameter>icp15</InputParameter>
+  <InputParameter>icp16</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Get Parent</ModelName>
+    <ParentContainer>area5</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area5</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu21">miu21.icp16</OperationParam>
+      <OperationParam unit="miu21">miu21.icp15</OperationParam>
+      <Params>enu3.att60|mssu45.shownMessages|sp|pwu15.sortCriteria|link|pwu15.newSortAttribute|fld17_slot|cmplink|acond33|fld24_slot|acond32|fld16_slot|fld30_slot|pwu15.block|smc|acond34</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln22</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

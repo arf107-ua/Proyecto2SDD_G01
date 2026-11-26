@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Edit Quantity">
+  <Module operation="true" singleLayout="false">opm13</Module>
+  <InputCollectorId>icu66</InputCollectorId>
+  <InputParameter>icp186</InputParameter>
+  <InputParameter>icp187</InputParameter>
+  <InputParameter>icp188</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Edit Quantity</ModelName>
+    <ParentContainer>hym1</ParentContainer>
+    <ParentModule>hym1</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu12">miu12.icp186</OperationParam>
+      <OperationParam unit="miu12">miu12.icp187</OperationParam>
+      <OperationParam unit="miu12">miu12.icp188</OperationParam>
+      <Params>pwu10.sortCriteria|mc|sp|pwu10.newSortAttribute|cmplink|link|mssu4.shownMessages|kcond8.att45|var11|smc</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln14</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

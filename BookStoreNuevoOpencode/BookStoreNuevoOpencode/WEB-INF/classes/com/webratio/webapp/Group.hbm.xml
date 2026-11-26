@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.Group" table="`GROUP`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="groupName" column="`GROUP_NAME`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <set name="groupToUser" table="`USER_GROUP`" schema="APP" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`GROUP_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.User" not-found="exception" embed-xml="true" unique="false">
+        <column name="`USER_OID`"/>
+      </many-to-many>
+    </set>
+    <set name="defaultGroupToUser" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`GROUP_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.User" not-found="exception" embed-xml="true"/>
+    </set>
+    <many-to-one name="groupToDefaultModule" class="com.webratio.webapp.Module" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`MODULE_OID`"/>
+    </many-to-one>
+    <set name="groupToModule" table="`GROUP_MODULE`" schema="APP" inverse="false" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`GROUP_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Module" not-found="exception" embed-xml="true" unique="false">
+        <column name="`MODULE_OID`"/>
+      </many-to-many>
+    </set>
+  </class>
+  <!-- mapping for relationship 'GroupToUser[Group2User]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Group_to_groupToUser" table="`USER_GROUP`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`GROUP_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`USER_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'Default GroupToUser[DefaultGroup2User]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Group_to_defaultGroupToUser" table="`USER`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`GROUP_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'GroupToDefault Module[Group2DefaultModule]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Group_to_groupToDefaultModule" table="`GROUP`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`MODULE_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'GroupToModule[Group2Module]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Group_to_groupToModule" table="`GROUP_MODULE`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`GROUP_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`MODULE_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+</hibernate-mapping>

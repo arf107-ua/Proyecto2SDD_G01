@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <filter-def name="ownerFilter">
+    <filter-param name="ownerId" type="int"/>
+  </filter-def>
+  <class name="com.webratio.webapp.cart.CartItem" table="`CART_ITEM`" persister="com.webratio.rtx.hibernate.LazySingleTableEntityPersister" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="org.hibernate.id.IncrementGenerator"/>
+    </id>
+    <property name="unitaryAmount" column="`UNITARY_AMOUNT`" type="java.lang.Double" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="product" column="`PRODUCT`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="quantity" column="`QUANTITY`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="title" column="`TITLE`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="coverThumbnailRef" column="`COVER_THUMBNAIL`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="WROWNERID" column="`WROWNERID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <many-to-one name="itemCartToCart" class="com.webratio.webapp.cart.Cart" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`CART_OID`"/>
+    </many-to-one>
+    <many-to-one name="partialAmountBean" class="com.webratio.webapp.cart.CartItem_PartialAmountBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <filter name="ownerFilter" condition="WROWNERID = :ownerId"/>
+  </class>
+  <!-- mapping for derived attribute 'partial amount[att46]' -->
+  <class name="com.webratio.webapp.cart.CartItem_PartialAmountBean" table="`CART_ITEM_PARTIAL_AMOUNT_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'Item CartToCart[role2]' -->
+  <class entity-name="com.webratio.webapp.cart.Rel_CartItem_to_itemCartToCart" table="`CART_ITEM`" dynamic-update="true" dynamic-insert="true" persister="com.webratio.rtx.hibernate.LazySingleTableEntityPersister" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`CART_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>scu6</Target>
+  <Secure>false</Secure>
+  <Source>icu66</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>true</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="scu6.operation" sourceUnit="icu66" sourceParam="icp187"/>
+    <ContextPropagation targetParam="scu6.value" sourceUnit="icu66" sourceParam="icp188"/>
+  </ContextPropagations>
+</Descriptor>

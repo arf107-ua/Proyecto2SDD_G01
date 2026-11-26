@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Author">
+  <ParentContainer>hym50</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage ignore="true"/>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations>
+    <Navigation name="0" nonContextual="true" interPage="always" links="page66"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page66.link"/>
+    <Navigation name="2" links="page66.auto-link"/>
+    <Navigation name="3" interPage="always" links="icu61.enter|oln6"/>
+    <Navigation name="4" links="pwu14att10"/>
+    <Navigation name="5" links="pwu14att10" selectiveRefresh="true"/>
+    <Navigation name="6" links="pwu14att12"/>
+    <Navigation name="7" links="pwu14att12" selectiveRefresh="true"/>
+    <Navigation name="8" links="pwu14att37"/>
+    <Navigation name="9" links="pwu14att37" selectiveRefresh="true"/>
+    <Navigation name="10" links="pwu14att38"/>
+    <Navigation name="11" links="pwu14att38" selectiveRefresh="true"/>
+    <Navigation name="12" links="pwu14att39"/>
+    <Navigation name="13" links="pwu14att39" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="2" futile=""/>
+    <UselessPreserve navs="10|6|4|8|12" futile="" renewed="rcond26.att61"/>
+    <UselessPreserve navs="7|5|9|13|11" futile="kcond3.att61"/>
+  </UselessPreserves>
+  <LinkSequence>ln39</LinkSequence>
+  <UnitComputations>
+    <UnitComputation unit="pwu14" formBased="true">
+      <NavigationCondition selectiveRefresh="true"/>
+      <RefreshFormAll navs="3" inputs="kcond2.att60|rcond26.att61"/>
+      <RefreshFormAll navs="1|0"/>
+      <RefreshForm selectiveRefresh="true" navs="7|5|9|13|11" inputs="pwu14.newSortAttribute|pwu14.sortCriteria"/>
+      <RefreshForm navs="10|6|4|8|12" inputs="pwu14.newSortAttribute|pwu14.sortCriteria"/>
+    </UnitComputation>
+    <UnitComputation unit="dau2"></UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln251</ManualLink>
+    <ManualLink>pwu14att12</ManualLink>
+    <ManualLink>pwu14att10</ManualLink>
+    <ManualLink>pwu14att37</ManualLink>
+    <ManualLink>pwu14att39</ManualLink>
+    <ManualLink>pwu14att38</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page66_grid_0">
+      <Layout id="page66_cell_0">
+        <Layout id="dau2_0" unitId="dau2"></Layout>
+      </Layout>
+      <Layout id="page66_cell_12">
+        <Layout id="pwu14_0" unitId="pwu14"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>pwu14.newSortAttribute|pwu14.sortCriteria|kcond2.att60|kcond3.att61|mc</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Author</ModelName>
+    <ParentModule>hym50</ParentModule>
+    <NavigationAncestors/>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="dau2">kcond3.att61</PageParam>
+      <PageParam unit="pwu14">pwu14.newSortAttribute</PageParam>
+      <PageParam unit="pwu14">kcond2.att60</PageParam>
+      <PageParam unit="pwu14">pwu14.sortCriteria</PageParam>
+      <PageParam unit="pwu14">rcond26.att61</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>mc</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.TimeUnitService" name="Date Time">
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Date Time</ModelName>
+    <ParentContainer>opg6</ParentContainer>
+    <ParentModule>hym55</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>cru3.rel27.userOID|cru5.role5.att45|mc|ocp6|cru3.att6|cru3.att72|cru5.att31|cru5.role7.att60</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln80</Link>
+      <Link resultCode="error">kln11</Link>
+      <Link resultCode="error.opg6">kln11</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

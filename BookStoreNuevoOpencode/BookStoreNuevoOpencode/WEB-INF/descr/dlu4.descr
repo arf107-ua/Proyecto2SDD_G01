@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.DeleteUnitService" name="Delete Cart Items">
+  <Entity>ent5</Entity>
+  <CascadeDeleteRoles/>
+  <FetchMode>HQL</FetchMode>
+  <Query entity="ent5">
+    <Input id="p0" param="acond16" type="integer" implied="false" attribute="att30"/>
+    <Output id="att30" name="oid" index="0"/>
+    <HQL>select a_cartItem.oid from CartItem a_cartItem
+      <Where defaultPolicy="fill" allImplied="false">((a_cartItem.oid is not null))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Cart Items</ModelName>
+    <ParentContainer>opg6</ParentContainer>
+    <ParentModule>hym55</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>mc|ocp6</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln77</Link>
+      <Link resultCode="error">kln11</Link>
+      <Link resultCode="error.opg6">kln11</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

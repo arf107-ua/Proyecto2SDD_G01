@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Delete Category">
+  <Module operation="false" singleLayout="false">hym43</Module>
+  <InputCollectorId>icu53</InputCollectorId>
+  <InputParameter>icp135</InputParameter>
+  <InputParameter>icp136</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Category</ModelName>
+    <ParentContainer>area1</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area1</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu1">miu1.icp135</OperationParam>
+      <OperationParam unit="miu1">miu1.icp136</OperationParam>
+      <Params>sp|link|msfld2_label|msfld2_output|mssu48.shownMessages|kcond23.att62|enu7.att62|kcond5.att62|cmplink|fld33_slot|fld11_slot|pwu4.block|pwu4.sortCriteria|pwu4.current.att62|smc|pwu4.newSortAttribute</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln1</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

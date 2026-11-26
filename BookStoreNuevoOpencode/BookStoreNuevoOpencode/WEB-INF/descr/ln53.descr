@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu21</Target>
+  <Secure>false</Secure>
+  <Source>pwu15</Source>
+  <SourcePage>page43</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>acond32|acond33|pwu15.block|pwu15.sortCriteria|pwu15.newSortAttribute|acond34|mssu45.shownMessages|enu3.att60|fld24_slot|fld30_slot</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="miu21.icp15" sourceUnit="pwu15" sourceParam="data[].att60"/>
+    <ContextPropagation targetParam="miu21.icp16" sourceUnit="pwu15" sourceParam="data[].rel8_att62"/>
+  </ContextPropagations>
+</Descriptor>

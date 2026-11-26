@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.MultiDataUnitService" name="Category's Books">
+  <MaxResults/>
+  <Query entity="ent1">
+    <Input id="p0" param="rcond23.att62" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att14" name="rating" index="1"/>
+    <Output id="att10" name="title" index="2"/>
+    <Output id="att38" name="published" index="3"/>
+    <Output id="att12" name="coverThumbnail" blob="true" index="4"/>
+    <HQL>select a_book.oid, a_book.rating, a_book.title, a_book.published, a_book.coverThumbnailRef from Book a_book
+      <Where defaultPolicy="fill" allImplied="false">(({[p0](a_book.bookToCategory.oid in(?))}))</Where>order by a_book.coverThumbnailRef asc, a_book.title asc, a_book.published asc, a_book.rating asc
+    </HQL>
+  </Query>
+</Descriptor>

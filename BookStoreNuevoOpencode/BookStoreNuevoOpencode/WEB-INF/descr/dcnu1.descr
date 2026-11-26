@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.DisconnectUnitService" name="Delete Subcategories">
+  <Role useHQL="true">rel10</Role>
+  <Source id="ent6" keyCondition="kcond18"></Source>
+  <Target id="ent6">
+    <Query entity="ent6">
+      <Input id="p0" param="rcond2.att62" type="integer" implied="false" expandStyle="in"/>
+      <Output id="att62" name="oid" index="0"/>
+      <HQL>select a_category.oid from Category a_category
+        <Where defaultPolicy="fill" allImplied="false">(({[p0]a_category.oid in(select a_category_p0.source_oid from Rel_Category_to_categoryToSubCategory a_category_p0 where a_category_p0.target_oid in(?))}))</Where>
+      </HQL>
+    </Query>
+  </Target>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Subcategories</ModelName>
+    <ParentContainer>opg14</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="dcnu1">kcond18.att62</OperationParam>
+      <OperationParam unit="dcnu1">rcond2.att62</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln118</Link>
+      <Link resultCode="error">kln23</Link>
+      <Link resultCode="error.opg14">kln23</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

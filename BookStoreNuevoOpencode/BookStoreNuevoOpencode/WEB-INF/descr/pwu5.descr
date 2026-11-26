@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Comments">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="10" blockWindow="5"/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent10">
+    <Input id="p0" param="rcond6.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att41" name="oid" index="0"/>
+    <Output id="att50" name="addedOn" index="1"/>
+    <Output id="att42" name="comment" index="2"/>
+    <HQL>select a_comment.oid, a_comment.addedOn, a_comment.comment from Comment a_comment
+      <Where defaultPolicy="fill" allImplied="false">(({[p0](a_comment.commentToBook.oid in(?))}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att50" dynamic="true" order="asc">a_comment.addedOn</Attribute>
+    <Attribute id="att50" dynamic="false" order="asc">a_comment.addedOn</Attribute>
+  </SortAttributes>
+</Descriptor>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>cru5</Target>
+  <Secure>false</Secure>
+  <Source>seu14</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="cru5.role7.att60" sourceUnit="seu14" sourceParam="att55Array"/>
+    <ContextPropagation targetParam="cru5.att31" sourceUnit="seu14" sourceParam="att56Array"/>
+  </ContextPropagations>
+</Descriptor>

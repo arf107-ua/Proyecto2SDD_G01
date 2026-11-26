@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu8</Target>
+  <Secure>false</Secure>
+  <Source>pwu6</Source>
+  <SourcePage>page21</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>miu8.icp13|kcond4.att60|mssu1.shownMessages|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria</Params>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params>miu8.icp13|kcond4.att60|pwu6.newSortAttribute|pwu6.sortCriteria|pwu5.newSortAttribute|pwu5.sortCriteria</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="miu8.icp180" sourceUnit="pwu6" sourceParam="data[].att61"/>
+  </ContextPropagations>
+  <PageActions>
+    <Close pages=""/>
+    <Open page="shell:miu8"/>
+    <WindowConfiguration title="Author Books" width="200" height="300" resizable="false" autoResizing="true" closable="true" maximizable="false" minimizable="false" draggable="true" modal="true" className="" showEffect="fade" hideEffect="fade"/>
+  </PageActions>
+</Descriptor>

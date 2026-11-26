@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Cart Item">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent5</Entity>
+  <ModifiedAttributes>att56</ModifiedAttributes>
+  <ModifiedRoles/>
+  <FetchMode keyCondition="kcond13">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Cart Item</ModelName>
+    <ParentContainer>opg5</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu6">kcond13.att30</OperationParam>
+      <OperationParam unit="mfu6">mfu6.att56</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln88</Link>
+      <Link resultCode="error">kln10</Link>
+      <Link resultCode="error.opg5">kln10</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

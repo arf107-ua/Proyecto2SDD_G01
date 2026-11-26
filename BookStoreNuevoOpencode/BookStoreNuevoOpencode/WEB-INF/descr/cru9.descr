@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.CreateUnitService" name="Create User">
+  <Entity>User</Entity>
+  <BulkInsert>false</BulkInsert>
+  <SkipBlankRecords>false</SkipBlankRecords>
+  <Field param="cru9.userOID" type="integer" attribute="userOID">oid</Field>
+  <Field param="cru9.userName" type="string" attribute="userName">username</Field>
+  <Field param="cru9.password" type="password" attribute="password">password</Field>
+  <Field param="cru9.email" type="string" attribute="email">email</Field>
+  <Field param="cru9.att2" type="string" attribute="att2">firstName</Field>
+  <Field param="cru9.att3" type="string" attribute="att3">lastName</Field>
+  <Field param="cru9.att4" type="string" attribute="att4">gender</Field>
+  <Field param="cru9.att5" type="date" attribute="att5">birthdate</Field>
+  <Field param="cru9.att18" type="string" attribute="att18">shippingAddress</Field>
+  <Association name="userToGroup" direct="true" inverseName="groupToUser" oneToOne="false" maxCardMany="true">
+    <QueryInput id="oid" param="cru9.User2Group.groupOID" type="integer"/>
+    <Query>from Group _e where _e.oid = :oid</Query>
+  </Association>
+  <Association name="userToDefaultGroup" direct="true" inverseName="defaultGroupToUser" oneToOne="false" maxCardMany="false">
+    <QueryInput id="oid" param="cru9.User2DefaultGroup.groupOID" type="integer"/>
+    <Query>from Group _e where _e.oid = :oid</Query>
+  </Association>
+  <Association name="userToOrder" direct="false" inverseName="orderToUser" oneToOne="false" maxCardMany="true">
+    <QueryInput id="oid" param="cru9.rel28.att45" type="integer"/>
+    <Query>from Order _e where _e.oid = :oid</Query>
+  </Association>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Create User</ModelName>
+    <ParentContainer>opg13</ParentContainer>
+    <ParentModule>hym53</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="cru9">cru9.entityBeans</OperationParam>
+      <OperationParam unit="cru9">cru9.User2Group.groupOID</OperationParam>
+      <OperationParam unit="cru9">cru9.User2DefaultGroup.groupOID</OperationParam>
+      <Params>mc|sp|cmplink|link|lgu2.username|lgu2.password|smc|mssu5.shownMessages</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln111</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

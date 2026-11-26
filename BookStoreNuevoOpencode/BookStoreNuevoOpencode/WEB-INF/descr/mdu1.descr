@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.MultiDataUnitService" name="Quantity">
+  <MaxResults/>
+  <Query entity="ent2">
+    <Input id="p0" param="rcond7.att45" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att21" name="oid" index="0"/>
+    <Output id="att31" name="quantity" index="1"/>
+    <HQL>select a_orderItem.oid, a_orderItem.quantity from OrderItem a_orderItem
+      <Where defaultPolicy="fill" allImplied="false">(({[p0](a_orderItem.orderItemToOrder.oid in(?))}))</Where>order by a_orderItem.oid asc
+    </HQL>
+  </Query>
+</Descriptor>

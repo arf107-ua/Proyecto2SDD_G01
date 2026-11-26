@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.CreateUnitService" name="Create Cart">
+  <Entity>ent3</Entity>
+  <BulkInsert>false</BulkInsert>
+  <SkipBlankRecords>false</SkipBlankRecords>
+  <DeleteAllBefore/>
+  <Field param="cru6.att25" type="integer" attribute="att25">oid</Field>
+  <Field param="cru6.att28" type="timestamp" attribute="att28">date</Field>
+  <Association name="cartToItemCart" direct="false" inverseName="itemCartToCart" oneToOne="false" maxCardMany="true">
+    <QueryInput id="oid" param="cru6.role1.att30" type="integer"/>
+    <Query>from CartItem _e where _e.oid = :oid</Query>
+  </Association>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Create Cart</ModelName>
+    <ParentContainer>opg11</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="cru6">cru6.att28</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln102</Link>
+      <Link resultCode="success" transport="true">ln120</Link>
+      <Link resultCode="error" transport="true">ln120</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

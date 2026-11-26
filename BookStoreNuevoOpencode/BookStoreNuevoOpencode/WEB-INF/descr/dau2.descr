@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.DataUnitService" name="Details">
+  <Query entity="ent4">
+    <Input id="p0" param="kcond3.att61" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att61" name="oid" index="0"/>
+    <Output id="att24" name="name" index="1"/>
+    <HQL>select a_author.oid, a_author.name from Author a_author
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_author.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+</Descriptor>

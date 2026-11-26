@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.OperationModuleService">
+  <InputCollectorUnit name="Input" id="icu5">
+    <InputParameter id="icp15" name="Book Key"/>
+    <InputParameter id="icp16" name="Category Key"/>
+  </InputCollectorUnit>
+  <OKCollectorUnits>okcu1</OKCollectorUnits>
+  <KOCollectorUnits/>
+  <OperationUnits>icu5|okcu1|pcu1|seu2</OperationUnits>
+</Descriptor>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.jobs.QuartzJobManagerService">
+  <GroupName>DEFAULT</GroupName>
+  <Job id="job2" name="Init Database" initJobUnit="iju1" triggers="trg1" scheduler="_job.scheduler"/>
+</Descriptor>

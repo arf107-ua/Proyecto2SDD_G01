@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Category">
+  <MaxResults/>
+  <Query entity="ent6">
+    <Input id="p0" param="kcond22.att62" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att62" name="oid" index="0"/>
+    <Output id="att19" name="category" index="1"/>
+    <HQL>select a_category.oid, a_category.category from Category a_category
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_category.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Select Category</ModelName>
+    <ParentContainer>opg8</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="seu2">kcond22.att62</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln28</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

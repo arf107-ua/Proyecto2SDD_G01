@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLocalizationService">
+  <Storage type="file"/>
+  <SubType id="sbt1" name="currency" type="float"/>
+  <Locale language="en" country="US" default="true">
+    <Pattern type="decimal">#0.###</Pattern>
+    <Pattern type="date">MM/dd/yyyy</Pattern>
+    <Pattern type="float">#0.###</Pattern>
+    <Pattern type="integer">#0</Pattern>
+    <Pattern type="number">#0.###</Pattern>
+    <Pattern type="time">h:mm:ss a</Pattern>
+    <Pattern type="timestamp">MM/dd/yyyy h:mm:ss a</Pattern>
+    <Pattern type="boolean">yes|no</Pattern>
+    <Pattern type="sbt1">&#8364; #,##0.00</Pattern>
+  </Locale>
+</Descriptor>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page43</Target>
+  <Secure>false</Secure>
+  <Source>miu21</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="fld24_slot" sourceUnit="miu21" sourceParam="ocp5"/>
+    <ContextPropagation targetParam="fld30_slot" sourceUnit="miu21" sourceParam="ocp1"/>
+    <ContextPropagation targetParam="enu3.att60" sourceUnit="miu21" sourceParam="ocp4"/>
+  </ContextPropagations>
+</Descriptor>

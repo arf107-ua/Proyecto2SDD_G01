@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.MultiDataUnitService" name="Cart Items">
+  <MaxResults/>
+  <Query entity="ent1">
+    <Input id="p0" param="rcond30.att45" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att26" name="price" index="1"/>
+    <Output id="att37" name="language" index="2"/>
+    <Output id="att36" name="cover" blob="true" index="3"/>
+    <Output id="att10" name="title" index="4"/>
+    <Output id="att39" name="pages" index="5"/>
+    <Output id="att38" name="published" index="6"/>
+    <HQL>select a_book.oid, d_price.value, a_book.language, a_book.coverRef, a_book.title, a_book.pages, a_book.published from Book a_book left join a_book.priceBean d_price
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(select a_book_p0.oid from Book a_book_p0 inner join a_book_p0.bookToOrderItem orderItem_p0_1 inner join orderItem_p0_1.orderItemToOrder order_p0_0 where order_p0_0.oid in(?))}))</Where>order by a_book.title asc, a_book.language asc, a_book.pages asc, a_book.published asc, d_price.value asc
+    </HQL>
+  </Query>
+</Descriptor>

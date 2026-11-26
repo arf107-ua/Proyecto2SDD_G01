@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu13</Target>
+  <Secure>false</Secure>
+  <Source>gctu2</Source>
+  <SourcePage>page14</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>var6|var10|pwu8.block|hinu1.block|hinu1.newSortAttribute|hinu1.sortCriteria|pwu7.newSortAttribute|pwu7.sortCriteria|rcond5.att62|hinu1.current.att62|pwu8.sortCriteria|pwu8.newSortAttribute</Params>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params>var6|var10</Params>
+  </PreservedContextParams>
+  <ContextPropagations></ContextPropagations>
+  <PageActions>
+    <Close pages=""/>
+    <Open page="shell:miu13"/>
+    <WindowConfiguration title="My Cart" width="900" height="600" resizable="false" autoResizing="false" closable="true" maximizable="false" minimizable="false" draggable="false" modal="true" className="bookstore-cart-dialog" showEffect="fade" hideEffect="fade"/>
+  </PageActions>
+</Descriptor>

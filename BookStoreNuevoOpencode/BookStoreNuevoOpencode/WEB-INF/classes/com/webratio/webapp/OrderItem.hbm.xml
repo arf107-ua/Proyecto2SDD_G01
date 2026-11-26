@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.OrderItem" table="`ORDER_ITEM`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="quantity" column="`QUANTITY`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <many-to-one name="orderItemToOrder" class="com.webratio.webapp.Order" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`ORDER_OID`"/>
+    </many-to-one>
+    <many-to-one name="orderItemToBook" class="com.webratio.webapp.Book" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`BOOK_OID`"/>
+    </many-to-one>
+    <many-to-one name="partialAmountBean" class="com.webratio.webapp.OrderItem_PartialAmountBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+  </class>
+  <!-- mapping for derived attribute 'partial amount[att44]' -->
+  <class name="com.webratio.webapp.OrderItem_PartialAmountBean" table="`ORDER_ITEM_PARTIAL_AMOUNT_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'Order ItemToOrder[role5]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_OrderItem_to_orderItemToOrder" table="`ORDER_ITEM`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`ORDER_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'Order ItemToBook[role7]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_OrderItem_to_orderItemToBook" table="`ORDER_ITEM`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`BOOK_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

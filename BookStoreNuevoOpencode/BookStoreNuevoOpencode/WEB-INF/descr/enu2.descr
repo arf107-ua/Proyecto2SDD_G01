@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Cart Information">
+  <Entity>ent5</Entity>
+  <Query entity="ent5">
+    <Input id="p0" param="enu2.att30" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from CartItem a_cartItem
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_cartItem.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld2" name="quantity" type="integer" localized="true" attributeId="att56"></Field>
+    <Field id="fld3" name="bookid" type="string" localized="false" serverOnly="true">
+      <Slot id="fld3_slot" label="true" output="true"/>
+    </Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu2" linkId="ln51" action="validate"/>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld2" id="mnd12" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Category Information">
+  <Entity>ent6</Entity>
+  <Query entity="ent6">
+    <Input id="p0" param="enu7.att62" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Category a_category
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_category.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld8" name="name" type="string" localized="false" attributeId="att19">
+      <Slot id="fld8_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld11" name="parent category" type="string" localized="false">
+      <Slot id="fld11_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld33" name="parent category key" type="string" localized="false" serverOnly="true">
+      <Slot id="fld33_slot" label="true" output="true"/>
+    </Field>
+    <MultiSelectionField id="msfld2" name="similar categories" type="string" localized="false" value="" splitOutput="" roleId="role3">
+      <Slot id="msfld2_label" label="true" output="false"/>
+      <Slot id="msfld2_output" label="false" output="true"/>
+    </MultiSelectionField>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu7" linkId="ln24" action="validate"/>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld8" id="mnd14" name="Mandatory Field" customErrorMessage="true">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

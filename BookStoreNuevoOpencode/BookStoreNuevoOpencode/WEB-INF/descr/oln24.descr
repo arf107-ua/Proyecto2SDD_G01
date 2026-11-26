@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page21</Target>
+  <Secure>false</Secure>
+  <Source>miu8</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="kcond4.att60" sourceUnit="miu8" sourceParam="ocp57"/>
+  </ContextPropagations>
+  <PageActions>
+    <Close pages="shell:miu8"/>
+    <Close pages=""/>
+  </PageActions>
+</Descriptor>

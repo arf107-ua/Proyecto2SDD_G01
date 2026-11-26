@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Comment Information">
+  <Entity>ent10</Entity>
+  <Query entity="ent10">
+    <Input id="p0" param="enu21.att41" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Comment a_comment
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_comment.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld64" name="comment" type="text" localized="false" attributeId="att42"></Field>
+    <Field id="fld28" name="book key" type="string" localized="false" serverOnly="true">
+      <Slot id="fld28_slot" label="true" output="true"/>
+    </Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu21" linkId="ln124" action="validate"/>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld64" id="mnd21" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

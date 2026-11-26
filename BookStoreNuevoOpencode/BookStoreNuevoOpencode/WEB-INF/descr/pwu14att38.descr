@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page66</Target>
+  <Secure>false</Secure>
+  <Source>pwu14</Source>
+  <SourcePage>page66</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>pwu14.newSortAttribute|pwu14.sortCriteria|kcond2.att60|kcond3.att61|mc</Params>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params>pwu14.newSortAttribute|pwu14.sortCriteria|rcond26.att61|kcond2.att60|mc</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="pwu14.newSortAttribute" value="att38"/>
+    <ContextPropagation targetParam="pwu14.sortCriteria" sourceUnit="pwu14" sourceParam="sortCriteria"/>
+  </ContextPropagations>
+</Descriptor>

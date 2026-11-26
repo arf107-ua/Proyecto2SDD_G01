@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>cru9</Target>
+  <Secure>false</Secure>
+  <Source>enu20</Source>
+  <SourcePage>page70</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <StartsTransaction>true</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="cru9.User2DefaultGroup.groupOID" value="1"/>
+    <ContextPropagation targetParam="cru9.User2Group.groupOID" value="1"/>
+    <ContextPropagation targetParam="cru9.entityBeans" sourceUnit="enu20" sourceParam="entityBean"/>
+  </ContextPropagations>
+</Descriptor>

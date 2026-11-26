@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page59</Target>
+  <Secure>false</Secure>
+  <Source>seu57</Source>
+  <SourcePage>page59</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="sfld12_label" sourceUnit="seu57" sourceParam="att19Array"/>
+    <ContextPropagation targetParam="sfld12_output" sourceUnit="seu57" sourceParam="att62Array"/>
+  </ContextPropagations>
+</Descriptor>

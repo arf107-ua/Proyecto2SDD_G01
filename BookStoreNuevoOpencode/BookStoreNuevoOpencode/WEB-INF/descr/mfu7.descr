@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Editorial Review">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent9</Entity>
+  <ModifiedAttributes>att35|att34|att49</ModifiedAttributes>
+  <ModifiedRoles>rel20</ModifiedRoles>
+  <FetchMode>ENTITY</FetchMode>
+  <Query entity="ent9">
+    <Input id="p0" param="kcond15.att33" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from EditorialReview a_editorialReview
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_editorialReview.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Editorial Review</ModelName>
+    <ParentContainer>opg9</ParentContainer>
+    <ParentModule>hym52</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu7">mfu7.entityBeans</OperationParam>
+      <OperationParam unit="mfu7">kcond15.att33</OperationParam>
+      <OperationParam unit="mfu7">mfu7.att49</OperationParam>
+      <Params>mc|sp|cmplink|link|enu19.att33|smc</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln93</Link>
+      <Link resultCode="error">kln15</Link>
+      <Link resultCode="error.opg9">kln15</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

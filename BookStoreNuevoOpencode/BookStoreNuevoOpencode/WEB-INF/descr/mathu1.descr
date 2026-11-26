@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.MathUnitService" name="Compute Saving">
+  <MathUnit xmlns:gr="http://www.webratio.com/2006/WebML/Graph" id="mathu1" name="Compute Saving" gr:x="25" gr:y="130" resultType="float" defaultExpression="Listprice - Price" _sel="t">
+    <MathVariable id="mathv1" name="Price" _sel="t"/>
+    <MathVariable id="mathv2" name="Listing Price" _sel="t"/>
+    <OKLink id="oln36" to="okcu6" preserveForm="true" name="OKLink17" _sel="t">
+      <LinkParameter id="par166" source="result" name="Saving" target="ocp9" _sel="t"/>
+    </OKLink>
+  </MathUnit>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Compute Saving</ModelName>
+    <ParentContainer>opg15</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mathu1">mathv2</OperationParam>
+      <OperationParam unit="mathu1">mathv1</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln36</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

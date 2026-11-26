@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Success">
+  <Type>OK</Type>
+  <Parameter name="Category Key" value="">ocp1</Parameter>
+  <Parameter name="Book Key" value="">ocp4</Parameter>
+  <Parameter name="Category Name" value="">ocp5</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Success</ModelName>
+    <ParentContainer>opm4</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="okcu1">ocp4</OperationParam>
+      <OperationParam unit="okcu1">ocp5</OperationParam>
+      <OperationParam unit="okcu1">ocp1</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks></OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

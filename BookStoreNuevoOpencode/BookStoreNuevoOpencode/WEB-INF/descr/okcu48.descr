@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Output">
+  <Type>OK</Type>
+  <JumpToModuleInstance>true</JumpToModuleInstance>
+  <Parameter name="Parent Category Name" value="">ocp49</Parameter>
+  <Parameter name="Parent Category Key" value="">ocp3</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Output</ModelName>
+    <ParentContainer>hym42</ParentContainer>
+    <ParentModule>hym42</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="okcu48">ocp3</OperationParam>
+      <OperationParam unit="okcu48">ocp49</OperationParam>
+      <Params>kcond19.att62|mc|sp|cmplink|link|smc</Params>
+    </OperationParams>
+    <OutgoingLinks></OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

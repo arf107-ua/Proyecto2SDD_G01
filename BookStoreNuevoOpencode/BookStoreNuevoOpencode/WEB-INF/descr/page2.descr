@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Cart">
+  <ParentContainer>hym1</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage ignore="true"/>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations>
+    <Navigation name="0" nonContextual="true" interPage="always" links="page2"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page2.link"/>
+    <Navigation name="2" links="page2.auto-link"/>
+    <Navigation name="3" interPage="always" links="icu1.enter|oln16"/>
+    <Navigation name="4" links="ln17|impl" postPropagatedLink="ln17"/>
+    <Navigation name="5" links="ln17|impl" selectiveRefresh="true" postPropagatedLink="ln17"/>
+    <Navigation name="6" links="ln17|oln60"/>
+    <Navigation name="7" links="ln17|oln60" selectiveRefresh="true"/>
+    <Navigation name="8" links="ln18|impl" postPropagatedLink="ln18"/>
+    <Navigation name="9" links="ln18|impl" selectiveRefresh="true" postPropagatedLink="ln18"/>
+    <Navigation name="10" links="ln18|oln14"/>
+    <Navigation name="11" links="ln18|oln14" selectiveRefresh="true"/>
+    <Navigation name="12" links="ln20|impl" postPropagatedLink="ln20"/>
+    <Navigation name="13" links="ln20|impl" selectiveRefresh="true" postPropagatedLink="ln20"/>
+    <Navigation name="14" links="ln20|oln14"/>
+    <Navigation name="15" links="ln20|oln14" selectiveRefresh="true"/>
+    <Navigation name="16" interPage="always" links="miu20.enter|oln60"/>
+    <Navigation name="17" links="pwu10att20"/>
+    <Navigation name="18" links="pwu10att20" selectiveRefresh="true"/>
+    <Navigation name="19" links="pwu10att32"/>
+    <Navigation name="20" links="pwu10att32" selectiveRefresh="true"/>
+    <Navigation name="21" links="pwu10att46"/>
+    <Navigation name="22" links="pwu10att46" selectiveRefresh="true"/>
+    <Navigation name="23" links="pwu10att56"/>
+    <Navigation name="24" links="pwu10att56" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="19|22|17|18|23|24|12|21|2|20|7|6|4|8" futile=""/>
+    <UselessPreserve navs="10|15|14|11" futile="pwu10.sortCriteria|pwu10.newSortAttribute"/>
+    <UselessPreserve navs="5|9|13" futile="pwu10.sortCriteria|pwu10.newSortAttribute|mssu4.shownMessages|kcond8.att45|var11"/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="dau6">
+      <NavigationCondition selectiveRefresh="true" navs="20|7|22|18|15|24|11"/>
+    </UnitComputation>
+    <UnitComputation unit="pwu10" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="20|7|22|18|15|24|11"/>
+      <RefreshFormAll selectiveRefresh="true" navs="15|11"/>
+      <RefreshFormAll navs="3|1|10|0|6|4|8|16|14|12"/>
+      <RefreshForm selectiveRefresh="true" navs="20|22|18|24" inputs="pwu10.sortCriteria|pwu10.newSortAttribute"/>
+      <RefreshForm navs="21|19|17|23" inputs="pwu10.sortCriteria|pwu10.newSortAttribute"/>
+    </UnitComputation>
+    <UnitComputation unit="mssu4">
+      <NavigationCondition selectiveRefresh="true" navs="20|7|22|18|15|24|11"/>
+    </UnitComputation>
+    <UnitComputation unit="dau5">
+      <NavigationCondition selectiveRefresh="true" navs="20|7|22|18|15|24|11"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln17</ManualLink>
+    <ManualLink>ln18</ManualLink>
+    <ManualLink>ln20</ManualLink>
+    <ManualLink>pwu10att32</ManualLink>
+    <ManualLink>pwu10att46</ManualLink>
+    <ManualLink>pwu10att56</ManualLink>
+    <ManualLink>pwu10att20</ManualLink>
+    <ManualLink>ln74</ManualLink>
+    <ManualLink>ln76</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables>
+    <Variable id="var11" name="showorders" value="false">
+      <NavigationCondition selectiveRefresh="true" navs="20|7|22|18|15|24|11"/>
+    </Variable>
+  </Variables>
+  <Conditions>
+    <Condition id="cexpr11" name="seeorders" variables="var11" xml:space="preserve">showorders == "true"</Condition>
+  </Conditions>
+  <Layouts>
+    <Layout id="page2_grid_0">
+      <Layout id="page2_cell_0">
+        <Layout id="mssu4_0" unitId="mssu4"></Layout>
+      </Layout>
+      <Layout id="page2_cell_12">
+        <Layout id="dau5_0" unitId="dau5"></Layout>
+      </Layout>
+      <Layout id="page2_cell_24">
+        <Layout id="dau6_0" unitId="dau6"></Layout>
+      </Layout>
+      <Layout id="page2_cell_36">
+        <Layout id="pwu10_0" unitId="pwu10"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>pwu10.sortCriteria|pwu10.newSortAttribute|mssu4.shownMessages|var11|kcond8.att45|mc</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Cart</ModelName>
+    <ParentModule>hym1</ParentModule>
+    <NavigationAncestors/>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="pwu10">pwu10.sortCriteria</PageParam>
+      <PageParam unit="pwu10">pwu10.newSortAttribute</PageParam>
+      <PageParam unit="mssu4">mssu4.shownMessages</PageParam>
+      <PageParam unit="dau5">kcond8.att45</PageParam>
+      <PageParam>var11</PageParam>
+      <PageParam>miu12.icp186</PageParam>
+      <PageParam>miu12.icp187</PageParam>
+      <PageParam>miu12.icp188</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>mc</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

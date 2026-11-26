@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntryUnitService" name="Login">
+  <FormFields>
+    <Field id="fld31" name="username" type="string" localized="false"></Field>
+    <Field id="fld32" name="password" type="password" localized="false"></Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu4" linkId="ln103" action="validate"/>
+    <wr:Condition elementId="enu4">cexpr7</wr:Condition>
+    <wr:Condition elementId="fld31">cexpr7</wr:Condition>
+    <wr:Condition elementId="fld32">cexpr7</wr:Condition>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld31" id="mnd5" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld32" id="mnd4" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

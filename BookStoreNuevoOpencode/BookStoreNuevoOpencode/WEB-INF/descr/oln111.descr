@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>lgu2</Target>
+  <Secure>false</Secure>
+  <Source>cru9</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="lgu2.username" sourceUnit="cru9" sourceParam="userNameArray"/>
+    <ContextPropagation targetParam="lgu2.password" sourceUnit="cru9" sourceParam="passwordArray"/>
+  </ContextPropagations>
+</Descriptor>

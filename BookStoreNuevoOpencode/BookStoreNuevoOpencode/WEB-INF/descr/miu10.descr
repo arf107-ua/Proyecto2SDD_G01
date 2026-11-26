@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Save Comment">
+  <Module operation="false" singleLayout="false">hym56</Module>
+  <InputCollectorId>icu71</InputCollectorId>
+  <InputParameter>icp9</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Save Comment</ModelName>
+    <ParentContainer>area6</ParentContainer>
+    <MasterPage ignore="false">mpage3</MasterPage>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu10">miu10.icp9</OperationParam>
+      <Params>enu12.att60|kcond4.att60|sp|pwu6.sortCriteria|pwu5.block|link|rcond15.att60|rcond6.att60|sfld4_presel|pwu5.newSortAttribute|cmplink|pwu6.newSortAttribute|pwu6.block|smc|pwu5.sortCriteria|mssu1.shownMessages</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln10</Link>
+      <Link resultCode="error">kln22</Link>
+    </OutgoingLinks>
+    <Ajax>true</Ajax>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

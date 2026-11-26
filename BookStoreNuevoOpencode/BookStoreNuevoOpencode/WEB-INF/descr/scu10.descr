@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.ScriptUnitService" name="Calculate Age">
+  <Script path="WEB-INF/descr/groovy/Over18user.groovy"/>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Calculate Age</ModelName>
+    <ParentContainer>opg13</ParentContainer>
+    <ParentModule>hym53</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="scu10">scu10.timein</OperationParam>
+      <Params>mc|sp|cru9.entityBeans|cmplink|link|cru9.User2Group.groupOID|inn12.isnotnull|lgu2.username|lgu2.password|smc|cru9.User2DefaultGroup.groupOID|mssu5.shownMessages</Params>
+    </OperationParams>
+    <SecondaryIncomingLinks>ln125</SecondaryIncomingLinks>
+    <OutgoingLinks>
+      <Link resultCode="success">oln115</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

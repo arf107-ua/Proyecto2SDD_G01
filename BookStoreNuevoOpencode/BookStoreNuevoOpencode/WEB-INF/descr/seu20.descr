@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Book">
+  <MaxResults/>
+  <Query entity="ent1">
+    <Input id="p0" param="kcond10.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att26" name="price" index="1"/>
+    <Output id="att10" name="title" index="2"/>
+    <Output id="att12" name="coverThumbnail" blob="true" index="3"/>
+    <HQL>select a_book.oid, d_price.value, a_book.title, a_book.coverThumbnailRef from Book a_book left join a_book.priceBean d_price
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Select Book</ModelName>
+    <ParentContainer>opg11</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="seu20">kcond10.att60</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln103</Link>
+      <Link resultCode="success" transport="true">ln29</Link>
+      <Link resultCode="error" transport="true">ln29</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

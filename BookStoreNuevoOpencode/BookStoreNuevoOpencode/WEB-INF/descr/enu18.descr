@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Review Information">
+  <Entity>ent9</Entity>
+  <Query entity="ent9">
+    <Input id="p0" param="enu18.att33" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from EditorialReview a_editorialReview
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_editorialReview.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld38" name="reviewer" type="string" localized="false" attributeId="att34"></Field>
+    <Field id="fld39" name="review" type="text" localized="false" attributeId="att35"></Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu18" linkId="ln87" action="validate"/>
+  </wr:Validation>
+</Descriptor>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page14</Target>
+  <Secure>false</Secure>
+  <Source>hinu1</Source>
+  <SourcePage>page14</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>pwu7.newSortAttribute|pwu7.sortCriteria|pwu8.sortCriteria|pwu8.newSortAttribute|hinu1.newSortAttribute|hinu1.sortCriteria|rcond5.att62|var6|hinu1.current.att62|var10</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="rcond5.att62" sourceUnit="hinu1" sourceParam="data[].att62"/>
+    <ContextPropagation targetParam="var6" value="false"/>
+    <ContextPropagation targetParam="var10" value="true"/>
+    <ContextPropagation targetParam="hinu1.current.att62" sourceUnit="hinu1" sourceParam="data[].att62"/>
+  </ContextPropagations>
+</Descriptor>

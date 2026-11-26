@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.DataUnitService" name="Details">
+  <Query entity="ent1">
+    <Input id="p0" param="kcond4.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att15" name="comments" index="1"/>
+    <Output id="att14" name="rating" index="2"/>
+    <Output id="att26" name="price" index="3"/>
+    <Output id="att17" name="authorsList" index="4"/>
+    <Output id="att16" name="rewiews" index="5"/>
+    <Output id="att11" name="listPrice" index="6"/>
+    <Output id="att10" name="title" index="7"/>
+    <Output id="att36" name="cover" blob="true" index="8"/>
+    <Output id="att9" name="description" index="9"/>
+    <Output id="att40" name="discount" index="10"/>
+    <Output id="att1" name="category" index="11"/>
+    <HQL>select a_book.oid, d_comments.value, a_book.rating, d_price.value, a_book.authorsList, d_rewiews.value, a_book.listPrice, a_book.title, a_book.coverRef, a_book.description, a_book.discount, a_category_rel8.category from Book a_book left join a_book.bookToCategory a_category_rel8 left join a_book.commentsBean d_comments left join a_book.priceBean d_price left join a_book.rewiewsBean d_rewiews
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+</Descriptor>

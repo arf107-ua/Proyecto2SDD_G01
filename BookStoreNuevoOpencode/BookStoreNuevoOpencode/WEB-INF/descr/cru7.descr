@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.CreateUnitService" name="Create Cart Item">
+  <Entity>ent5</Entity>
+  <BulkInsert>true</BulkInsert>
+  <SkipBlankRecords>false</SkipBlankRecords>
+  <DeleteAllBefore/>
+  <Field param="cru7.att30" type="integer" attribute="att30">oid</Field>
+  <Field param="cru7.att32" type="float" attribute="att32">unitaryAmount</Field>
+  <Field param="cru7.att55" type="string" attribute="att55">product</Field>
+  <Field param="cru7.att56" type="integer" attribute="att56">quantity</Field>
+  <Field param="cru7.att20" type="string" attribute="att20">title</Field>
+  <Field param="cru7.att22" type="blob" attribute="att22">coverThumbnail</Field>
+  <Association name="itemCartToCart" direct="true" inverseName="cartToItemCart" oneToOne="false" maxCardMany="false">
+    <QueryInput id="oid" param="cru7.role2.att25" type="integer"/>
+    <Query>from Cart _e where _e.oid = :oid</Query>
+  </Association>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Create Cart Item</ModelName>
+    <ParentContainer>opg11</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="cru7">cru7.role2.att25</OperationParam>
+      <OperationParam unit="cru7">cru7.entityBeans</OperationParam>
+      <OperationParam unit="cru7">cru7.att32</OperationParam>
+      <OperationParam unit="cru7">cru7.att20</OperationParam>
+      <OperationParam unit="cru7">cru7.att55</OperationParam>
+      <OperationParam unit="cru7">cru7.att22</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln104</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

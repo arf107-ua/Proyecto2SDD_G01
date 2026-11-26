@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>mfu4</Target>
+  <Secure>false</Secure>
+  <Source>icu4</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <StartsTransaction>true</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="mfu4.entityBeans" sourceUnit="icu4" sourceParam="icp11"/>
+    <ContextPropagation targetParam="kcond7.att62" sourceUnit="icu4" sourceParam="icp10"/>
+    <ContextPropagation targetParam="mfu4.rel10.att62" sourceUnit="icu4" sourceParam="icp12"/>
+  </ContextPropagations>
+</Descriptor>

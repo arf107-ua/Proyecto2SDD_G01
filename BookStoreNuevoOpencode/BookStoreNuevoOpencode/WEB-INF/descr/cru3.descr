@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.CreateUnitService" name="Create Order">
+  <Entity>ent12</Entity>
+  <BulkInsert>false</BulkInsert>
+  <SkipBlankRecords>false</SkipBlankRecords>
+  <Field param="cru3.att45" type="integer" attribute="att45">oid</Field>
+  <Field param="cru3.att72" type="timestamp" attribute="att72">date</Field>
+  <Field param="cru3.att6" type="boolean" attribute="att6">status</Field>
+  <Association name="orderToUser" direct="true" inverseName="userToOrder" oneToOne="false" maxCardMany="false">
+    <QueryInput id="oid" param="cru3.rel27.userOID" type="integer"/>
+    <Query>from User _e where _e.oid = :oid</Query>
+  </Association>
+  <Association name="orderToOrderItem" direct="false" inverseName="orderItemToOrder" oneToOne="false" maxCardMany="true">
+    <QueryInput id="oid" param="cru3.role6.att21" type="integer"/>
+    <Query>from OrderItem _e where _e.oid = :oid</Query>
+  </Association>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Create Order</ModelName>
+    <ParentContainer>opg6</ParentContainer>
+    <ParentModule>hym55</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="cru3">cru3.rel27.userOID</OperationParam>
+      <OperationParam unit="cru3">cru3.att6</OperationParam>
+      <OperationParam unit="cru3">cru3.att72</OperationParam>
+      <Params>cru5.role5.att45|mc|ocp6|cru5.role7.att60|cru5.att31</Params>
+    </OperationParams>
+    <PrecedingIncomingLinks>ln112</PrecedingIncomingLinks>
+    <OutgoingLinks>
+      <Link resultCode="success">oln79</Link>
+      <Link resultCode="error">kln11</Link>
+      <Link resultCode="success" transport="true">ln111</Link>
+      <Link resultCode="error" transport="true">ln111</Link>
+      <Link resultCode="success" transport="true">ln113</Link>
+      <Link resultCode="error" transport="true">ln113</Link>
+      <Link resultCode="error.opg6">kln11</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

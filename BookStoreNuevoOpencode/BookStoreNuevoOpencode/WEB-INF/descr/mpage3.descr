@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Master Page">
+  <ParentContainer>sv1</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <IsMasterPage>true</IsMasterPage>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations knownEffects="UserCtxParam|#pr#">
+    <Navigation name="0" nonContextual="true" interPage="always" links="mpage3"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="mpage3.link"/>
+    <Navigation name="2" links="mpage3.auto-link"/>
+    <Navigation name="3" links="mpage3.auto-link" selectiveRefresh="true"/>
+    <Navigation name="4" links="ln103|validation-failed"/>
+    <Navigation name="5" links="ln103|impl" postPropagatedLink="ln103"/>
+    <Navigation name="6" links="ln104|impl" postPropagatedLink="ln104"/>
+    <Navigation name="7" links="ln2a|impl" postPropagatedLink="ln2a"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="3|2|7|6|5|4" futile=""/>
+  </UselessPreserves>
+  <LinkSequence>ln1a</LinkSequence>
+  <UnitComputations>
+    <UnitComputation unit="enu4" formBased="true">
+      <NavigationCondition selectiveRefresh="true"/>
+      <RefreshFormAll navs="1|0|7|6|5"/>
+    </UnitComputation>
+    <UnitComputation unit="mssu6">
+      <NavigationCondition selectiveRefresh="true"/>
+    </UnitComputation>
+    <UnitComputation unit="gtu1a">
+      <NavigationCondition selectiveRefresh="true" effects="UserCtxParam|#pr#"/>
+    </UnitComputation>
+    <UnitComputation unit="dau1a">
+      <NavigationCondition selectiveRefresh="true" effects="UserCtxParam|#pr#"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln103</ManualLink>
+    <ManualLink>ln104</ManualLink>
+    <ManualLink>ln2a</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables></Variables>
+  <Conditions>
+    <Condition id="cexpr7" name="seelogin" xml:space="preserve">UserCtxParam == '0'</Condition>
+  </Conditions>
+  <Layouts>
+    <Layout id="mpage3_customlocation_0">
+      <Layout id="mpage3_grid_0">
+        <Layout id="mpage3_cell_0">
+          <Layout id="dau1a_0" unitId="dau1a"></Layout>
+        </Layout>
+      </Layout>
+    </Layout>
+    <Layout id="mpage3_customlocation_1">
+      <Layout id="mpage3_grid_1">
+        <Layout id="mpage3_cell_1">
+          <Layout id="enu4_0" unitId="enu4"></Layout>
+          <Layout id="mssu6_0" unitId="mssu6"></Layout>
+        </Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params/>
+    </PreservedContextParams>
+    <PreservedContextParams selectiveRefresh="true">
+      <Params/>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Master Page</ModelName>
+    <NavigationAncestors>sv1</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="dau1a">kcond2a.userOID</PageParam>
+      <PageParam preservedByForm="true">lgu3.username</PageParam>
+      <PageParam preservedByForm="true" confidential="true">lgu3.password</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

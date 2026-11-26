@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.db.AccessService" name="Access Service">
+  <Database>db5</Database>
+  <AccessQueries>
+    <!-- group module query using group2module relationship -->
+    <Query>SELECT m.moduleId FROM Module m JOIN m.moduleToGroup g WHERE g.oid = :groupOid</Query>
+    <!-- group module query using group2defaultmodule relationship -->
+    <Query>SELECT m.moduleId FROM Module m JOIN m.defaultModuleToGroup g WHERE g.oid = :groupOid</Query>
+  </AccessQueries>
+  <GroupQueries>
+    <!--group query using user2group and group2module relationships-->
+    <Query>SELECT g.oid, m.moduleId FROM Group g JOIN g.groupToModule m JOIN g.groupToUser u WHERE u.oid = :userOid</Query>
+    <!--group query using user2defaultgroup and group2module relationships-->
+    <Query>SELECT g.oid, m.moduleId FROM Group g JOIN g.groupToModule m JOIN g.defaultGroupToUser u WHERE u.oid = :userOid</Query>
+    <!--group query using user2group and group2defaultmodule relationships-->
+    <Query>SELECT g.oid, m.moduleId FROM Group g JOIN g.groupToDefaultModule m JOIN g.groupToUser u WHERE u.oid = :userOid</Query>
+    <!--group query using user2defaultgroup and group2defaultmodule relationships-->
+    <Query>SELECT g.oid, m.moduleId FROM Group g JOIN g.groupToDefaultModule m JOIN g.defaultGroupToUser u WHERE u.oid = :userOid</Query>
+  </GroupQueries>
+  <StrictModuleAccess/>
+</Descriptor>

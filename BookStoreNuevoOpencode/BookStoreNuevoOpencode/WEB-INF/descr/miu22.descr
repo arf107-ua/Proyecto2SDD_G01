@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Compute Saving">
+  <Module operation="true" singleLayout="false">opm5</Module>
+  <InputCollectorId>icu6</InputCollectorId>
+  <InputParameter>icp17</InputParameter>
+  <InputParameter>icp18</InputParameter>
+  <InputParameter>icp19</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Compute Saving</ModelName>
+    <ParentContainer>area5</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area5</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu22">miu22.icp18</OperationParam>
+      <OperationParam unit="miu22">miu22.icp19</OperationParam>
+      <OperationParam unit="miu22">miu22.icp17</OperationParam>
+      <Params>enu3.att60|mssu45.shownMessages|sp|pwu15.sortCriteria|link|pwu15.newSortAttribute|fld17_slot|cmplink|acond33|fld24_slot|acond32|fld16_slot|pwu15.block|fld30_slot|smc|acond34</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln33</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

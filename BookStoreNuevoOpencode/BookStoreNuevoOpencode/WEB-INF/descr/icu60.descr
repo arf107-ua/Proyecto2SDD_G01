@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Cart Key">icp179</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>hym49</ParentContainer>
+    <ParentModule>hym49</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu60">icp179</OperationParam>
+      <Params>kcond46.att45|mc|rcond25.att45</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln229</Link>
+      <Link resultCode="success" transport="true">ln247</Link>
+      <Link resultCode="error" transport="true">ln247</Link>
+      <Link resultCode="success" transport="true">ln248</Link>
+      <Link resultCode="error" transport="true">ln248</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.ModelService" crc="Q291bnRyeUlTT0N0eFBhcmFtR3JvdXBDdHhQYXJhbUxhbmd1YWdlSVNPQ3R4UGFyYW1Vc2VyQ3R4UGFyYW0=" enterpriseApplication="false">
+  <WebRatioVersion>7.2.18</WebRatioVersion>
+  <WebRatioBuildId>201903231300</WebRatioBuildId>
+  <WebContainer httpPort="8080" httpsPort="8443" defaultApplicationEncoding="UTF-8" defaultServerEncoding="ISO-8859-1" useDefaultURLEncoding="false" serverName="" useAbsoluteUrl="false" httpRequestHelperClass="com.webratio.struts.DefaultHttpRequestHelper" maxUploadFileSize="12M" defaultCookieTimeout="30"/>
+  <AdminArea username="manager" password="7bdDcMB2eEt2zrccBg94IjgBBJyMSQqADsQuQiPRyom4/4uCGHnCo9+wawJLw6KZDKEb5E3kOCFEdsKXl4GcOHy7g8g=" cryptedPassword="true"/>
+  <WebModel defaultLoginPage="WebRatio_Default.login.jsp" defaultExpirePage="WRDefault_Default.expire.jsp" defaultErrorPage="WebRatio_Default.error.jsp">
+    <SiteView id="sv1" homePage="page14" name="Public" home="true" loginPage="WebRatio_Default.login.jsp" expirePage="WRDefault_Default.expire.jsp" errorPage="WebRatio_Default.error.jsp">
+      <Area id="area6" name="Main Content" topLevel="true" defaultPage="page14"/>
+    </SiteView>
+    <SiteView id="sv3" homePage="page5" name="Administration" home="false" protected="true" loginPage="WebRatio_Default.login.jsp" expirePage="WRDefault_Default.expire.jsp" errorPage="WebRatio_Default.error.jsp">
+      <Area id="area1" name="Category Management" topLevel="true" defaultPage="page5"/>
+      <Area id="area2" name="Order Management" topLevel="true" defaultPage="page42"/>
+      <Area id="area3" name="Book Search" topLevel="true" defaultPage="page1"/>
+      <Area id="area5" name="Book Management" topLevel="true" defaultPage="page43"/>
+    </SiteView>
+    <ModuleView id="mov1">
+      <HybridModule id="hym49" name="Order Details"/>
+      <HybridModule id="hym42" name="Edit Parent"/>
+      <HybridModule id="hym43" name="Delete Category"/>
+      <HybridModule id="hym44" name="Save Reviews">
+        <OperationGroup id="opg3" name="Save Review" koLink="kln25"/>
+      </HybridModule>
+    </ModuleView>
+    <ModuleView id="mov2">
+      <HybridModule id="hym50" name="Author Details"/>
+      <HybridModule id="hym52" name="Edit Editorial Reviews">
+        <OperationGroup id="opg9" name="Modify Review" koLink="kln15"/>
+      </HybridModule>
+      <HybridModule id="hym56" name="Save Comment">
+        <OperationGroup id="opg12" name="Save Comment" koLink="kln21"/>
+      </HybridModule>
+      <HybridModule id="hym53" name="Registration">
+        <OperationGroup id="opg13" name="Register"/>
+      </HybridModule>
+      <HybridModule id="hym1" name="User's Cart"/>
+      <HybridModule id="hym54" name="Export Cart As PDF">
+        <Page id="page72" name="Cart" loginPage="WebRatio_Default.login.jsp" expirePage="WRDefault_Default.expire.jsp" errorPage="WebRatio_Default.error.jsp"/>
+      </HybridModule>
+      <HybridModule id="hym55" name="Save Order">
+        <OperationGroup id="opg6" name="Save Order" koLink="kln11"/>
+      </HybridModule>
+    </ModuleView>
+  </WebModel>
+  <SessionParameters>
+    <SessionParameter name="CountryISOCtxParam" type="string">CountryISOCtxParam</SessionParameter>
+    <SessionParameter name="GroupCtxParam" type="string">GroupCtxParam</SessionParameter>
+    <SessionParameter name="LanguageISOCtxParam" type="string">LanguageISOCtxParam</SessionParameter>
+    <SessionParameter name="UserCtxParam" type="string">UserCtxParam</SessionParameter>
+  </SessionParameters>
+  <ServiceDataProviders>
+    <CookieStorageProvider id="userCredentials" name="USER_CREDENTIALS" cookieName="USER_CREDENTIALS" encryptionKey="2586EHI1HC" _sel="t"/>
+  </ServiceDataProviders>
+  <LinkPreservedParameters>
+    <LinkPreservedParameter>boxed</LinkPreservedParameter>
+    <LinkPreservedParameter>fllbck</LinkPreservedParameter>
+  </LinkPreservedParameters>
+  <DefaultFileEncoding/>
+  <Statistics pages="22" units="199"/>
+  <AutoLoadServices>_i18n|_job.manager</AutoLoadServices>
+</Descriptor>

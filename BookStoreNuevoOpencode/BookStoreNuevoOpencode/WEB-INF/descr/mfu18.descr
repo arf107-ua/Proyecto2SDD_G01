@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.ModifyUnitService" name="Modify Order">
+  <BulkUpdate>false</BulkUpdate>
+  <Entity>ent12</Entity>
+  <ModifiedAttributes>att6</ModifiedAttributes>
+  <ModifiedRoles/>
+  <FetchMode keyCondition="kcond45">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Modify Order</ModelName>
+    <ParentContainer>hym49</ParentContainer>
+    <ParentModule>hym49</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mfu18">kcond45.att45</OperationParam>
+      <OperationParam unit="mfu18">mfu18.att6</OperationParam>
+      <Params>kcond46.att45|mc|sp|cmplink|link|rcond25.att45|smc</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln230</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

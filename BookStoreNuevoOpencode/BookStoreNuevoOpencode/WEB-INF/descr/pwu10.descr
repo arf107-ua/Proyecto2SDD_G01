@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="My Books">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="" blockWindow=""/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent5">
+    <Output id="att30" name="oid" index="0"/>
+    <Output id="att46" name="partialAmount" index="1"/>
+    <Output id="att32" name="unitaryAmount" index="2"/>
+    <Output id="att22" name="coverThumbnail" blob="true" index="3"/>
+    <Output id="att20" name="title" index="4"/>
+    <Output id="att56" name="quantity" index="5"/>
+    <HQL>select a_cartItem.oid, d_partialAmount.value, a_cartItem.unitaryAmount, a_cartItem.coverThumbnailRef, a_cartItem.title, a_cartItem.quantity from CartItem a_cartItem left join a_cartItem.partialAmountBean d_partialAmount order by $$SORT_CRITERIA$$</HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att30" dynamic="true" order="asc">a_cartItem.oid</Attribute>
+    <Attribute id="att32" dynamic="true" order="asc">a_cartItem.unitaryAmount</Attribute>
+    <Attribute id="att46" dynamic="true" order="asc">d_partialAmount.value</Attribute>
+    <Attribute id="att55" dynamic="true" order="asc">a_cartItem.product</Attribute>
+    <Attribute id="att56" dynamic="true" order="asc">a_cartItem.quantity</Attribute>
+    <Attribute id="att20" dynamic="true" order="asc">a_cartItem.title</Attribute>
+    <Attribute id="att30" dynamic="false" order="asc">a_cartItem.oid</Attribute>
+    <Attribute id="att32" dynamic="false" order="asc">a_cartItem.unitaryAmount</Attribute>
+    <Attribute id="att46" dynamic="false" order="asc">d_partialAmount.value</Attribute>
+    <Attribute id="att55" dynamic="false" order="asc">a_cartItem.product</Attribute>
+    <Attribute id="att56" dynamic="false" order="asc">a_cartItem.quantity</Attribute>
+    <Attribute id="att20" dynamic="false" order="asc">a_cartItem.title</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu10" linkId="ln18" action="validate"/>
+    <wr:ValidationLink elementId="pwu10" linkId="ln20" action="validate"/>
+    <wr:Condition elementId="pwu10">not(cexpr11)</wr:Condition>
+  </wr:Validation>
+</Descriptor>

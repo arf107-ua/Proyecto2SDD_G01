@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.DataUnitService" name="Details">
+  <Query entity="ent6">
+    <Input id="p0" param="kcond14.att62" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att62" name="oid" index="0"/>
+    <Output id="att13" name="books" index="1"/>
+    <Output id="att19" name="category" index="2"/>
+    <HQL>select a_category.oid, d_books.value, a_category.category from Category a_category left join a_category.booksBean d_books
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_category.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+</Descriptor>

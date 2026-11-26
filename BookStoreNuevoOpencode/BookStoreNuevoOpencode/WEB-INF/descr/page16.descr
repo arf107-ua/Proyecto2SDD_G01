@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Related Categories">
+  <ParentContainer>area6</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage ignore="true"/>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations>
+    <Navigation name="0" nonContextual="true" interPage="always" links="page16"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page16.link"/>
+    <Navigation name="2" links="page16.auto-link"/>
+    <Navigation name="3" interPage="always" links="ln63"/>
+    <Navigation name="4" links="ln66"/>
+    <Navigation name="5" links="pwu11att10"/>
+    <Navigation name="6" links="pwu11att10" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="2|5|4" futile=""/>
+    <UselessPreserve navs="6" futile="hinu3.current.att62|rcond8.att62"/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="hinu3"></UnitComputation>
+    <UnitComputation unit="pwu11" formBased="true">
+      <NavigationCondition selectiveRefresh="true"/>
+      <RefreshFormAll navs="3|1|0"/>
+      <RefreshForm navs="4" inputs="rcond3.att62"/>
+      <RefreshForm selectiveRefresh="true" navs="6" inputs="pwu11.newSortAttribute|pwu11.sortCriteria"/>
+      <RefreshForm navs="5" inputs="pwu11.newSortAttribute|pwu11.sortCriteria"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln66</ManualLink>
+    <ManualLink>ln64</ManualLink>
+    <ManualLink>pwu11att10</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables>
+    <Variable id="var13" name="showlist" value="false">
+      <NavigationCondition selectiveRefresh="true"/>
+    </Variable>
+  </Variables>
+  <Conditions>
+    <Condition id="cexpr13" name="seelist" variables="var13" xml:space="preserve">showlist == "true"</Condition>
+  </Conditions>
+  <Layouts>
+    <Layout id="page16_grid_0">
+      <Layout id="page16_cell_0">
+        <Layout id="hinu3_0" unitId="hinu3"></Layout>
+      </Layout>
+      <Layout id="page16_cell_4">
+        <Layout id="pwu11_0" unitId="pwu11"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>rcond8.att62|hinu3.current.att62|var13|rcond3.att62|pwu11.newSortAttribute|pwu11.sortCriteria</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Related Categories</ModelName>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="hinu3">hinu3.current.att62</PageParam>
+      <PageParam unit="hinu3">rcond8.att62</PageParam>
+      <PageParam unit="pwu11">rcond3.att62</PageParam>
+      <PageParam unit="pwu11">pwu11.newSortAttribute</PageParam>
+      <PageParam unit="pwu11">pwu11.sortCriteria</PageParam>
+      <PageParam>var13</PageParam>
+      <PageParam>hinu1.newSortAttribute</PageParam>
+      <PageParam>hinu1.sortCriteria</PageParam>
+      <PageParam>hinu1.current.att62</PageParam>
+      <PageParam>hinu1.block</PageParam>
+      <PageParam>pwu8.block</PageParam>
+      <PageParam>rcond5.att62</PageParam>
+      <PageParam>pwu8.sortCriteria</PageParam>
+      <PageParam>pwu8.newSortAttribute</PageParam>
+      <PageParam>pwu7.newSortAttribute</PageParam>
+      <PageParam>pwu7.sortCriteria</PageParam>
+      <PageParam>var6</PageParam>
+      <PageParam>var10</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Book List">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="" blockWindow=""/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent1">
+    <Input id="p0" param="rcond26.att61" type="integer" implied="false" expandStyle="in"/>
+    <Input id="p1" param="kcond2.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att37" name="language" index="1"/>
+    <Output id="att10" name="title" index="2"/>
+    <Output id="att39" name="pages" index="3"/>
+    <Output id="att38" name="published" index="4"/>
+    <Output id="att12" name="coverThumbnail" blob="true" index="5"/>
+    <HQL>select a_book.oid, a_book.language, a_book.title, a_book.pages, a_book.published, a_book.coverThumbnailRef from Book a_book
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_book.oid in(select a_book_p0.source_oid from Rel_Book_to_bookToAuthor a_book_p0 where a_book_p0.target_oid in(?))})) and (({[p1]a_book.oid not in(?)}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att12" dynamic="true" order="asc">a_book.coverThumbnailRef</Attribute>
+    <Attribute id="att10" dynamic="true" order="asc">a_book.title</Attribute>
+    <Attribute id="att37" dynamic="true" order="asc">a_book.language</Attribute>
+    <Attribute id="att39" dynamic="true" order="asc">a_book.pages</Attribute>
+    <Attribute id="att38" dynamic="true" order="asc">a_book.published</Attribute>
+    <Attribute id="att12" dynamic="false" order="asc">a_book.coverThumbnailRef</Attribute>
+    <Attribute id="att10" dynamic="false" order="asc">a_book.title</Attribute>
+    <Attribute id="att37" dynamic="false" order="asc">a_book.language</Attribute>
+    <Attribute id="att39" dynamic="false" order="asc">a_book.pages</Attribute>
+    <Attribute id="att38" dynamic="false" order="asc">a_book.published</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu14" linkId="ln251" action="validate"/>
+  </wr:Validation>
+</Descriptor>

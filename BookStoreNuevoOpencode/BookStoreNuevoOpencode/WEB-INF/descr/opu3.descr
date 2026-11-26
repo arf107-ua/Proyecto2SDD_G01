@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.NoOpOperationUnitService" name="Cancel">
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Cancel</ModelName>
+    <ParentContainer>area5</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area5</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>enu3.att60|mssu45.shownMessages|sp|pwu15.sortCriteria|link|pwu15.newSortAttribute|fld17_slot|cmplink|acond33|fld24_slot|fld16_slot|acond32|fld30_slot|pwu15.block|smc|acond34</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln40</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

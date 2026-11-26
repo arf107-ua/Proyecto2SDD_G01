@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.DeleteUnitService" name="Delete Book">
+  <Entity>ent1</Entity>
+  <CascadeDeleteRoles/>
+  <FetchMode keyCondition="kcond6">HQL</FetchMode>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Delete Book</ModelName>
+    <ParentContainer>area3</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area3</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="dlu1">kcond6.att60</OperationParam>
+      <Params>sp|enu16.att60|link|pwu3.block|acond5|mssu46.shownMessages|acond7|var14|pwu3.sortCriteria|cmplink|pwu3.newSortAttribute|pwu3.current.att60|smc|acond26</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln7</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

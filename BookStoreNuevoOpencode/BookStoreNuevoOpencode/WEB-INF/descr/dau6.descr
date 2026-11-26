@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.DataUnitService" name="Details">
+  <Query entity="ent3">
+    <Output id="att25" name="oid" index="0"/>
+    <Output id="att28" name="date" index="1"/>
+    <Output id="att29" name="totalAmount" index="2"/>
+    <HQL>select a_cart.oid, a_cart.date, d_totalAmount.value from Cart a_cart left join a_cart.totalAmountBean d_totalAmount</HQL>
+  </Query>
+</Descriptor>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Editorial Review Information">
+  <Entity>ent9</Entity>
+  <Query entity="ent9">
+    <Input id="p0" param="enu19.att33" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from EditorialReview a_editorialReview
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_editorialReview.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld41" name="reviewer" type="string" localized="false" attributeId="att34">
+      <Slot id="fld41_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld42" name="review" type="text" localized="false" attributeId="att35">
+      <Slot id="fld42_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld43" name="added on" type="timestamp" localized="false" attributeId="att49" serverOnly="true">
+      <Slot id="fld43_slot" label="true" output="true"/>
+    </Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu19" linkId="ln114" action="validate"/>
+    <wr:ValidationLink elementId="enu19" linkId="ln99" action="validate"/>
+  </wr:Validation>
+</Descriptor>

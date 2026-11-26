@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.Category" table="`CATEGORY`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="category" column="`CATEGORY`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <set name="categoryToBook" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`CATEGORY_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.Book" not-found="exception" embed-xml="true"/>
+    </set>
+    <set name="categoryToSubCategory" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`CATEGORY_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.Category" not-found="exception" embed-xml="true"/>
+    </set>
+    <many-to-one name="subCategoryToCategory" class="com.webratio.webapp.Category" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`CATEGORY_OID`"/>
+    </many-to-one>
+    <set name="categoryToRelatedCategory" table="`CATEGORY_RELATED_CATEGORY`" schema="APP" inverse="false" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`CATEGORY_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Category" not-found="exception" embed-xml="true" unique="false">
+        <column name="`CATEGORY_OID_2`"/>
+      </many-to-many>
+    </set>
+    <set name="relatedCategoryToCategory" table="`CATEGORY_RELATED_CATEGORY`" schema="APP" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`CATEGORY_OID_2`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Category" not-found="exception" embed-xml="true" unique="false">
+        <column name="`CATEGORY_OID`"/>
+      </many-to-many>
+    </set>
+    <many-to-one name="hasParentBean" class="com.webratio.webapp.Category_HasParentBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <many-to-one name="booksBean" class="com.webratio.webapp.Category_BooksBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+  </class>
+  <!-- mapping for derived attribute 'has parent[att48]' -->
+  <class name="com.webratio.webapp.Category_HasParentBean" table="`CATEGORY_HAS_PARENT_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Integer" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for derived attribute '# books[att13]' -->
+  <class name="com.webratio.webapp.Category_BooksBean" table="`CATEGORY_BOOKS_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Integer" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'CategoryToBook[rel7]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Category_to_categoryToBook" table="`BOOK`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`CATEGORY_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'CategoryToSub Category[rel9]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Category_to_categoryToSubCategory" table="`CATEGORY`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`CATEGORY_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'Sub CategoryToCategory[rel10]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Category_to_subCategoryToCategory" table="`CATEGORY`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`CATEGORY_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'CategoryToRelated Category[role3]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Category_to_categoryToRelatedCategory" table="`CATEGORY_RELATED_CATEGORY`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`CATEGORY_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`CATEGORY_OID_2`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'Related CategoryToCategory[role4]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Category_to_relatedCategoryToCategory" table="`CATEGORY_RELATED_CATEGORY`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`CATEGORY_OID_2`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`CATEGORY_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+</hibernate-mapping>

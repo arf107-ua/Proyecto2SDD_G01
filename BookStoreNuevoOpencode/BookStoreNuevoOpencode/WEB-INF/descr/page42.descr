@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Order Management">
+  <ParentContainer>area2</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>true</CheckPermission>
+  <PermissionElement>sv3</PermissionElement>
+  <MasterPage>mpage1</MasterPage>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations knownEffects="#pr#">
+    <Navigation name="0" nonContextual="true" interPage="always" links="page42"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page42.link"/>
+    <Navigation name="2" links="page42.auto-link"/>
+    <Navigation name="3" links="page42.auto-link" selectiveRefresh="true"/>
+    <Navigation name="4" links="ln181|validation-failed"/>
+    <Navigation name="5" links="ln182|validation-failed"/>
+    <Navigation name="6" links="ln181"/>
+    <Navigation name="7" links="ln182"/>
+    <Navigation name="8" links="ln28|impl" postPropagatedLink="ln28"/>
+    <Navigation name="9" links="ln28|impl" selectiveRefresh="true" postPropagatedLink="ln28"/>
+    <Navigation name="10" links="ln28|oln5" effects="#pr#"/>
+    <Navigation name="11" links="ln28|oln5" selectiveRefresh="true" effects="#pr#"/>
+    <Navigation name="12" links="ln50|impl" postPropagatedLink="ln50"/>
+    <Navigation name="13" interPage="always" links="miu7.enter|oln5" effects="#pr#"/>
+    <Navigation name="14" links="pwu13att47"/>
+    <Navigation name="15" links="pwu13att47" selectiveRefresh="true"/>
+    <Navigation name="16" links="pwu13att6"/>
+    <Navigation name="17" links="pwu13att6" selectiveRefresh="true"/>
+    <Navigation name="18" links="pwu13att7"/>
+    <Navigation name="19" links="pwu13att7" selectiveRefresh="true"/>
+    <Navigation name="20" links="pwu13att72"/>
+    <Navigation name="21" links="pwu13att72" selectiveRefresh="true"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="19|17|18|15|16|14|12|21|20|7|6|5|4|8" effects="#pr#" futile=""/>
+    <UselessPreserve navs="19|17|18|15|16|14|12|21|2|20|7|6|5|4|8" effects="-" futile=""/>
+    <UselessPreserve navs="3|2|10|9|11" effects="#pr#" futile="acond27|acond28|pwu13.newSortAttribute|pwu13.sortCriteria"/>
+    <UselessPreserve navs="3|10|9|11" effects="-" futile="acond27|acond28|pwu13.newSortAttribute|pwu13.sortCriteria"/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="enu22" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="11" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" navs="3|11" effects="#pr#"/>
+      <RefreshFormAll selectiveRefresh="true" navs="11"/>
+      <RefreshFormAll navs="1|10|0|8|13|12"/>
+    </UnitComputation>
+    <UnitComputation unit="pwu13" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="3|21|19|17|15|11" effects="#pr#"/>
+      <NavigationCondition selectiveRefresh="true" navs="21|19|17|15|11" effects="-"/>
+      <RefreshFormAll selectiveRefresh="true" navs="11"/>
+      <RefreshFormAll navs="1|10|0|8|13|12"/>
+      <RefreshForm navs="7" inputs="acond27|acond28"/>
+      <RefreshForm selectiveRefresh="true" navs="21|19|17|15" inputs="pwu13.sortCriteria|pwu13.newSortAttribute"/>
+      <RefreshForm navs="20|18|16|14" inputs="pwu13.sortCriteria|pwu13.newSortAttribute"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln181</ManualLink>
+    <ManualLink>ln182</ManualLink>
+    <ManualLink>ln28</ManualLink>
+    <ManualLink>ln50</ManualLink>
+    <ManualLink>pwu13att72</ManualLink>
+    <ManualLink>pwu13att7</ManualLink>
+    <ManualLink>pwu13att47</ManualLink>
+    <ManualLink>pwu13att6</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page42_grid_0">
+      <Layout id="page42_cell_0">
+        <Layout id="enu22_0" unitId="enu22"></Layout>
+      </Layout>
+      <Layout id="page42_cell_12">
+        <Layout id="pwu13_0" unitId="pwu13"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>acond27|acond28|pwu13.newSortAttribute|pwu13.sortCriteria</Params>
+    </PreservedContextParams>
+    <PreservedContextParams selectiveRefresh="true">
+      <Params/>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Order Management</ModelName>
+    <NavigationAncestors>sv3|area2</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="pwu13">acond27</PageParam>
+      <PageParam unit="pwu13">acond28</PageParam>
+      <PageParam unit="pwu13">pwu13.sortCriteria</PageParam>
+      <PageParam unit="pwu13">pwu13.newSortAttribute</PageParam>
+      <PageParam>miu7.icp179</PageParam>
+      <PageParam>miu6.icp3</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

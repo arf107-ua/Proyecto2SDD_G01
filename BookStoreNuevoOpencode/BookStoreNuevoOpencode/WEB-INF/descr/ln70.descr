@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page43</Target>
+  <Secure>false</Secure>
+  <Source>gctu4</Source>
+  <SourcePage>page43</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params>acond32|acond33|pwu15.block|pwu15.sortCriteria|pwu15.newSortAttribute|acond34|mssu45.shownMessages|fld17_slot|enu3.att60|fld24_slot|fld16_slot</Params>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="enu3.att60" value="$$NULL$$"/>
+    <ContextPropagation targetParam="fld24_slot" value="$$NULL$$"/>
+    <ContextPropagation targetParam="fld16_slot" value="$$NULL$$"/>
+    <ContextPropagation targetParam="fld17_slot" value="$$NULL$$"/>
+  </ContextPropagations>
+</Descriptor>

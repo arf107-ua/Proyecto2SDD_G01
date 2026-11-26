@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Compute Rating">
+  <Module operation="true" singleLayout="false">opm1</Module>
+  <InputCollectorId>icu2</InputCollectorId>
+  <InputParameter>icp5</InputParameter>
+  <InputParameter>icp2</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Compute Rating</ModelName>
+    <ParentContainer>area6</ParentContainer>
+    <MasterPage ignore="false">mpage3</MasterPage>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu18">miu18.icp2</OperationParam>
+      <OperationParam unit="miu18">miu18.icp5</OperationParam>
+      <Params>kcond4.att60|enu12.att60|sp|pwu6.sortCriteria|pwu5.block|link|rcond15.att60|rcond6.att60|sfld4_presel|pwu5.newSortAttribute|pwu6.newSortAttribute|cmplink|pwu6.block|smc|pwu5.sortCriteria|mssu1.shownMessages</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln31</Link>
+      <Link resultCode="success" transport="true">ln127</Link>
+      <Link resultCode="error" transport="true">ln127</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

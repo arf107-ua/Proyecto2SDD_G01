@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.operation.rtx.db.CreateUnitService" name="Create Comment">
+  <Entity>ent10</Entity>
+  <BulkInsert>true</BulkInsert>
+  <SkipBlankRecords>true</SkipBlankRecords>
+  <Field param="cru8.att41" type="integer" attribute="att41" notBlank="true">oid</Field>
+  <Field param="cru8.att42" type="text" attribute="att42" notBlank="true">comment</Field>
+  <Field param="cru8.att50" type="timestamp" attribute="att50" notBlank="true">addedOn</Field>
+  <Association name="commentToBook" direct="true" inverseName="bookToComment" oneToOne="false" maxCardMany="false">
+    <QueryInput id="oid" param="cru8.rel22.att60" type="integer"/>
+    <Query>from Book _e where _e.oid = :oid</Query>
+  </Association>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Create Comment</ModelName>
+    <ParentContainer>opg12</ParentContainer>
+    <ParentModule>hym56</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="cru8">cru8.att50</OperationParam>
+      <OperationParam unit="cru8">cru8.entityBeans</OperationParam>
+      <OperationParam unit="cru8">cru8.rel22.att60</OperationParam>
+      <Params>mc|sp|cmplink|link|smc|fld28_slot</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln110</Link>
+      <Link resultCode="error">kln21</Link>
+      <Link resultCode="error.opg12">kln21</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

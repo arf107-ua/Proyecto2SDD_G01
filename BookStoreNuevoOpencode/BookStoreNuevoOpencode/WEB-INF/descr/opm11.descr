@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.OperationModuleService">
+  <InputCollectorUnit name="Input" id="icu56">
+    <InputParameter id="icp152" name="Old Category Key"/>
+    <InputParameter id="icp153" name="New Category Key"/>
+  </InputCollectorUnit>
+  <OKCollectorUnits>okcu53</OKCollectorUnits>
+  <KOCollectorUnits>kocu7</KOCollectorUnits>
+  <OperationUnits>icu56|okcu53|kocu7|dlu6|dcnu1|mfu9|seu22</OperationUnits>
+</Descriptor>

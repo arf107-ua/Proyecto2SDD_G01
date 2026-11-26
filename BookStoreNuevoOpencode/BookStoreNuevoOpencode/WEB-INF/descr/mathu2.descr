@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.MathUnitService" name="Compute Price">
+  <MathUnit xmlns:gr="http://www.webratio.com/2006/WebML/Graph" id="mathu2" name="Compute Price" gr:x="0" gr:y="0" resultType="float" defaultExpression="Price - (Price * Discount) / 100" _sel="t">
+    <MathVariable id="mathv3" name="Price" _sel="t"/>
+    <MathVariable id="mathv4" name="Discount" _sel="t"/>
+    <OKLink id="oln35" name="OKLink19" to="mathu1" _sel="t">
+      <LinkParameter id="par162" name="Total" source="result" target="mathv1" _sel="t"/>
+    </OKLink>
+    <Link id="ln73" to="okcu6" type="transport" name="Link19" _sel="t">
+      <LinkParameter id="par167" source="result" name="Total" target="ocp9" _sel="t"/>
+    </Link>
+  </MathUnit>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Compute Price</ModelName>
+    <ParentContainer>opg15</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="mathu2">mathv4</OperationParam>
+      <OperationParam unit="mathu2">mathv3</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln35</Link>
+      <Link resultCode="success" transport="true">ln73</Link>
+      <Link resultCode="error" transport="true">ln73</Link>
+    </OutgoingLinks>
+  </WRParameterService>
+</Descriptor>

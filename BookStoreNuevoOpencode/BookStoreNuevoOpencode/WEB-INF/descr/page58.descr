@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Edit Parent">
+  <ParentContainer>hym42</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage ignore="true"/>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations>
+    <Navigation name="0" nonContextual="true" interPage="always" links="page58"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page58.link"/>
+    <Navigation name="2" links="page58.auto-link"/>
+    <Navigation name="3" interPage="always" links="icu51.enter|oln198"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="2" futile=""/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="hinu2"></UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln40</ManualLink>
+  </ManualLinks>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page58_grid_0">
+      <Layout id="page58_cell_0">
+        <Layout id="hinu2_0" unitId="hinu2"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>kcond19.att62|mc</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Edit Parent</ModelName>
+    <ParentModule>hym42</ParentModule>
+    <NavigationAncestors/>
+    <LinkIdRequired>false</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="hinu2">kcond19.att62</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>mc</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

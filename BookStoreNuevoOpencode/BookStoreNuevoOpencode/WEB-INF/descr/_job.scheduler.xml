@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<job-scheduling-data xmlns="http://www.quartz-scheduler.org/xml/JobSchedulingData" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.quartz-scheduler.org/xml/JobSchedulingData http://www.quartz-scheduler.org/xml/job_scheduling_data_2_0.xsd" version="2.0">
+  <processing-directives>
+    <overwrite-existing-data>true</overwrite-existing-data>
+  </processing-directives>
+  <schedule>
+    <job>
+      <name>job2</name>
+      <group>${GROUP_NAME}</group>
+      <description>Init Database</description>
+      <job-class>com.webratio.rtx.jobs.QuartzJob</job-class>
+      <durability>false</durability>
+      <recover>false</recover>
+      <job-data-map>
+        <entry>
+          <key>jobInstanceId</key>
+          <value>job2</value>
+        </entry>
+      </job-data-map>
+    </job>
+    <trigger>
+      <simple>
+        <name>trg1</name>
+        <group>${GROUP_NAME}</group>
+        <job-name>job2</job-name>
+        <job-group>${GROUP_NAME}</job-group>
+        <repeat-count>0</repeat-count>
+        <repeat-interval>0</repeat-interval>
+      </simple>
+    </trigger>
+  </schedule>
+</job-scheduling-data>

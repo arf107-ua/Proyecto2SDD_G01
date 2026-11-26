@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>page5</Target>
+  <Secure>false</Secure>
+  <Source>miu3</Source>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>false</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="fld11_slot" sourceUnit="miu3" sourceParam="ocp49"/>
+    <ContextPropagation targetParam="fld33_slot" sourceUnit="miu3" sourceParam="ocp3"/>
+  </ContextPropagations>
+  <PageActions>
+    <Close pages="shell:miu3"/>
+    <Close pages=""/>
+  </PageActions>
+</Descriptor>

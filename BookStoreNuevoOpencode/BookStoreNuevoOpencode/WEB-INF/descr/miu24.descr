@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Save Category">
+  <Module operation="true" singleLayout="false">opm3</Module>
+  <InputCollectorId>icu4</InputCollectorId>
+  <InputParameter>icp10</InputParameter>
+  <InputParameter>icp11</InputParameter>
+  <InputParameter>icp12</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Save Category</ModelName>
+    <ParentContainer>area1</ParentContainer>
+    <MasterPage ignore="false">mpage1</MasterPage>
+    <NavigationAncestors>sv3|area1</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>true</CheckPermission>
+    <PermissionElement>sv3</PermissionElement>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu24">miu24.icp11</OperationParam>
+      <OperationParam unit="miu24">miu24.icp10</OperationParam>
+      <OperationParam unit="miu24">miu24.icp12</OperationParam>
+      <Params>sp|link|msfld2_label|msfld2_output|mssu48.shownMessages|kcond23.att62|enu7.att62|kcond5.att62|cmplink|fld11_slot|fld33_slot|pwu4.block|pwu4.sortCriteria|pwu4.current.att62|smc|pwu4.newSortAttribute</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln25</Link>
+      <Link resultCode="error">kln1</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

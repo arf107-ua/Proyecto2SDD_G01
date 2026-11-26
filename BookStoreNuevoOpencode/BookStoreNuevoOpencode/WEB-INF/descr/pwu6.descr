@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Authors">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="3" blockWindow="5"/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent4">
+    <Input id="p0" param="rcond15.att60" type="integer" implied="false" expandStyle="in"/>
+    <Output id="att61" name="oid" index="0"/>
+    <Output id="att24" name="name" index="1"/>
+    <HQL>select a_author.oid, a_author.name from Author a_author
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]a_author.oid in(select a_author_p0.source_oid from Rel_Author_to_authorToBook a_author_p0 where a_author_p0.target_oid in(?))}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att24" dynamic="true" order="asc">a_author.name</Attribute>
+    <Attribute id="att24" dynamic="false" order="asc">a_author.name</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu6" linkId="ln38" action="validate"/>
+  </wr:Validation>
+</Descriptor>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Category">
+  <ParentContainer>area1</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>true</CheckPermission>
+  <PermissionElement>sv3</PermissionElement>
+  <MasterPage ignore="true"/>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations>
+    <Navigation name="0" nonContextual="true" interPage="always" links="page9"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page9.link"/>
+    <Navigation name="2" links="page9.auto-link"/>
+    <Navigation name="3" interPage="always" links="ln22"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="2" futile=""/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="dau1"></UnitComputation>
+  </UnitComputations>
+  <ManualLinks></ManualLinks>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page9_grid_0">
+      <Layout id="page9_cell_0">
+        <Layout id="dau1_0" unitId="dau1"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params>kcond14.att62</Params>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Category</ModelName>
+    <NavigationAncestors>sv3|area1</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam unit="dau1">kcond14.att62</PageParam>
+      <PageParam>pwu4.sortCriteria</PageParam>
+      <PageParam>pwu4.block</PageParam>
+      <PageParam>pwu4.newSortAttribute</PageParam>
+      <PageParam>pwu4.current.att62</PageParam>
+      <PageParam>kcond23.att62</PageParam>
+      <PageParam>kcond5.att62</PageParam>
+      <PageParam>mssu48.shownMessages</PageParam>
+      <PageParam preservedByForm="true">msfld2_output</PageParam>
+      <PageParam preservedByForm="true">fld11_slot</PageParam>
+      <PageParam preservedByForm="true">fld33_slot</PageParam>
+      <PageParam preservedByForm="true">msfld2_label</PageParam>
+      <PageParam preservedByForm="true">enu7.att62</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

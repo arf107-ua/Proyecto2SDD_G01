@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.TimeUnitService" name="Today Time">
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Today Time</ModelName>
+    <ParentContainer>opg12</ParentContainer>
+    <ParentModule>hym56</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <Params>cru8.att50|mc|sp|cmplink|link|cru8.entityBeans|smc|fld28_slot|cru8.rel22.att60</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln108</Link>
+      <Link resultCode="error">kln21</Link>
+      <Link resultCode="error.opg12">kln21</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

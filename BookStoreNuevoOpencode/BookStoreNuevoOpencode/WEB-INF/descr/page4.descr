@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultPageService" name="Add To My Cart">
+  <ParentContainer>area6</ParentContainer>
+  <Secure>false</Secure>
+  <Localized>false</Localized>
+  <CheckPermission>false</CheckPermission>
+  <MasterPage>mpage3</MasterPage>
+  <Alternatives/>
+  <ProtectedSubPages/>
+  <Navigations knownEffects="#pr#">
+    <Navigation name="0" nonContextual="true" interPage="always" links="page4"/>
+    <Navigation name="1" nonContextual="true" interPage="always" links="page4.link"/>
+    <Navigation name="2" links="page4.auto-link"/>
+    <Navigation name="3" links="page4.auto-link" selectiveRefresh="true"/>
+    <Navigation name="4" links="ln51|validation-failed"/>
+    <Navigation name="5" links="ln51|validation-failed" selectiveRefresh="true"/>
+    <Navigation name="6" interPage="always" links="ln15"/>
+    <Navigation name="7" links="ln51|impl" postPropagatedLink="ln51"/>
+    <Navigation name="8" links="ln51|impl" selectiveRefresh="true" postPropagatedLink="ln51"/>
+  </Navigations>
+  <ContextInitServices/>
+  <ContextInits></ContextInits>
+  <UselessPreserves>
+    <UselessPreserve navs="3|2|7|5|4|8" futile=""/>
+  </UselessPreserves>
+  <LinkSequence/>
+  <UnitComputations>
+    <UnitComputation unit="enu2" formBased="true">
+      <NavigationCondition selectiveRefresh="true" navs="5|8" effects="-"/>
+      <NavigationCondition selectiveRefresh="true" effects="#pr#"/>
+      <RefreshFormAll navs="6" inputs="fld3_slot"/>
+      <RefreshFormAll navs="1|0|7"/>
+    </UnitComputation>
+  </UnitComputations>
+  <ManualLinks>
+    <ManualLink>ln51</ManualLink>
+  </ManualLinks>
+  <PropagationModes client="true" server="true"/>
+  <Variables></Variables>
+  <Conditions></Conditions>
+  <Layouts>
+    <Layout id="page4_grid_0">
+      <Layout id="page4_cell_0">
+        <Layout id="enu2_0" unitId="enu2"></Layout>
+      </Layout>
+    </Layout>
+  </Layouts>
+  <AutoLinkInfo>
+    <PreservedContextParams>
+      <Params/>
+    </PreservedContextParams>
+    <PreservedContextParams selectiveRefresh="true">
+      <Params/>
+    </PreservedContextParams>
+  </AutoLinkInfo>
+  <!--Page Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultPageParameterService">
+    <ModelName>Add To My Cart</ModelName>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <LinkIdRequired>true</LinkIdRequired>
+    <PageParams>
+      <PageParam preservedByForm="true" unit="enu2">fld3_slot</PageParam>
+      <PageParam>kcond4.att60</PageParam>
+      <PageParam>pwu5.block</PageParam>
+      <PageParam>rcond6.att60</PageParam>
+      <PageParam>pwu5.newSortAttribute</PageParam>
+      <PageParam>pwu5.sortCriteria</PageParam>
+      <PageParam preservedByForm="true" formPreserveGroup="sfld4_presel">sfld4_presel</PageParam>
+      <PageParam preservedByForm="true">enu12.att60</PageParam>
+      <PageParam>pwu6.sortCriteria</PageParam>
+      <PageParam>rcond15.att60</PageParam>
+      <PageParam>pwu6.block</PageParam>
+      <PageParam>pwu6.newSortAttribute</PageParam>
+      <PageParam>mssu1.shownMessages</PageParam>
+      <PageParam>miu17.icp14</PageParam>
+      <PageParam>miu17.icp1</PageParam>
+      <PageParam>link</PageParam>
+      <PageParam>nav</PageParam>
+      <PageParam>so</PageParam>
+      <PageParam>ajax</PageParam>
+      <PageParam>ajaxRefresh</PageParam>
+    </PageParams>
+  </WRParameterService>
+</Descriptor>

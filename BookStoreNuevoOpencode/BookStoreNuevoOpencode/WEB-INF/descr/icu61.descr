@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.CollectorUnitService" name="Input">
+  <Type>INPUT</Type>
+  <Parameter name="Author Key">icp180</Parameter>
+  <Parameter name="Book Key">icp13</Parameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Input</ModelName>
+    <ParentContainer>hym50</ParentContainer>
+    <ParentModule>hym50</ParentModule>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="icu61">icp13</OperationParam>
+      <OperationParam unit="icu61">icp180</OperationParam>
+      <Params>mc|pwu14.sortCriteria|kcond3.att61|kcond2.att60|pwu14.newSortAttribute|rcond26.att61</Params>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln6</Link>
+      <Link resultCode="success" transport="true">ln250</Link>
+      <Link resultCode="error" transport="true">ln250</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

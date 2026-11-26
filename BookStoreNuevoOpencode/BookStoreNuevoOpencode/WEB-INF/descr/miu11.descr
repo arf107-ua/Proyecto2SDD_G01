@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.module.rtx.ModuleInstanceUnitService" name="Export Cart As PDF">
+  <Module operation="false" singleLayout="false">hym54</Module>
+  <InputCollectorId>icu67</InputCollectorId>
+  <InputParameter>icp3</InputParameter>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Export Cart As PDF</ModelName>
+    <ParentContainer>area6</ParentContainer>
+    <MasterPage ignore="false">mpage3</MasterPage>
+    <NavigationAncestors>sv1|area6</NavigationAncestors>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="miu11">miu11.icp3</OperationParam>
+      <Params>kcond4.att60|pwu8.block|link|hinu1.current.att62|var6|rcond15.att60|pwu8.sortCriteria|hinu1.newSortAttribute|cmplink|rcond5.att62|pwu8.newSortAttribute|var10|pwu5.sortCriteria|pwu7.newSortAttribute|enu12.att60|sp|pwu6.sortCriteria|pwu5.block|rcond6.att60|pwu7.sortCriteria|hinu1.block|sfld4_presel|pwu5.newSortAttribute|pwu6.newSortAttribute|pwu6.block|hinu1.sortCriteria|smc|mssu1.shownMessages</Params>
+    </OperationParams>
+    <OutgoingLinks></OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

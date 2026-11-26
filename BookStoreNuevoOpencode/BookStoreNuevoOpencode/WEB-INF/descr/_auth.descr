@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.db.AuthenticationService" name="Authentication Service">
+  <Database>db5</Database>
+  <CryptAlgorithm/>
+  <LoginQuery>SELECT u.oid, u.password, g.oid, m.moduleId FROM User u LEFT JOIN u.userToDefaultGroup g LEFT JOIN g.groupToDefaultModule m WHERE u.username = :userName</LoginQuery>
+</Descriptor>

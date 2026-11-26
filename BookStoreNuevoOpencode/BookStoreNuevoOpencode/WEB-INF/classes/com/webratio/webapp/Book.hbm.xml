@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.Book" table="`BOOK`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="isbn" column="`ISBN`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="descriptionCLOB" column="`DESCRIPTION`" type="clob" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="description" column="`DESCRIPTION`" type="text" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="title" column="`TITLE`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="listPrice" column="`LIST_PRICE`" type="java.lang.Double" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="coverThumbnailRef" column="`COVER_THUMBNAIL`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="highlighted" column="`HIGHLIGHTED`" type="java.lang.Boolean" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="coverRef" column="`COVER`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="discount" column="`DISCOUNT`" type="java.lang.Double" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="language" column="`LANGUAGE`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="pages" column="`PAGES`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="published" column="`PUBLISHED`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="authorsList" column="`AUTHORS_LIST`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <property name="rating" column="`RATING`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <many-to-one name="bookToCategory" class="com.webratio.webapp.Category" update="true" insert="true" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`CATEGORY_OID`"/>
+    </many-to-one>
+    <set name="bookToRelatedBooks" table="`BOOK_RELATED_BOOK`" schema="APP" inverse="false" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Book" not-found="exception" embed-xml="true" unique="false">
+        <column name="`BOOK_OID_2`"/>
+      </many-to-many>
+    </set>
+    <set name="relatedBooksToBook" table="`BOOK_RELATED_BOOK`" schema="APP" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID_2`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Book" not-found="exception" embed-xml="true" unique="false">
+        <column name="`BOOK_OID`"/>
+      </many-to-many>
+    </set>
+    <set name="bookToEditorialReview" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.EditorialReview" not-found="exception" embed-xml="true"/>
+    </set>
+    <set name="bookToComment" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.Comment" not-found="exception" embed-xml="true"/>
+    </set>
+    <set name="bookToAuthor" table="`BOOK_AUTHOR`" schema="APP" inverse="false" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Author" not-found="exception" embed-xml="true" unique="false">
+        <column name="`AUTHOR_OID`"/>
+      </many-to-many>
+    </set>
+    <set name="bookToOrderItem" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`BOOK_OID`"/>
+      </key>
+      <one-to-many class="com.webratio.webapp.OrderItem" not-found="exception" embed-xml="true"/>
+    </set>
+    <many-to-one name="priceBean" class="com.webratio.webapp.Book_PriceBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <many-to-one name="savingBean" class="com.webratio.webapp.Book_SavingBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <many-to-one name="commentsBean" class="com.webratio.webapp.Book_CommentsBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+    <many-to-one name="rewiewsBean" class="com.webratio.webapp.Book_RewiewsBean" insert="false" update="false" not-found="exception" unique="false" optimistic-lock="true" embed-xml="true">
+      <column name="`OID`"/>
+    </many-to-one>
+  </class>
+  <!-- mapping for derived attribute 'price[att26]' -->
+  <class name="com.webratio.webapp.Book_PriceBean" table="`BOOK_PRICE_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for derived attribute 'saving[att27]' -->
+  <class name="com.webratio.webapp.Book_SavingBean" table="`BOOK_SAVING_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Double" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for derived attribute '# comments[att15]' -->
+  <class name="com.webratio.webapp.Book_CommentsBean" table="`BOOK_COMMENTS_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Integer" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for derived attribute '# rewiews[att16]' -->
+  <class name="com.webratio.webapp.Book_RewiewsBean" table="`BOOK_REWIEWS_VIEW`" mutable="true" polymorphism="implicit" dynamic-update="false" dynamic-insert="false" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="value" column="`DER_ATTR`" type="java.lang.Integer" insert="false" update="false" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'BookToCategory[rel8]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToCategory" table="`BOOK`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="source_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="target_oid" column="`CATEGORY_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'BookToRelated Books[rel13]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToRelatedBooks" table="`BOOK_RELATED_BOOK`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`BOOK_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`BOOK_OID_2`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'Related BooksToBook[rel14]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_relatedBooksToBook" table="`BOOK_RELATED_BOOK`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`BOOK_OID_2`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`BOOK_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'BookToEditorial Review[rel19]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToEditorialReview" table="`EDITORIAL_REVIEW`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`BOOK_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'BookToComment[rel21]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToComment" table="`COMMENT`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`BOOK_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+  <!-- mapping for relationship 'BookToAuthor[rel31]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToAuthor" table="`BOOK_AUTHOR`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`BOOK_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`AUTHOR_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+  <!-- mapping for relationship 'BookToOrder Item[role8]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Book_to_bookToOrderItem" table="`ORDER_ITEM`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="target_oid" column="`OID`" type="java.lang.Integer"/>
+    <property name="source_oid" column="`BOOK_OID`" type="java.lang.Integer" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+  </class>
+</hibernate-mapping>

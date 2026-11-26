@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>mfu7</Target>
+  <Secure>false</Secure>
+  <Source>enu19</Source>
+  <SourcePage>page68</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <StartsTransaction>true</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="mfu7.entityBeans" sourceUnit="enu19" sourceParam="entityBean"/>
+    <ContextPropagation targetParam="kcond15.att33" sourceUnit="enu19" sourceParam="key.att33"/>
+  </ContextPropagations>
+</Descriptor>

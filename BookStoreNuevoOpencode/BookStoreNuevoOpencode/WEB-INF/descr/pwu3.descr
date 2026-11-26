@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.db.PowerIndexUnitService" name="Book List">
+  <UseFirstRowAsDefaultCurrent>false</UseFirstRowAsDefaultCurrent>
+  <Results maxResults="" blockFactor="10" blockWindow="2"/>
+  <SortHistorySize>1</SortHistorySize>
+  <Checkable>false</Checkable>
+  <Query entity="ent1">
+    <Input id="p0" param="acond5" type="string" implied="true" impliedText="1 = 1" expandStyle="or" prefixValue="%" suffixValue="%" attribute="att10"/>
+    <Input id="p1" param="acond7" type="string" implied="true" impliedText="1 = 1" expandStyle="or" prefixValue="%" suffixValue="%" attribute="att8"/>
+    <Input id="p2" param="acond26" type="string" implied="true" impliedText="1 = 1" expandStyle="or" prefixValue="%" suffixValue="%" attribute="att17"/>
+    <Output id="att60" name="oid" index="0"/>
+    <Output id="att17" name="authorsList" index="1"/>
+    <Output id="att10" name="title" index="2"/>
+    <Output id="att36" name="cover" blob="true" index="3"/>
+    <Output id="att38" name="published" index="4"/>
+    <Output id="att8" name="isbn" index="5"/>
+    <HQL>select a_book.oid, a_book.authorsList, a_book.title, a_book.coverRef, a_book.published, a_book.isbn from Book a_book
+      <Where defaultPolicy="fill" allImplied="true">(({[p0]upper(safe_cast(a_book.title)) like upper(safe_cast(?))})) and (({[p1]upper(safe_cast(a_book.isbn)) like upper(safe_cast(?))})) and (({[p2]upper(safe_cast(a_book.authorsList)) like upper(safe_cast(?))}))</Where>order by $$SORT_CRITERIA$$
+    </HQL>
+  </Query>
+  <SortAttributes>
+    <Attribute id="att10" dynamic="true" order="asc">a_book.title</Attribute>
+    <Attribute id="att17" dynamic="true" order="asc">a_book.authorsList</Attribute>
+    <Attribute id="att8" dynamic="true" order="asc">a_book.isbn</Attribute>
+    <Attribute id="att38" dynamic="true" order="asc">a_book.published</Attribute>
+    <Attribute id="att8" dynamic="false" order="asc">a_book.isbn</Attribute>
+    <Attribute id="att10" dynamic="false" order="asc">a_book.title</Attribute>
+    <Attribute id="att36" dynamic="false" order="asc">a_book.coverRef</Attribute>
+    <Attribute id="att38" dynamic="false" order="asc">a_book.published</Attribute>
+    <Attribute id="att17" dynamic="false" order="asc">a_book.authorsList</Attribute>
+  </SortAttributes>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="pwu3" linkId="ln13" action="validate"/>
+    <wr:ValidationLink elementId="pwu3" linkId="ln141" action="validate"/>
+    <wr:ValidationLink elementId="pwu3" linkId="ln165" action="validate"/>
+    <wr:ValidationLink elementId="pwu3" linkId="ln6" action="validate"/>
+  </wr:Validation>
+</Descriptor>

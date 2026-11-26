@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Search Order">
+  <Entity>ent12</Entity>
+  <Query entity="ent12">
+    <Input id="p0" param="enu22.att45" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Order a_order
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_order.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld77" name="Order Date" type="timestamp" localized="true" attributeId="att72"></Field>
+    <Field id="fld78" name="Total" type="integer" localized="true" attributeId="att45"></Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu22" linkId="ln181" action="validate"/>
+    <wr:ValidationLink elementId="enu22" linkId="ln182" action="validate"/>
+  </wr:Validation>
+</Descriptor>

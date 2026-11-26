@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.utility.rtx.db.SelectorUnitService" name="Select Author">
+  <MaxResults/>
+  <Query entity="ent4">
+    <Input id="p0" param="acond22" type="string" implied="false" expandStyle="in" attribute="att24"/>
+    <Output id="att61" name="oid" index="0"/>
+    <HQL>select a_author.oid from Author a_author
+      <Where defaultPolicy="fill" allImplied="false">(({[p0]safe_cast(a_author.name) in(?)}))</Where>
+    </HQL>
+  </Query>
+  <!--Operation Parameter Service-->
+  <WRParameterService service="com.webratio.rtx.core.DefaultOperationParameterService">
+    <ModelName>Select Author</ModelName>
+    <ParentContainer>opg1</ParentContainer>
+    <NavigationAncestors/>
+    <Secure>false</Secure>
+    <Localized>false</Localized>
+    <CheckPermission>false</CheckPermission>
+    <StartsTransaction>false</StartsTransaction>
+    <LinkIdRequired>true</LinkIdRequired>
+    <OperationParams>
+      <OperationParam unit="seu11">acond22</OperationParam>
+      <Params/>
+    </OperationParams>
+    <OutgoingLinks>
+      <Link resultCode="success">oln66</Link>
+      <Link resultCode="error">kln13</Link>
+      <Link resultCode="error.opg1">kln13</Link>
+    </OutgoingLinks>
+    <IsLinkHistoryRecorded>true</IsLinkHistoryRecorded>
+  </WRParameterService>
+</Descriptor>

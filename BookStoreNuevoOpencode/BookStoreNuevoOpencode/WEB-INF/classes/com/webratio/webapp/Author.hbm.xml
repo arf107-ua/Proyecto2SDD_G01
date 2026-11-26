@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping schema="APP" auto-import="true" default-cascade="none" default-access="property" default-lazy="true">
+  <class schema="APP" name="com.webratio.webapp.Author" table="`AUTHOR`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <id name="oid" column="`OID`" type="java.lang.Integer">
+      <generator class="com.webratio.rtx.hibernate.MaxPlusOneIncrementGenerator"/>
+    </id>
+    <property name="name" column="`NAME`" type="java.lang.String" unique="false" optimistic-lock="true" lazy="false" generated="never"/>
+    <set name="authorToBook" table="`BOOK_AUTHOR`" schema="APP" inverse="true" mutable="true" sort="unsorted" optimistic-lock="true" embed-xml="true">
+      <key on-delete="noaction">
+        <column name="`AUTHOR_OID`"/>
+      </key>
+      <many-to-many class="com.webratio.webapp.Book" not-found="exception" embed-xml="true" unique="false">
+        <column name="`BOOK_OID`"/>
+      </many-to-many>
+    </set>
+  </class>
+  <!-- mapping for relationship 'AuthorToBook[rel32]' -->
+  <class schema="APP" entity-name="com.webratio.webapp.Rel_Author_to_authorToBook" table="`BOOK_AUTHOR`" dynamic-update="true" dynamic-insert="true" mutable="true" polymorphism="implicit" select-before-update="false" optimistic-lock="version">
+    <composite-id mapped="false" unsaved-value="undefined">
+      <key-property name="source_oid" column="`AUTHOR_OID`" type="java.lang.Integer"/>
+      <key-property name="target_oid" column="`BOOK_OID`" type="java.lang.Integer"/>
+    </composite-id>
+  </class>
+</hibernate-mapping>

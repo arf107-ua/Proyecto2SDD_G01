@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.units.content.rtx.EntityBasedEntryUnitService" name="Book Information">
+  <Entity>ent1</Entity>
+  <Query entity="ent1">
+    <Input id="p0" param="enu16.att60" type="integer" implied="false" expandStyle="in"/>
+    <HQL>from Book a_book
+      <Where defaultPolicy="" allImplied="false">(({[p0]a_book.oid in(?)}))</Where>
+    </HQL>
+  </Query>
+  <FormFields>
+    <Field id="fld50" name="ISBN" type="string" localized="false" attributeId="att8">
+      <Slot id="fld50_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld51" name="description" type="text" localized="false" attributeId="att9">
+      <Slot id="fld51_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld52" name="title" type="string" localized="false" attributeId="att10">
+      <Slot id="fld52_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld53" name="list price" type="float" subType="sbt1" localized="true" attributeId="att11">
+      <Slot id="fld53_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld54" name="highlighted" type="boolean" localized="true" attributeId="att23">
+      <Slot id="fld54_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld55" name="discount" type="float" localized="true" attributeId="att40">
+      <Slot id="fld55_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld56" name="language" type="string" localized="false" attributeId="att37">
+      <Slot id="fld56_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld57" name="pages" type="string" localized="false" attributeId="att39">
+      <Slot id="fld57_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld58" name="year" type="string" localized="false" attributeId="att38">
+      <Slot id="fld58_slot" label="true" output="true"/>
+    </Field>
+    <Field id="fld59" name="authorsList" type="string" localized="false" attributeId="att17">
+      <Slot id="fld59_slot" label="true" output="true"/>
+    </Field>
+  </FormFields>
+  <wr:Validation xmlns:wr="http://www.webratio.com/2013/WebML/WRValidation">
+    <wr:ValidationLink elementId="enu16" linkId="ln160" action="validate"/>
+    <wr:Condition elementId="enu16">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld50">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld51">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld52">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld53">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld54">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld55">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld56">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld57">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld58">cexpr14</wr:Condition>
+    <wr:Condition elementId="fld59">cexpr14</wr:Condition>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld50" id="mnd32" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <ValueLengthValidationRule service="com.webratio.units.validation.ValueLengthValidationRuleService" elementId="fld50" id="vl1" name="Validate Length">
+      <Predicate>eq</Predicate>
+      <Value>10</Value>
+    </ValueLengthValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld51" id="mnd30" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld52" id="mnd35" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld53" id="mnd33" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld56" id="mnd31" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld57" id="mnd34" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld58" id="mnd36" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+    <MandatoryValidationRule service="com.webratio.units.validation.MandatoryValidationRuleService" elementId="fld59" id="mnd7" name="Mandatory Field">
+      <CompanionField/>
+      <Predicate/>
+      <IgnoreCase/>
+      <Value/>
+    </MandatoryValidationRule>
+  </wr:Validation>
+</Descriptor>

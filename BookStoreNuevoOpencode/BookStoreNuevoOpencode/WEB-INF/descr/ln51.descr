@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Descriptor service="com.webratio.rtx.core.DefaultLinkService">
+  <Target>miu17</Target>
+  <Secure>false</Secure>
+  <Source>enu2</Source>
+  <SourcePage>page4</SourcePage>
+  <ReachableAlternativePages></ReachableAlternativePages>
+  <Navigates>true</Navigates>
+  <StartsTransaction>false</StartsTransaction>
+  <EndsTransaction>false</EndsTransaction>
+  <StartPageIdRequiredByTarget>true</StartPageIdRequiredByTarget>
+  <PreservedContextParams>
+    <Params/>
+  </PreservedContextParams>
+  <PreservedContextParams selectiveRefresh="true">
+    <Params/>
+  </PreservedContextParams>
+  <ContextPropagations>
+    <ContextPropagation targetParam="miu17.icp1" sourceUnit="enu2" sourceParam="fld3"/>
+    <ContextPropagation targetParam="miu17.icp14" sourceUnit="enu2" sourceParam="entityBean"/>
+  </ContextPropagations>
+  <PageActions>
+    <PrepareClose pages=""/>
+    <PrepareClose pages="page4"/>
+    <PrepareClose pages="page21|page4"/>
+  </PageActions>
+</Descriptor>

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN" "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+  <form-beans type="org.apache.struts.action.ActionFormBean">
+    <form-bean name="baseFormBean" type="com.webratio.struts.WRPageFormBean">
+      <form-property name="CSRFToken" type="java.lang.String"/>
+      <form-property name="lastURL" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page14FormBean" extends="baseFormBean">
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page16FormBean" extends="baseFormBean"/>
+    <form-bean name="page1FormBean" extends="baseFormBean">
+      <form-property name="fld1" type="java.lang.String"/>
+      <form-property name="fld14" type="java.lang.String"/>
+      <form-property name="fld9" type="java.lang.String"/>
+      <form-property name="ln4" type="java.lang.String"/>
+      <form-property name="ln5" type="java.lang.String"/>
+      <form-property name="enu1" type="java.lang.String"/>
+      <form-property name="enu1Key" type="java.lang.String"/>
+      <form-property name="fld50" type="java.lang.String"/>
+      <form-property name="fld51" type="java.lang.String"/>
+      <form-property name="fld52" type="java.lang.String"/>
+      <form-property name="fld53" type="java.lang.String"/>
+      <form-property name="fld53_locale" type="java.lang.String"/>
+      <form-property name="fld54" type="java.lang.String"/>
+      <form-property name="fld54_locale" type="java.lang.String"/>
+      <form-property name="fld55" type="java.lang.String"/>
+      <form-property name="fld55_locale" type="java.lang.String"/>
+      <form-property name="fld56" type="java.lang.String"/>
+      <form-property name="fld57" type="java.lang.String"/>
+      <form-property name="fld58" type="java.lang.String"/>
+      <form-property name="fld59" type="java.lang.String"/>
+      <form-property name="ln160" type="java.lang.String"/>
+      <form-property name="ln160_sr" type="java.lang.String"/>
+      <form-property name="ln97" type="java.lang.String"/>
+      <form-property name="ln54" type="java.lang.String"/>
+      <form-property name="enu16" type="java.lang.String"/>
+      <form-property name="enu16Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page21FormBean" extends="baseFormBean">
+      <form-property name="fld29" type="java.lang.String"/>
+      <form-property name="fld29_locale" type="java.lang.String"/>
+      <form-property name="sfld4" type="java.lang.String"/>
+      <form-property name="sfld4List" type="java.lang.String[]"/>
+      <form-property name="sfld4LabelList" type="java.lang.String[]"/>
+      <form-property name="ln52" type="java.lang.String"/>
+      <form-property name="ln52_sr" type="java.lang.String"/>
+      <form-property name="enu12" type="java.lang.String"/>
+      <form-property name="enu12Key" type="java.lang.String"/>
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page2_miu13FormBean" extends="baseFormBean"/>
+    <form-bean name="page42FormBean" extends="baseFormBean">
+      <form-property name="fld77" type="java.lang.String"/>
+      <form-property name="fld77_locale" type="java.lang.String"/>
+      <form-property name="fld78" type="java.lang.String"/>
+      <form-property name="fld78_locale" type="java.lang.String"/>
+      <form-property name="ln181" type="java.lang.String"/>
+      <form-property name="ln182" type="java.lang.String"/>
+      <form-property name="enu22" type="java.lang.String"/>
+      <form-property name="enu22Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page43FormBean" extends="baseFormBean">
+      <form-property name="fld106" type="java.lang.String"/>
+      <form-property name="fld107" type="java.lang.String"/>
+      <form-property name="fld108" type="java.lang.String"/>
+      <form-property name="ln196" type="java.lang.String"/>
+      <form-property name="ln197" type="java.lang.String"/>
+      <form-property name="enu26" type="java.lang.String"/>
+      <form-property name="enu26Key" type="java.lang.String"/>
+      <form-property name="fld4" type="java.lang.String"/>
+      <form-property name="fld5" type="java.lang.String"/>
+      <form-property name="fld6" type="java.lang.String"/>
+      <form-property name="fld7" type="java.lang.String"/>
+      <form-property name="fld7_locale" type="java.lang.String"/>
+      <form-property name="fld12" type="org.apache.struts.upload.FormFile"/>
+      <form-property name="fld12_preload" type="java.lang.Object" initial=""/>
+      <form-property name="fld12_clear" type="java.lang.String"/>
+      <form-property name="fld13" type="java.lang.String"/>
+      <form-property name="fld13_locale" type="java.lang.String"/>
+      <form-property name="fld16" type="java.lang.String"/>
+      <form-property name="fld16_locale" type="java.lang.String"/>
+      <form-property name="fld17" type="java.lang.String"/>
+      <form-property name="fld17_locale" type="java.lang.String"/>
+      <form-property name="fld18" type="org.apache.struts.upload.FormFile"/>
+      <form-property name="fld18_preload" type="java.lang.Object" initial=""/>
+      <form-property name="fld18_clear" type="java.lang.String"/>
+      <form-property name="fld19" type="java.lang.String"/>
+      <form-property name="fld19_locale" type="java.lang.String"/>
+      <form-property name="fld20" type="java.lang.String"/>
+      <form-property name="fld21" type="java.lang.String"/>
+      <form-property name="fld22" type="java.lang.String"/>
+      <form-property name="fld23" type="java.lang.String"/>
+      <form-property name="fld24" type="java.lang.String"/>
+      <form-property name="fld25" type="java.lang.String"/>
+      <form-property name="fld25_locale" type="java.lang.String"/>
+      <form-property name="fld30" type="java.lang.String"/>
+      <form-property name="ln65" type="java.lang.String"/>
+      <form-property name="ln23" type="java.lang.String"/>
+      <form-property name="ln23_sr" type="java.lang.String"/>
+      <form-property name="ln57" type="java.lang.String"/>
+      <form-property name="ln59" type="java.lang.String"/>
+      <form-property name="ln25" type="java.lang.String"/>
+      <form-property name="ln25_sr" type="java.lang.String"/>
+      <form-property name="enu3" type="java.lang.String"/>
+      <form-property name="enu3Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page4FormBean" extends="baseFormBean">
+      <form-property name="fld2" type="java.lang.String"/>
+      <form-property name="fld2_locale" type="java.lang.String"/>
+      <form-property name="fld3" type="java.lang.String"/>
+      <form-property name="ln51" type="java.lang.String"/>
+      <form-property name="ln51_sr" type="java.lang.String"/>
+      <form-property name="enu2" type="java.lang.String"/>
+      <form-property name="enu2Key" type="java.lang.String"/>
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page59_miu1FormBean" extends="baseFormBean">
+      <form-property name="sfld12" type="java.lang.String"/>
+      <form-property name="sfld12List" type="java.lang.String[]"/>
+      <form-property name="sfld12LabelList" type="java.lang.String[]"/>
+      <form-property name="ln232" type="java.lang.String"/>
+      <form-property name="enu17" type="java.lang.String"/>
+      <form-property name="enu17Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page5FormBean" extends="baseFormBean">
+      <form-property name="fld8" type="java.lang.String"/>
+      <form-property name="fld11" type="java.lang.String"/>
+      <form-property name="fld33" type="java.lang.String"/>
+      <form-property name="msfld2" type="java.lang.String[]"/>
+      <form-property name="msfld2List" type="java.lang.String[]"/>
+      <form-property name="msfld2LabelList" type="java.lang.String[]"/>
+      <form-property name="ln11" type="java.lang.String"/>
+      <form-property name="ln11_sr" type="java.lang.String"/>
+      <form-property name="ln24" type="java.lang.String"/>
+      <form-property name="ln36" type="java.lang.String"/>
+      <form-property name="enu7" type="java.lang.String"/>
+      <form-property name="enu7Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page60_miu16FormBean" extends="baseFormBean">
+      <form-property name="fld38" type="java.lang.String"/>
+      <form-property name="fld39" type="java.lang.String"/>
+      <form-property name="ln87" type="java.lang.String"/>
+      <form-property name="ln87_sr" type="java.lang.String"/>
+      <form-property name="enu18" type="java.lang.String"/>
+      <form-property name="enu18Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page66_miu8FormBean" extends="baseFormBean"/>
+    <form-bean name="page68_miu14FormBean" extends="baseFormBean">
+      <form-property name="fld41" type="java.lang.String"/>
+      <form-property name="fld42" type="java.lang.String"/>
+      <form-property name="fld43" type="java.lang.String"/>
+      <form-property name="ln99" type="java.lang.String"/>
+      <form-property name="ln114" type="java.lang.String"/>
+      <form-property name="ln114_sr" type="java.lang.String"/>
+      <form-property name="enu19" type="java.lang.String"/>
+      <form-property name="enu19Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page68_miu15FormBean" extends="baseFormBean">
+      <form-property name="fld41" type="java.lang.String"/>
+      <form-property name="fld42" type="java.lang.String"/>
+      <form-property name="fld43" type="java.lang.String"/>
+      <form-property name="ln99" type="java.lang.String"/>
+      <form-property name="ln114" type="java.lang.String"/>
+      <form-property name="ln114_sr" type="java.lang.String"/>
+      <form-property name="enu19" type="java.lang.String"/>
+      <form-property name="enu19Key" type="java.lang.String"/>
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page69_miu14FormBean" extends="baseFormBean"/>
+    <form-bean name="page69_miu15FormBean" extends="baseFormBean">
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page70_miu9FormBean" extends="baseFormBean">
+      <form-property name="fld44" type="java.lang.String"/>
+      <form-property name="fld45" type="java.lang.String"/>
+      <form-property name="fld46" type="java.lang.String"/>
+      <form-property name="fld47" type="java.lang.String"/>
+      <form-property name="fld48" type="java.lang.String"/>
+      <form-property name="fld60" type="java.lang.String"/>
+      <form-property name="fld60_locale" type="java.lang.String"/>
+      <form-property name="fld61" type="java.lang.String"/>
+      <form-property name="fld62" type="java.lang.String"/>
+      <form-property name="fld63" type="java.lang.String"/>
+      <form-property name="sfld13" type="java.lang.String"/>
+      <form-property name="sfld13List" type="java.lang.String[]"/>
+      <form-property name="sfld13LabelList" type="java.lang.String[]"/>
+      <form-property name="msfld1" type="java.lang.String[]"/>
+      <form-property name="msfld1List" type="java.lang.String[]"/>
+      <form-property name="msfld1LabelList" type="java.lang.String[]"/>
+      <form-property name="ln126" type="java.lang.String"/>
+      <form-property name="ln126_sr" type="java.lang.String"/>
+      <form-property name="enu20" type="java.lang.String"/>
+      <form-property name="enu20Key" type="java.lang.String"/>
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page72_miu11FormBean" extends="baseFormBean">
+      <form-property name="fld31" type="java.lang.String"/>
+      <form-property name="fld32" type="java.lang.String"/>
+      <form-property name="ln103" type="java.lang.String"/>
+      <form-property name="enu4" type="java.lang.String"/>
+      <form-property name="enu4Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="page74_miu10FormBean" extends="baseFormBean">
+      <form-property name="fld64" type="java.lang.String"/>
+      <form-property name="fld28" type="java.lang.String"/>
+      <form-property name="ln124" type="java.lang.String"/>
+      <form-property name="ln124_sr" type="java.lang.String"/>
+      <form-property name="enu21" type="java.lang.String"/>
+      <form-property name="enu21Key" type="java.lang.String"/>
+    </form-bean>
+    <form-bean name="loginFormBean" type="com.webratio.struts.LoginFormBean"/>
+    <form-bean name="AdminFormBean" type="com.webratio.struts.admin.AdminFormBean"/>
+  </form-beans>
+  <global-exceptions>
+    <exception type="com.webratio.rtx.RTXPermissionException" handler="com.webratio.struts.exceptions.RTXPermissionExceptionHandler" key="none"/>
+    <exception type="com.webratio.rtx.RTXExpirationException" handler="com.webratio.struts.exceptions.RTXExpirationExceptionHandler" key="none"/>
+    <exception type="java.lang.Throwable" handler="com.webratio.struts.exceptions.GenericExceptionHandler" key="none"/>
+  </global-exceptions>
+  <global-forwards type="org.apache.struts.action.ActionForward">
+    <forward name="start" path="/index.jsp"/>
+    <forward name="pageUnknown" path="/pageUnknown.jsp"/>
+    <forward name="soapFault" path="/soapFault.do"/>
+    <forward name="restFault" path="/restFault.do"/>
+  </global-forwards>
+  <action-mappings type="org.apache.struts.action.ActionMapping">
+    <!-- PAGE ACTIONS -->
+    <action path="/page_*" type="com.webratio.struts.actions.PageAction" name="{1}FormBean" scope="session" validate="false" parameter="{1}"/>
+    <action path="/form_*" type="com.webratio.struts.actions.PageFormAction" name="{1}FormBean" scope="session" validate="true" input="/restore_{1}.do" parameter="{1}"/>
+    <action path="/restore_*" type="com.webratio.struts.actions.RestoreContextAction" name="{1}FormBean" scope="session" input="/{1}.do" validate="false" parameter="{1}"/>
+    <action path="/wr_redirect" type="com.webratio.struts.actions.RedirectAction" scope="session" validate="false"/>
+    <!-- OPERATION ACTIONS -->
+    <action path="/operation_*" type="com.webratio.struts.actions.OperationAction" parameter="{1}"/>
+    <action path="/xsd" type="com.webratio.struts.actions.XSDAction" parameter="/schemas"/>
+    <!-- WEB SERVICE ACTIONS -->
+    <action path="/wsdl" type="com.webratio.struts.actions.WSDLAction" parameter="/wsdl">
+      <set-property key="elements" value="wsv1|"/>
+    </action>
+    <action path="/wadl" type="com.webratio.struts.actions.WADLAction" parameter="/wadl">
+      <set-property key="elements" value="wsv1|"/>
+    </action>
+    <action path="/soapFault" type="com.webratio.struts.actions.SOAPFaultAction" parameter="/soapFault" name="soapFault"/>
+    <action path="/restFault" type="com.webratio.struts.actions.RESTFaultAction" parameter="/restFault" name="restFault"/>
+    <action path="/Initialize/wsdl" type="com.webratio.struts.actions.WSDLAction" parameter="/wsdl" scope="session" validate="false">
+      <set-property key="elements" value="wsv1|"/>
+    </action>
+    <action path="/Initialize/wadl" type="com.webratio.struts.actions.WADLAction" parameter="/wadl" scope="session" validate="false">
+      <set-property key="elements" value="wsv1|"/>
+    </action>
+    <!-- OTHER ACTIONS -->
+    <action path="/luceneIndexer" type="com.webratio.struts.actions.LuceneIndexerAction" parameter="/luceneIndexer"/>
+    <action name="loginFormBean" path="/prepareLogin" type="com.webratio.struts.actions.PrepareLoginAction"/>
+    <action name="loginFormBean" path="/loginAction" type="com.webratio.struts.actions.LoginAction"/>
+    <action name="AdminFormBean" path="/admin" type="com.webratio.struts.admin.AdminAction">
+      <forward name="success" path="/WEB-INF/administration/WRAdmin.jsp"/>
+      <forward name="login" path="/WEB-INF/administration/WRAdminLogin.jsp"/>
+    </action>
+  </action-mappings>
+  <!-- CONTROLLER -->
+  <controller bufferSize="4096" locale="false" multipartClass="com.webratio.struts.upload.WRCommonsMultipartRequestHandler"/>
+  <message-resources factory="com.webratio.struts.WRPropertyMessageResourcesFactory" parameter="ApplicationResources|en|US" null="false"/>
+  <!-- PLUGINS -->
+  <plug-in className="com.webratio.struts.RTXInitPlugIn"/>
+</struts-config>
