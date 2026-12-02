@@ -10,7 +10,7 @@ Modernización del sistema legacy **BookStore** (WebRatio / Struts 1 / JSP / Hib
 | Integrante | GitHub | Módulo |
 |---|---|---|
 | Adrián Requena Fernández | `arf107-ua` | Catálogo |
-| Ilyas Chourafi | `<usuario-github-ilyas>` | Carrito |
+| Ilyas Chourafi | `ilyaschourafi` | Carrito |
 
 Módulos modernizados: **Catálogo** (obligatorio) y **Carrito** (segundo módulo). Reparto completo en [`docs/agrupamiento.md`](docs/agrupamiento.md).
 

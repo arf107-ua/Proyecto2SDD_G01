@@ -8,7 +8,7 @@
 | Integrante | Usuario de GitHub | Módulo responsable |
 |---|---|---|
 | Adrián Requena Fernández | [`arf107-ua`](https://github.com/arf107-ua) | Catálogo |
-| Ilyas Chourafi | `<usuario-github-ilyas>` | Carrito |
+| Ilyas Chourafi | [`ilyaschourafi`](https://github.com/ilyaschourafi) | Carrito |
 
 ## Módulos elegidos
 

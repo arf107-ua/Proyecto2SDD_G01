@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Grupo** | G01 |
-| **Integrantes** | Adrián Requena Fernández (`arf107-ua`) · Ilyas Chourafi (`<usuario-github-ilyas>`) |
+| **Integrantes** | Adrián Requena Fernández (`arf107-ua`) · Ilyas Chourafi (`ilyaschourafi`) |
 | **Módulos** | Catálogo (obligatorio) · Carrito (segundo módulo) |
 | **Fecha** | _pendiente_ |
 
