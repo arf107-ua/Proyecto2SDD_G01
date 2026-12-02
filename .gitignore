@@ -1,0 +1,45 @@
+# ---- Sistema operativo / editores ----
+.DS_Store
+__MACOSX/
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# ---- Secretos y entorno (nunca al repositorio) ----
+.env
+.env.*
+!.env.example
+SECRETS.local.md
+*.local.patch
+.claude/settings.local.json
+
+# ---- Plugin code-modernization (Opencode) ----
+.opencode/node_modules/
+
+# ---- Backend (Spring Boot / Maven / Gradle) ----
+backend/target/
+backend/build/
+backend/.gradle/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# ---- Frontend (Next.js) ----
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# ---- Varios ----
+node_modules/
+__pycache__/
+*.pyc
+*.log
+!legacy/**/*.log
+# Enunciado (se distribuye por Moodle)
+Practica-SDD-II-Modernizacion-BookStore.pdf
