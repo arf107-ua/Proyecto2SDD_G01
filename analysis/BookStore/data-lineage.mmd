@@ -1,0 +1,56 @@
+%% Linaje de datos de BookStore: qué dominios leen (-->) o escriben (==>) cada tabla o vista.
+%% Generado a partir de topology.json (extract_topology.py). Vistas SQL = donde viven precio, ahorro y totales.
+graph LR
+  subgraph DOM["Dominios"]
+    D1["D1 Catálogo"]
+    D2["D2 Carrito"]
+    D3["D3 Pedidos"]
+    D4["D4 Valoraciones y reseñas"]
+    D5["D5 Identidad"]
+    D6["D6 Admin libros"]
+    D7["D7 Admin categorías"]
+    D8["D8 Arranque (structure.sql / data.sql)"]
+  end
+  subgraph DERBY["Derby db5 (persistente)"]
+    BOOK[(BOOK)]
+    CAT[(CATEGORY)]
+    AUT[(AUTHOR / BOOK_AUTHOR)]
+    REV[(EDITORIAL_REVIEW / COMMENT)]
+    ORD[(ORDER / ORDER_ITEM)]
+    USR[(USER / GROUP / USER_GROUP)]
+    VPRICE[[BOOK_PRICE_VIEW / BOOK_SAVING_VIEW]]
+    VORD[[ORDER_*_AMOUNT_VIEW]]
+  end
+  subgraph H2["H2 session_vdb (en memoria, por sesión)"]
+    CART[(CART / CART_ITEM)]
+    VCART[[CART_ITEM_PARTIAL_AMOUNT_VIEW / CART_TOTAL_AMOUNT_VIEW]]
+  end
+  D1 --> BOOK
+  D1 --> CAT
+  D1 --> AUT
+  D1 --> REV
+  D1 --> VPRICE
+  D2 --> BOOK
+  D2 --> VPRICE
+  D2 ==> CART
+  D2 --> VCART
+  D2 --> VORD
+  D3 ==> ORD
+  D3 ==>|borra al confirmar| CART
+  D3 --> VCART
+  D3 --> VORD
+  D3 --> USR
+  D4 ==> REV
+  D4 ==>|rating| BOOK
+  D5 ==> USR
+  D6 ==> BOOK
+  D6 ==> AUT
+  D6 --> CAT
+  D7 ==> CAT
+  D7 ==>|reasigna categoría| BOOK
+  D8 ==> BOOK
+  D8 ==> CAT
+  D8 ==> USR
+  VPRICE -.->|LIST_PRICE, DISCOUNT| BOOK
+  VORD -.->|precio actual del libro| VPRICE
+  VCART -.->|UNITARY_AMOUNT × QUANTITY| CART

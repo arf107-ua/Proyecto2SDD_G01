@@ -1,0 +1,6 @@
+# Los recursos del plugin se usan byte a byte (el informe comprueba el SHA-256 de mermaid.min.js):
+# no convertir finales de línea al extraerlos en Windows.
+.opencode/code-modernization/** -text
+# Scripts de shell y Python siempre con LF (se ejecutan en contenedores Linux y en CI)
+*.sh text eol=lf
+*.py text eol=lf

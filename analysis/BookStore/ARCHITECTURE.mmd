@@ -1,0 +1,47 @@
+graph TD
+  subgraph PUB["Siteview pública sv1 (area6)"]
+    D1["D1 Navegación del catálogo<br/>page14 page16 page21 page66"]
+    D2["D2 Carrito<br/>page4 page2_miu13 opm13 opm14"]
+    D3a["D3 Confirmar pedido + PDF<br/>hym55 page72_miu11"]
+    D4a["D4 Valoraciones, comentarios,<br/>reseñas públicas miu15"]
+    D5["D5 Identidad y registro<br/>mpage3 page70 lgu3"]
+  end
+  subgraph ADM["Siteview de administración sv3 (protegida)"]
+    D6["D6 Gestión de libros<br/>page1 page43 page3 page6"]
+    D7["D7 Gestión de categorías<br/>page5 page9 page58 page59"]
+    D3b["D3 Gestión de pedidos<br/>page42 page65 page72_miu6"]
+    D4b["D4 Reseñas editoriales (admin)<br/>miu14 miu16 hym52 hym44"]
+  end
+  subgraph PLAT["D8 Plataforma y datos"]
+    STR["Struts + runtime de descriptores"]
+    JOB["Quartz job2 + docker InitDatabase"]
+    DB5[("Derby db5: BOOK CATEGORY AUTHOR<br/>ORDER USER COMMENT EDITORIAL_REVIEW")]
+    SDB[("H2 session_vdb: CART CART_ITEM")]
+    RPT["Jasper Cart.jasper"]
+  end
+  D1 -->|ln15 ln44 ln47| D2
+  D1 -->|ln52 ln43 ln12| D4a
+  D1 -->|mpage3| D5
+  D2 -->|ln17 miu20| D3a
+  D2 -->|oln4 miu11| D3a
+  D3a -->|gtu1 UserCtxParam| D5
+  D3a --> RPT
+  D3b --> RPT
+  D5 -->|grupos a sv3| ADM
+  D6 -->|ln23 hym42| D7
+  D6 -->|ln165 ln13| D4b
+  D7 -->|miu31 reasignar libros| D6
+  D4a -.->|mismo hym52| D4b
+  D1 --> DB5
+  D2 --> SDB
+  D2 -->|seu20 Book| DB5
+  D3a --> DB5
+  D3b --> DB5
+  D4a --> DB5
+  D4b --> DB5
+  D5 --> DB5
+  D6 --> DB5
+  D7 --> DB5
+  JOB --> DB5
+  STR --> PUB
+  STR --> ADM

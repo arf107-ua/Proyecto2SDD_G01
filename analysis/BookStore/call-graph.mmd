@@ -1,0 +1,31 @@
+%% Grafo de llamadas entre dominios de BookStore (nivel dominio; números = aristas call/dispatch).
+%% Generado a partir de topology.json (extract_topology.py). Entradas resaltadas.
+graph TD
+  IDX(["index.jsp → page14.do"]):::entry
+  ADMH(["page5 · inicio admin (sv3)"]):::entry
+  JOB(["Quartz job2 / docker InitDatabase"]):::entry
+  D1["D1 Navegación del catálogo<br/>page14 page16 page21 page66"]
+  D2["D2 Carrito<br/>page4 page2_miu13 opm13 opm14"]
+  D3["D3 Pedidos e informe PDF<br/>hym55 page72 page42 page65"]
+  D4["D4 Valoraciones, comentarios, reseñas"]
+  D5["D5 Identidad y registro<br/>mpage1 mpage3 page70"]
+  D6["D6 Admin: libros<br/>page1 page43 opm2 opm5"]
+  D7["D7 Admin: categorías<br/>page5 page58 page59 opm3 opm11"]
+  D8["D8 Plataforma y arranque"]
+  IDX --> D1
+  ADMH --> D7
+  JOB --> D8
+  D8 -->|1| D1
+  D1 -->|3| D2
+  D1 -->|5| D4
+  D2 -->|3| D1
+  D2 -->|2| D3
+  D3 -->|2| D2
+  D4 -->|4| D1
+  D4 -->|3| D6
+  D6 -->|3| D4
+  D6 -->|1| D7
+  D7 -->|1| D6
+  D5 -.->|páginas maestras: login/logout en todas las pantallas| D1
+  D5 -.->|grupo Administradores → sv3| D7
+  classDef entry fill:#cc785c,stroke:#8a4a33,color:#fff
