@@ -82,9 +82,26 @@ Vienen de las reglas Medium/Low, de los defectos sospechosos y del apartado 13. 
 - La constitución es común: hacedla juntos en una rama propia antes de las specs.
 - CI (`.github/workflows/ci.yml`) compila y prueba backend y frontend: añadid las pruebas al mismo tiempo que el código.
 
-## 7. Pendiente de la fase 1
+## 7. Estado de la fase 1 y siguientes pasos
 
-- [ ] **Comprobación en ejecución de las P0** (memoria → *Análisis del legacy*, lista de 5 comprobaciones). Docker Desktop no arrancó en la máquina de Adrián; quien lo tenga operativo, que la haga y complete la memoria.
-- [ ] Ilyas revisa en el PR la revisión de las P0 de Carrito (le corresponde según `agrupamiento.md`).
-- [ ] Tras fusionar `fase1/descubrimiento` en `main`: etiqueta `v0-analisis` sobre `main` y `git push origin v0-analisis`.
-- [ ] Fusionar antes (o a la vez) el PR de `chore/entorno-preparacion`: sus commits están en la base de esta rama.
+- [x] Comprobación en ejecución de las P0 (memoria → *Análisis del legacy*): 7 pruebas, todas coherentes con las reglas revisadas.
+- [ ] Ilyas revisa el PR #2 (le corresponden las P0 de Carrito según `agrupamiento.md`) y lo aprueba con comentarios por escrito.
+- [ ] Fusionar el PR #1 (`chore/entorno-preparacion`) y después el PR #2 (`fase1/descubrimiento`) en `main`.
+- [ ] Etiqueta `v0-analisis` sobre `main` (`git checkout main; git pull; git tag v0-analisis; git push origin v0-analisis`).
+
+**Fase 2, en este orden:**
+
+1. **Constitución, entre los dos**, en una rama `chore/constitucion`: `/speckit.constitution` con `ASSESSMENT.md` y `legacy/BookStore/docs/arquitectura-destino.md`, recogiendo los principios del apartado 3. PR revisado por el otro.
+2. **Una issue por spec** (001–004) y una rama por spec, creada desde `main` ya con la constitución.
+3. Por cada spec: `/speckit.specify` → `/speckit.clarify` (etiqueta `NNN-clarify`) → `/speckit.plan` → `/speckit.tasks` → `/speckit.analyze` (informe en `specs/NNN-…/analysis/`) → `/speckit.implement` (etiqueta `NNN-impl`). Se puede trabajar en paralelo: Adrián en 001/002 e Ilyas en 003/004.
+4. **Antes de clarify**, cerrad entre los dos las decisiones transversales del apartado 5, que afectan a las dos specs: moneda y redondeo, carrito de visitantes y Next.js frente a Vite. Así las respuestas de clarify serán coherentes en las cuatro specs.
+5. **Pieza común temprana:** la estructura `backend/` + `frontend/` + `compose.yaml` (proxy, frontend, backend, PostgreSQL 18) y la migración Flyway del catálogo (`BOOK`, `CATEGORY`, `AUTHOR`…, desde `structure.sql`/`data.sql`). La necesitan las cuatro specs; conviene hacerla en la primera spec que llegue a `implement` (001) y que el otro la revise.
+
+**Hechos comprobados en el legacy** que deben guiar los escenarios de aceptación:
+- Precio del libro 2 = 63.075, mostrado 63.08.
+- El ahorro no aparece en la ficha.
+- Se admite cantidad 0.
+- Añadir el mismo libro dos veces crea dos líneas.
+- Con − se borra la línea al llegar a 0.
+- Un carrito vacío muestra el total en blanco y deja confirmar.
+- Las sesiones están aisladas.

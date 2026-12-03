@@ -123,12 +123,22 @@ Se visualiza en `TOPOLOGY.html`. Los diagramas `call-graph.mmd`, `data-lineage.m
 - RULE-019: Comprar y Comentar solo se ocultan en la interfaz; el servidor no lo comprueba.
 - RULE-020: la jerarquía de categorías existe en el modelo, pero la interfaz no la usa.
 
-**Comprobación en la aplicación en ejecución:** _pendiente_. Docker Desktop no arrancó en la máquina de trabajo. Cuando arranque (`cd legacy/BookStore && docker compose up -d --build` → http://localhost:8088, cuenta `user`), hay que comprobar:
-1. El precio de la ficha coincide con RULE-005 para el libro 2 (63.075, sin redondear o redondeado solo al mostrarlo).
-2. Añadir con cantidad 0 o −1 se acepta (RULE-009).
-3. Añadir dos veces el mismo libro crea dos líneas (RULE-013).
-4. El botón − con cantidad 1 borra la línea y el total vacío sale en blanco (RULE-002/012).
-5. Dos navegadores distintos no ven el carrito del otro (RULE-011/018).
+**Comprobación en la aplicación en ejecución** (3/12/2026; `cd legacy/BookStore && docker compose up -d --build` → http://localhost:8088; cuenta semilla `user`, una sesión anónima aparte con `curl`):
+
+| # | Qué se comprobó | Resultado | Reglas |
+|---|---|---|---|
+| 1 | Ficha del libro 2: lista € 145.00, descuento 56.5 | Precio **€ 63.08**. El valor exacto 63.075 solo se redondea al mostrarlo; el total de 2 unidades sale € 126.15 (2 × 63.075). La ficha **no muestra el ahorro**, y el descuento se formatea como moneda («€ 56.50») aunque es un porcentaje. | RULE-005 confirmada; RULE-006 (el ahorro no se ve) |
+| 2 | Visitante anónimo frente a `user` en la ficha | El anónimo no ve Buy ni Comment; `user` sí los ve. | RULE-019 confirmada (en la interfaz) |
+| 3 | Añadir con cantidad **0** | Se acepta: aparece una línea de € 0.00 y el enlace «My Cart». | RULE-009 confirmada (sin rango) |
+| 4 | Añadir otra vez el mismo libro con cantidad 2 | **Dos líneas** del mismo libro (0 y 2); total € 126.15. | RULE-013, RULE-001, RULE-002 confirmadas |
+| 5 | (−) sobre la línea de 2 | Pasa a 1 y el total a € 63.08. | RULE-003, RULE-012 confirmadas |
+| 6 | (−) sobre la línea de 0 y después sobre la de 1 | Ambas se **borran** (−1 y 0 dan `null`). El carrito queda vacío: el total sale **en blanco** y sigue el botón Confirm. | RULE-003, RULE-012, RULE-002 (total NULL), RULE-015 confirmadas |
+| 7 | Con una línea en el carrito de `user`, abrir una sesión anónima nueva | La sesión nueva no ve «My Cart» (0 líneas), aunque `seu13`/`seu19` no tienen WHERE. | RULE-011 / RULE-018 confirmadas con la corrección (aislamiento por `ownerFilter`) |
+
+Otras observaciones:
+- El carrito es una ventana emergente (`miu13`). Si se abre como página suelta (`miu13.do`), los botones +/− fallan con `ajaxRequest is not defined`. Es un detalle de la interfaz legacy, no una regla.
+- Los formularios llevan `CSRFToken` oculto.
+- Enviar el formulario de alta desde una sesión anónima con `curl` no dejó ninguna línea en el carrito. El resultado **no es concluyente**: no se puede afirmar ni negar que el servidor bloquee a los anónimos. RULE-019 queda como «solo interfaz», con la pregunta al experto.
 
 ## Diseño
 
