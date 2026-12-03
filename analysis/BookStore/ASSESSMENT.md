@@ -135,17 +135,18 @@ El índice sirve **solo para comparar el tamaño relativo** con otros sistemas. 
 
 **Rebuild** (reconstrucción sobre una arquitectura nueva) → comando del plugin: `/code-modernization:modernize-reimagine`.
 
-El código es **generado** por una herramienta cuyo modelo fuente se ha perdido, y la lógica no está en Java sino repartida entre 553 descriptores XML, vistas SQL y scripts Groovy interpretados por un runtime propietario sin fuentes. No hay nada que "subir de versión" (Replatform/uplift exigiría mantener Struts 1 y WebRatio, ambos sin soporte), ni Java que refactorizar módulo a módulo (Refactor/transform traduciría descriptores generados en lugar de intención de negocio). Lo valioso son los datos, las reglas y los recorridos de usuario, así que lo correcto es extraer las reglas (`extract-rules`), fijarlas como especificaciones y reconstruir sobre la arquitectura destino ya decidida en `docs/arquitectura-destino.md`: monolito modular Spring Boot + Next.js + PostgreSQL, con los importes en `BigDecimal`, el carrito persistente y la autorización en el servidor. Esto **coincide con la decisión ya tomada** en la práctica; en lugar de `reimagine`, la planificación y la construcción se hacen con GitHub Spec Kit.
+El código es **generado** por una herramienta cuyo modelo fuente se ha perdido, y la lógica no está en Java sino repartida entre 553 descriptores XML, vistas SQL y scripts Groovy interpretados por un runtime propietario sin fuentes. No hay nada que "subir de versión" (Replatform/uplift exigiría mantener Struts 1 y WebRatio, ambos sin soporte), ni Java que refactorizar módulo a módulo (Refactor/transform traduciría descriptores generados en lugar de intención de negocio). Lo valioso son los datos, las reglas y los recorridos de usuario, así que lo correcto es extraer las reglas (`extract-rules`), fijarlas como especificaciones y reconstruir sobre la arquitectura destino ya decidida en `docs/arquitectura-destino.md`: monolito modular Java 25 LTS + Spring Boot 4, interfaz React/Next.js con TypeScript y Tailwind, API REST/JSON con OpenAPI, PostgreSQL 18 con Flyway, con los importes en `BigDecimal`, el carrito persistente y la autorización en el servidor. Esto **coincide con la decisión ya tomada** en la práctica; en lugar de `reimagine`, la planificación y la construcción se hacen con GitHub Spec Kit.
 
 ### Target versions
 
-Versiones de `docs/arquitectura-destino.md` (elegidas por la persona: se comprueban, no se sustituyen). Fuente: `https://endoflife.date/api/<producto>.json`, consultado el 2026-12-02 (no se ha contrastado con la página de cada fabricante).
+La pila destino la fija el enunciado de la práctica (apartado 2) y `docs/arquitectura-destino.md` (apartado 2): **no se sustituye**. Las versiones de parche concretas se fijan al iniciar la implementación, como indica `docs/arquitectura-destino.md` (apartados 1 y 13). Fechas de soporte consultadas en `https://endoflife.date/api/<producto>.json` el 2026-12-02.
 
-| Componente | Versión | Fin de soporte | Comprobado | Estado |
+| Componente | Versión (según el enunciado) | Fin de soporte | Comprobado | Estado |
 |---|---|---|---|---|
-| Java (Oracle JDK) | 25 LTS (25.0.5) | 2030-09-30 (extendido 2033-09-30) | endoflife.date, 2026-12-02 | supported |
-| Spring Boot | 4.x — **4.0** | 2026-12-31 (comercial 2027-12-31) | endoflife.date, 2026-12-02 | **ends soon** → usar **4.2** (4.2.0, soporte hasta 2027-12-31) |
-| PostgreSQL | 18 (18.7) | 2030-11-14 | endoflife.date, 2026-12-02 | supported (existe 19.0) |
-| Next.js | 16 (16.4.6) | 2027-10-22 | endoflife.date, 2026-12-02 | supported |
-
-Decisión abierta para el grupo: fijar Spring Boot 4.2 (o la 4.x vigente) en lugar de 4.0, que deja de tener soporte gratuito este mes.
+| Java | **25 LTS** | 2030-09-30 | endoflife.date, 2026-12-02 | supported |
+| Spring Boot | **4** | según la versión 4.x que se fije al implementar | endoflife.date, 2026-12-02 | supported (línea 4) |
+| PostgreSQL | **18** | 2030-11-14 | endoflife.date, 2026-12-02 | supported |
+| React + Next.js + TypeScript, Tailwind CSS | sin versión en el enunciado | — | — | se fija al implementar |
+| Spring Data JPA / Hibernate, Flyway, Spring Security | gestionadas por Spring Boot 4 | — | — | se fija al implementar |
+| JUnit, Testcontainers, Playwright | sin versión en el enunciado | — | — | se fija al implementar |
+| Docker Compose + proxy inverso | sin versión en el enunciado | — | — | se fija al implementar |
