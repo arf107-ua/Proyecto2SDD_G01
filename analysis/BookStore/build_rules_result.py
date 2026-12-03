@@ -33,7 +33,7 @@ r("Total del carrito = suma de los importes de línea","Calculation","P0","WEB-I
   ["línea con importe NULL ⇒ SUM la ignora y el total queda infravalorado sin aviso","líneas negativas reducen el total"],
   "Un carrito vacío tiene total NULL en vez de 0.00.","High","¿Un carrito vacío debe mostrar 0.00? ¿Se añaden impuestos o portes?")
 r("El precio unitario de la línea se congela al añadir el libro al carrito","Calculation","P0","WEB-INF/descr/seu20.descr:5-13",
-  "Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (cru7: unitaryAmount, title, coverThumbnail, product). Cambios posteriores del precio no afectan a la línea.",
+  "Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (oln103: att26→unitaryAmount, att10→title, att12→coverThumbnail, att60→product). Cambios posteriores del precio no afectan a la línea.",
   "el libro 7 con precio actual 34.00","el cliente lo añade con cantidad 2 (seu20 'Select Book' → cru7 'Create Cart Item')",
   "se crea una línea con product='7', unitaryAmount=34.00, quantity=2 y título y miniatura del libro",
   ["si después cambia el precio del catálogo, la línea conserva 34.00"],"Origen del precio: Book.price derivado (left join priceBean), no el precio de lista",
@@ -81,7 +81,7 @@ r("El carrito se crea en la primera adición de la sesión y se reutiliza despu�
   "una sesión sin carrito","el cliente añade el libro 42 con cantidad 1 (opm14)","se crea Cart{date=ahora} y la línea queda vinculada a él",
   ["en una segunda adición de la misma sesión se reutiliza el mismo carrito y su fecha no cambia"],
   "Cart.date = marca de tiempo del servidor al crearlo; oid por IncrementGenerator",
-  ["seu19 ('select a_cart.oid from Cart') no filtra: depende de que el almacén sea por sesión y del ownerFilter WROWNERID (Cart.hbm.xml:23)",
+  ["seu19 ('select a_cart.oid from Cart') no tiene WHERE: el aislamiento lo da el ownerFilter WROWNERID (Cart.hbm.xml:23) sobre una H2 compartida",
    "la fecha es la de creación, no la de última actividad"],"","High","")
 r("La línea se actualiza si la nueva cantidad existe y se borra si llega a cero","Lifecycle","P0","WEB-INF/descr/inn7.descr:15-23",
   "El resultado de +/− pasa por el conmutador mal llamado 'Cart Is Empty?': si hay valor se modifica la cantidad (oln75 → mfu6, que solo cambia att56); si es null se borra la línea (kln9 → dlu3).",
@@ -117,10 +117,10 @@ r("Estado de navegación de la portada: destacados o libros de una categoría","
   [],"","High","")
 # ---------- Policy
 r("El carrito vive solo lo que dura la sesión (H2 en memoria)","Policy","P0","WEB-INF/classes/datamodel.xml:82-107",
-  "Cart y Cart Item tienen duration='volatileSession' en la base session_vdb (H2 en memoria): cada visitante tiene su propio carrito, que se pierde al expirar la sesión o al cerrar sesión, y no se asocia a la cuenta del cliente.",
+  "Cart y Cart Item tienen duration='volatileSession' en session_vdb, una única base H2 en memoria compartida por toda la JVM (jdbc:h2:mem:session_vdb). Cada sesión ve solo sus filas porque el runtime activa el filtro Hibernate ownerFilter (WROWNERID = id de sesión). El carrito se pierde al expirar la sesión o al reiniciar el servidor y no se asocia a la cuenta del cliente.",
   "un cliente con 2 líneas en el carrito","su sesión HTTP expira o abre una sesión nueva","el carrito y sus líneas desaparecen",
-  None,"duration=volatileSession; database=session_vdb; columna WROWNERID con ownerFilter",
-  ["un usuario que vuelve a entrar en otra sesión no recupera su carrito","importes en float/double (att32, att46, att29)"],
+  None,"duration=volatileSession; database=session_vdb (session_vdb.hibernate.cfg.xml:11); filtro ownerFilter WROWNERID (Cart.hbm.xml:23) activado por com.webratio.rtx.hibernate.HibernateSessionFactoryProxyFactory",
+  ["un usuario que vuelve a entrar en otra sesión no recupera su carrito","el aislamiento depende del filtro: dlu4/dlu5 borran 'todo CartItem/Cart con oid not null' y solo afectan a la sesión actual gracias a ese filtro","importes en float/double (att32, att46, att29)"],
   "Cambio intencionado en el destino: el enunciado pide carrito persistente en PostgreSQL para usuarios y visitantes.","High",
   "")
 r("Comprar y Comentar solo se ofrecen si UserCtxParam no es '0'","Policy","P1","page21.jsp:523-530",
@@ -198,7 +198,7 @@ folded=[{"name":n,"source":s,"into":i} for n,s,i in [
  ("Rating input 1 to 5 (lente Calculations)","WEB-INF/descr/enu12.descr:11-25",R[9]["name"]),
  ("Catalog home navigation state (lente Validations, pwu7)","WEB-INF/descr/pwu7.descr:8-23",R[16]["name"]),
 ]]
-rejected=[{"name":"Book.price es solo lectura según datamodel.xml:45","source":"WEB-INF/classes/datamodel.xml:45","reason":"detalle de la lente Calculations no verificado como regla; se deja como nota del precio"}]
+rejected=[]
 res={"confirmedRules":R,"rejectedRules":rejected,"unverifiedRules":[],"foldedRules":folded,"dataObjects":data,"injectionFlags":[],
  "stats":{"depth":"standard (método B, subconjunto Catálogo + Carrito)","agents":3,
   "estimate":"make_shards: 1 fragmento del mapa (11 ficheros, 320 líneas) ampliado a mano a 2 fragmentos, 49 ficheros, ≈4.650 líneas; Standard 20 a 40 agentes con el método A; método B usa 3",

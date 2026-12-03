@@ -85,7 +85,7 @@
    "category": "Calculation",
    "priority": "P0",
    "source": "WEB-INF/descr/seu20.descr:5-13",
-   "plainEnglish": "Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (cru7: unitaryAmount, title, coverThumbnail, product). Cambios posteriores del precio no afectan a la línea.",
+   "plainEnglish": "Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (oln103: att26→unitaryAmount, att10→title, att12→coverThumbnail, att60→product). Cambios posteriores del precio no afectan a la línea.",
    "given": "el libro 7 con precio actual 34.00",
    "when": "el cliente lo añade con cantidad 2 (seu20 'Select Book' → cru7 'Create Cart Item')",
    "then": "se crea una línea con product='7', unitaryAmount=34.00, quantity=2 y título y miniatura del libro",
@@ -213,7 +213,7 @@
    ],
    "parameters": "Cart.date = marca de tiempo del servidor al crearlo; oid por IncrementGenerator",
    "edgeCases": [
-    "seu19 ('select a_cart.oid from Cart') no filtra: depende de que el almacén sea por sesión y del ownerFilter WROWNERID (Cart.hbm.xml:23)",
+    "seu19 ('select a_cart.oid from Cart') no tiene WHERE: el aislamiento lo da el ownerFilter WROWNERID (Cart.hbm.xml:23) sobre una H2 compartida",
     "la fecha es la de creación, no la de última actividad"
    ],
    "suspectedDefect": "",
@@ -334,13 +334,14 @@
    "category": "Policy",
    "priority": "P0",
    "source": "WEB-INF/classes/datamodel.xml:82-107",
-   "plainEnglish": "Cart y Cart Item tienen duration='volatileSession' en la base session_vdb (H2 en memoria): cada visitante tiene su propio carrito, que se pierde al expirar la sesión o al cerrar sesión, y no se asocia a la cuenta del cliente.",
+   "plainEnglish": "Cart y Cart Item tienen duration='volatileSession' en session_vdb, una única base H2 en memoria compartida por toda la JVM (jdbc:h2:mem:session_vdb). Cada sesión ve solo sus filas porque el runtime activa el filtro Hibernate ownerFilter (WROWNERID = id de sesión). El carrito se pierde al expirar la sesión o al reiniciar el servidor y no se asocia a la cuenta del cliente.",
    "given": "un cliente con 2 líneas en el carrito",
    "when": "su sesión HTTP expira o abre una sesión nueva",
    "then": "el carrito y sus líneas desaparecen",
-   "parameters": "duration=volatileSession; database=session_vdb; columna WROWNERID con ownerFilter",
+   "parameters": "duration=volatileSession; database=session_vdb (session_vdb.hibernate.cfg.xml:11); filtro ownerFilter WROWNERID (Cart.hbm.xml:23) activado por com.webratio.rtx.hibernate.HibernateSessionFactoryProxyFactory",
    "edgeCases": [
     "un usuario que vuelve a entrar en otra sesión no recupera su carrito",
+    "el aislamiento depende del filtro: dlu4/dlu5 borran 'todo CartItem/Cart con oid not null' y solo afectan a la sesión actual gracias a ese filtro",
     "importes en float/double (att32, att46, att29)"
    ],
    "suspectedDefect": "Cambio intencionado en el destino: el enunciado pide carrito persistente en PostgreSQL para usuarios y visitantes.",
@@ -452,13 +453,7 @@
    "smeQuestion": "¿La nueva navegación debe mostrar la jerarquía padre/hija de categorías?"
   }
  ],
- "rejectedRules": [
-  {
-   "name": "Book.price es solo lectura según datamodel.xml:45",
-   "source": "WEB-INF/classes/datamodel.xml:45",
-   "reason": "detalle de la lente Calculations no verificado como regla; se deja como nota del precio"
-  }
- ],
+ "rejectedRules": [],
  "unverifiedRules": [],
  "foldedRules": [
   {

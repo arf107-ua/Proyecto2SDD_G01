@@ -1,6 +1,6 @@
 # Business Rules — BookStore
 
-At extraction: 24 confirmed rules (9 P0); later steps may add or correct rules below. Each citation was checked by a second agent that read the cited lines; 1 candidate rules were refuted and left out. Extraction depth: standard (método B, subconjunto Catálog…; 3 agents. Estimated before the run: make_shards: 1 fragmento del mapa (11 ficheros, 320 líneas) ampliado a mano a 2 fragmentos, 49 ficheros, ≈4.650 líneas; Standard 20 a 40 agentes con el método A; método B usa 3.
+At extraction: 24 confirmed rules (9 P0); later steps may add or correct rules below. Each citation was checked by a second agent that read the cited lines; 0 candidate rules were refuted and left out. Extraction depth: standard (método B, subconjunto Catálog…; 3 agents. Estimated before the run: make_shards: 1 fragmento del mapa (11 ficheros, 320 líneas) ampliado a mano a 2 fragmentos, 49 ficheros, ≈4.650 líneas; Standard 20 a 40 agentes con el método A; método B usa 3.
 
 | ID | Name | Category | Priority | Source | Confidence |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@ At extraction: 24 confirmed rules (9 P0); later steps may add or correct rules b
 **Category:** Calculation
 **Priority:** P0
 **Source:** `WEB-INF/descr/seu20.descr:5-13`
-**Plain English:** Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (cru7: unitaryAmount, title, coverThumbnail, product). Cambios posteriores del precio no afectan a la línea.
+**Plain English:** Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (oln103: att26→unitaryAmount, att10→title, att12→coverThumbnail, att60→product). Cambios posteriores del precio no afectan a la línea.
 **Specification:**
   Given el libro 7 con precio actual 34.00
   When  el cliente lo añade con cantidad 2 (seu20 'Select Book' → cru7 'Create Cart Item')
@@ -188,7 +188,7 @@ At extraction: 24 confirmed rules (9 P0); later steps may add or correct rules b
   Then  se crea Cart{date=ahora} y la línea queda vinculada a él
   And   ['en una segunda adición de la misma sesión se reutiliza el mismo carrito y su fecha no cambia']
 **Parameters:** Cart.date = marca de tiempo del servidor al crearlo; oid por IncrementGenerator
-**Edge cases handled:** seu19 ('select a_cart.oid from Cart') no filtra: depende de que el almacén sea por sesión y del ownerFilter WROWNERID (Cart.hbm.xml:23); la fecha es la de creación, no la de última actividad
+**Edge cases handled:** seu19 ('select a_cart.oid from Cart') no tiene WHERE: el aislamiento lo da el ownerFilter WROWNERID (Cart.hbm.xml:23) sobre una H2 compartida; la fecha es la de creación, no la de última actividad
 **Confidence:** High
 
 ### RULE-012: La línea se actualiza si la nueva cantidad existe y se borra si llega a cero
@@ -278,13 +278,13 @@ At extraction: 24 confirmed rules (9 P0); later steps may add or correct rules b
 **Category:** Policy
 **Priority:** P0
 **Source:** `WEB-INF/classes/datamodel.xml:82-107`
-**Plain English:** Cart y Cart Item tienen duration='volatileSession' en la base session_vdb (H2 en memoria): cada visitante tiene su propio carrito, que se pierde al expirar la sesión o al cerrar sesión, y no se asocia a la cuenta del cliente.
+**Plain English:** Cart y Cart Item tienen duration='volatileSession' en session_vdb, una única base H2 en memoria compartida por toda la JVM (jdbc:h2:mem:session_vdb). Cada sesión ve solo sus filas porque el runtime activa el filtro Hibernate ownerFilter (WROWNERID = id de sesión). El carrito se pierde al expirar la sesión o al reiniciar el servidor y no se asocia a la cuenta del cliente.
 **Specification:**
   Given un cliente con 2 líneas en el carrito
   When  su sesión HTTP expira o abre una sesión nueva
   Then  el carrito y sus líneas desaparecen
-**Parameters:** duration=volatileSession; database=session_vdb; columna WROWNERID con ownerFilter
-**Edge cases handled:** un usuario que vuelve a entrar en otra sesión no recupera su carrito; importes en float/double (att32, att46, att29)
+**Parameters:** duration=volatileSession; database=session_vdb (session_vdb.hibernate.cfg.xml:11); filtro ownerFilter WROWNERID (Cart.hbm.xml:23) activado por com.webratio.rtx.hibernate.HibernateSessionFactoryProxyFactory
+**Edge cases handled:** un usuario que vuelve a entrar en otra sesión no recupera su carrito; el aislamiento depende del filtro: dlu4/dlu5 borran 'todo CartItem/Cart con oid not null' y solo afectan a la sesión actual gracias a ese filtro; importes en float/double (att32, att46, att29)
 **Suspected defect:** Cambio intencionado en el destino: el enunciado pide carrito persistente en PostgreSQL para usuarios y visitantes.
 **Confidence:** High
 
