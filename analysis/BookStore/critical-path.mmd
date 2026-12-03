@@ -1,0 +1,19 @@
+%% Camino crítico de BookStore: del catálogo al pedido (sin telemetría: no hay p50/p99).
+%% Ids = descriptores en legacy/BookStore/WEB-INF/descr y JSP de la raíz.
+flowchart TD
+  A["index.jsp → page14 · Inicio<br/>árbol de categorías (hinu1) y libros (pwu7, pwu8)"] --> B["page16 · Libros de la categoría"]
+  A --> C["page21 · Ficha del libro<br/>dau3: precio (BOOK_PRICE_VIEW), autores, reseñas, comentarios"]
+  B --> C
+  C -->|ln15| D["page4 · Añadir al carrito<br/>enu2: cantidad"]
+  D -->|ln51 → miu17 / opm14| E{"seu19 + inn11<br/>¿existe carrito de la sesión?"}
+  E -->|no| F["cru6 · Crear Cart (H2)"]
+  E -->|sí| G["seu20 · Leer libro + precio"]
+  F --> G
+  G --> H["cru7 · Crear CartItem<br/>unitaryAmount = precio actual"]
+  H -->|oln29| C
+  C -->|ln47| I["page2_miu13 · Carrito<br/>CART_ITEM_PARTIAL_AMOUNT_VIEW, CART_TOTAL_AMOUNT_VIEW"]
+  I -->|ln18 / ln20 → miu12 / opm13| J["scu6 · addORremovefromcart.groovy<br/>inn7 → mfu6 (modificar) o dlu3 (borrar)"]
+  J --> I
+  I -->|ln17 → miu20 / hym55| K["gtu1 usuario → cru3 Order → cru5 OrderItems<br/>(Derby)"]
+  K --> L["dlu4 / dlu5 · vaciar carrito (H2)"]
+  L --> M["page72_miu11 · Recibo PDF (Cart.jasper)"]
