@@ -1,0 +1,749 @@
+{
+ "confirmedRules": [
+  {
+   "name": "Precio de venta = precio de lista menos un descuento porcentual",
+   "category": "Calculation",
+   "priority": "P0",
+   "source": "WEB-INF/descr/sql/structure.sql:216-219",
+   "plainEnglish": "El precio de venta de un libro no se guarda: se calcula como LIST_PRICE − LIST_PRICE × DISCOUNT / 100.",
+   "given": "un libro con LIST_PRICE 40.00 y DISCOUNT 15",
+   "when": "el catálogo, la ficha (dau3), el alta en el carrito (seu20) o el pedido leen Book.price (BOOK_PRICE_VIEW)",
+   "then": "price = 40.00 − (40.00 × 15) / 100 = 34.00",
+   "and": [
+    "con DISCOUNT 0 el precio es igual al de lista"
+   ],
+   "parameters": "DISCOUNT es un porcentaje (divisor 100 fijo). Tipo DOUBLE, sin redondeo (structure.sql:39,43)",
+   "edgeCases": [
+    "DISCOUNT NULL ⇒ precio NULL (aritmética SQL con NULL): el libro queda sin precio y una línea de carrito creada a partir de él tendría importe NULL",
+    "DISCOUNT > 100 ⇒ precio negativo; DISCOUNT < 0 ⇒ recargo; nada valida el rango",
+    "sin redondeo a céntimos: data.sql produce 63.075"
+   ],
+   "suspectedDefect": "Importes en DOUBLE binario y nunca redondeados; DISCOUNT sin validación de rango ni valor por defecto.",
+   "confidence": "High",
+   "smeQuestion": "¿DISCOUNT es siempre un porcentaje 0–100? ¿Un descuento ausente equivale a 0? ¿Redondeo HALF_UP a 2 decimales?"
+  },
+  {
+   "name": "Ahorro = precio de lista menos precio de venta",
+   "category": "Calculation",
+   "priority": "P1",
+   "source": "WEB-INF/descr/sql/structure.sql:222-226",
+   "plainEnglish": "El ahorro de un libro es la diferencia entre el precio de lista y el precio de venta (equivale a LIST_PRICE × DISCOUNT / 100).",
+   "given": "un libro con LIST_PRICE 40.00 y DISCOUNT 15 (precio 34.00)",
+   "when": "se lee Book.saving (BOOK_SAVING_VIEW)",
+   "then": "saving = 40.00 − 34.00 = 6.00",
+   "parameters": "Depende de la fórmula del precio",
+   "edgeCases": [
+    "DISCOUNT NULL ⇒ ahorro NULL",
+    "descuento negativo ⇒ ahorro negativo"
+   ],
+   "suspectedDefect": "La ficha (page21.jsp / dau3) muestra precio de lista, descuento y precio, pero no el ahorro: el atributo parece no usarse en la interfaz.",
+   "confidence": "Medium",
+   "smeQuestion": "¿La nueva tienda debe mostrar el ahorro (importe o %) al cliente?"
+  },
+  {
+   "name": "Importe de línea del carrito = cantidad × precio unitario",
+   "category": "Calculation",
+   "priority": "P0",
+   "source": "WEB-INF/classes/session_vdb.prepare.sql:28-31",
+   "plainEnglish": "El importe parcial de cada línea del carrito es QUANTITY × UNITARY_AMOUNT, calculado en una vista y nunca almacenado.",
+   "given": "una línea con QUANTITY 3 y UNITARY_AMOUNT 34.00",
+   "when": "la lista del carrito (pwu10 'My Books') muestra partialAmount",
+   "then": "importe parcial = 102.00",
+   "parameters": "Sin constantes. QUANTITY integer, UNITARY_AMOUNT double; formato de moneda sbt1Pattern",
+   "edgeCases": [
+    "UNITARY_AMOUNT NULL ⇒ importe NULL",
+    "cantidad 0 o negativa (admitida en el alta) se multiplica tal cual",
+    "3 × 9.99 en double puede dar 29.969999…"
+   ],
+   "suspectedDefect": "Aritmética en coma flotante sin redondeo.",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Total del carrito = suma de los importes de línea",
+   "category": "Calculation",
+   "priority": "P0",
+   "source": "WEB-INF/classes/session_vdb.prepare.sql:34-40",
+   "plainEnglish": "El total del carrito es la suma de los importes parciales de sus líneas; no hay impuestos, portes ni descuentos de carrito.",
+   "given": "un carrito con líneas 2 × 34.00 y 1 × 12.50",
+   "when": "el panel de detalles del carrito (dau6) muestra totalAmount",
+   "then": "total = 80.50",
+   "and": [
+    "carrito sin líneas ⇒ SUM sobre NULL ⇒ total NULL (se muestra en blanco, no 0.00)"
+   ],
+   "parameters": "SUM agrupado por carrito sobre CART_ITEM_PARTIAL_AMOUNT_VIEW",
+   "edgeCases": [
+    "línea con importe NULL ⇒ SUM la ignora y el total queda infravalorado sin aviso",
+    "líneas negativas reducen el total"
+   ],
+   "suspectedDefect": "Un carrito vacío tiene total NULL en vez de 0.00.",
+   "confidence": "High",
+   "smeQuestion": "¿Un carrito vacío debe mostrar 0.00? ¿Se añaden impuestos o portes?"
+  },
+  {
+   "name": "El precio unitario de la línea se congela al añadir el libro al carrito",
+   "category": "Calculation",
+   "priority": "P0",
+   "source": "WEB-INF/descr/seu20.descr:5-13",
+   "plainEnglish": "Al añadir un libro se lee su precio de venta actual (Book.price), título y miniatura, y se copian a la nueva línea (cru7: unitaryAmount, title, coverThumbnail, product). Cambios posteriores del precio no afectan a la línea.",
+   "given": "el libro 7 con precio actual 34.00",
+   "when": "el cliente lo añade con cantidad 2 (seu20 'Select Book' → cru7 'Create Cart Item')",
+   "then": "se crea una línea con product='7', unitaryAmount=34.00, quantity=2 y título y miniatura del libro",
+   "and": [
+    "si después cambia el precio del catálogo, la línea conserva 34.00"
+   ],
+   "parameters": "Origen del precio: Book.price derivado (left join priceBean), no el precio de lista",
+   "edgeCases": [
+    "seu20 usa left join al precio: un libro sin precio daría unitaryAmount NULL",
+    "product guarda el oid del libro como texto, sin clave ajena"
+   ],
+   "suspectedDefect": "Las líneas de pedido NO usan este precio congelado: ORDER_ITEM_PARTIAL_AMOUNT_VIEW recalcula con el precio vivo (structure.sql:236-240), así que el total del pedido puede diferir del total del carrito.",
+   "confidence": "High",
+   "smeQuestion": "¿El pedido debe usar el precio que el cliente vio en el carrito?"
+  },
+  {
+   "name": "Los botones + y − cambian la cantidad de una línea en una unidad",
+   "category": "Calculation",
+   "priority": "P0",
+   "source": "WEB-INF/descr/groovy/addORremovefromcart.groovy:6-22",
+   "plainEnglish": "(+) envía operation='add' y suma 1; cualquier otro valor (el botón (−) envía 'less') resta 1. Si la nueva cantidad es > 0 se devuelve; si no, se devuelve null para que la línea se elimine.",
+   "given": "una línea con cantidad 3",
+   "when": "el cliente pulsa (+) o (−) (ln20 / ln18 → miu12 / opm13, scu6)",
+   "then": "(+) ⇒ 4; (−) ⇒ 2",
+   "and": [
+    "con cantidad 1, (−) devuelve null y la línea se borra (ver regla de borrado)"
+   ],
+   "parameters": "Paso = 1; se conserva si nuevo valor > 0; tokens 'add' / 'less'",
+   "edgeCases": [
+    "cualquier token distinto de exactamente 'add' (mayúsculas, null, errata) resta",
+    "sin límite superior ni control de existencias",
+    "el valor base es la cantidad mostrada en la página, no la releída de la BD: una página obsoleta o un doble clic aplican el cambio sobre un valor antiguo"
+   ],
+   "suspectedDefect": "La resta es la rama por defecto en vez de comprobar 'less' explícitamente.",
+   "confidence": "High",
+   "smeQuestion": "¿Hay cantidad máxima por línea?"
+  },
+  {
+   "name": "Importes del pedido recalculados con el precio vivo del libro",
+   "category": "Calculation",
+   "priority": "P1",
+   "source": "WEB-INF/descr/sql/structure.sql:236-249",
+   "plainEnglish": "El importe de una línea de pedido es el precio actual del libro × cantidad y el total del pedido la suma de sus líneas: ORDER_ITEM no guarda precio. (Módulo Pedidos; afecta a la frontera Carrito → Pedido.)",
+   "given": "un pedido de 2 ejemplares de un libro que costaba 34.00 al confirmarlo y ahora cuesta 40.00",
+   "when": "se muestra la información del pedido (dau5)",
+   "then": "importe parcial = 80.00 y el total refleja 80.00, no los 68.00 pagados",
+   "parameters": "",
+   "edgeCases": [
+    "un cambio posterior de precio reescribe el importe de pedidos históricos",
+    "libro borrado o sin precio ⇒ línea NULL que sale del total"
+   ],
+   "suspectedDefect": "Los importes del pedido no se congelan (el enunciado exige precio histórico en las líneas de pedido).",
+   "confidence": "High",
+   "smeQuestion": "Confirmado como defecto: el destino guarda el precio unitario en la línea de pedido."
+  },
+  {
+   "name": "Contadores derivados del catálogo",
+   "category": "Calculation",
+   "priority": "P2",
+   "source": "WEB-INF/descr/sql/structure.sql:200-264",
+   "plainEnglish": "Se calculan en vistas: nº de comentarios y nº de reseñas editoriales por libro, nº de libros por categoría y si una categoría tiene padre (1/0).",
+   "given": "un libro con 3 comentarios y 0 reseñas",
+   "when": "se muestra la ficha (dau3)",
+   "then": "# comments = 3 y # rewiews = 0 (COUNT sobre left join da 0, no NULL)",
+   "parameters": "",
+   "edgeCases": [
+    "COUNT sobre left join devuelve 0 si no hay filas"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "La cantidad al añadir al carrito es obligatoria y entera, sin rango",
+   "category": "Validation",
+   "priority": "P0",
+   "source": "WEB-INF/descr/enu2.descr:11-25",
+   "plainEnglish": "En 'Add To My Cart' (page4) la cantidad es obligatoria (mnd12) y de tipo entero; el id del libro es un campo oculto que fija el servidor. No hay mínimo ni máximo.",
+   "given": "la página Add To My Cart del libro 7",
+   "when": "el cliente pulsa Add (ln51) con la cantidad vacía, o con 2",
+   "then": "vacía ⇒ se repite el formulario con error de campo obligatorio y no se guarda nada; 2 ⇒ el libro 7 se añade con cantidad 2",
+   "and": [
+    "'abc' falla en la conversión de tipo entero",
+    "0 o −3 pasan la validación y se guardan"
+   ],
+   "parameters": "fld2 quantity: integer, obligatorio (mnd12); fld3 bookid: oculto, serverOnly, propagado desde la ficha (ln15)",
+   "edgeCases": [
+    "cantidad 0 ⇒ línea de 0.00",
+    "cantidad negativa ⇒ línea negativa que reduce el total",
+    "sin máximo ni stock"
+   ],
+   "suspectedDefect": "No se exige cantidad ≥ 1: se pueden crear líneas con importe cero o negativo.",
+   "confidence": "High",
+   "smeQuestion": "¿Qué rango de cantidad se admite al añadir (p. ej. 1..99)?"
+  },
+  {
+   "name": "Valorar un libro exige elegir una puntuación de 1 a 5",
+   "category": "Validation",
+   "priority": "P1",
+   "source": "WEB-INF/descr/enu12.descr:11-25",
+   "plainEnglish": "En la ficha, el formulario Rate muestra la valoración actual (solo lectura, 'average') y un desplegable obligatorio con 1..5 (1 por defecto) que se envía al módulo miu18.",
+   "given": "un visitante en la ficha del libro 7",
+   "when": "envía Rate sin selección, o con 4",
+   "then": "sin selección ⇒ error de campo obligatorio; 4 ⇒ se envía la puntuación 4 del libro 7",
+   "parameters": "Valores 1|2|3|4|5; por defecto 1; regla mnd8 sobre sfld4",
+   "edgeCases": [
+    "el formulario se muestra también a anónimos (sin condición cexpr17)",
+    "se puede valorar el mismo libro repetidamente"
+   ],
+   "suspectedDefect": "'average' es el entero BOOK.RATING, no una media: cómo se combina la nueva puntuación queda fuera de estos módulos (Valoraciones).",
+   "confidence": "Medium",
+   "smeQuestion": "¿Cómo combina miu18 la nueva puntuación con la actual? ¿Pueden valorar los anónimos?"
+  },
+  {
+   "name": "El carrito se crea en la primera adición de la sesión y se reutiliza después",
+   "category": "Lifecycle",
+   "priority": "P0",
+   "source": "WEB-INF/descr/inn11.descr:3-24",
+   "plainEnglish": "Al añadir un libro se busca el carrito de la sesión (seu19). Si existe ('Cart Exists?' éxito, ln27) la línea va a ese carrito; si no (kln17) se crea uno con la fecha y hora actuales (tmu4 → cru6) y la línea se asocia a él.",
+   "given": "una sesión sin carrito",
+   "when": "el cliente añade el libro 42 con cantidad 1 (opm14)",
+   "then": "se crea Cart{date=ahora} y la línea queda vinculada a él",
+   "and": [
+    "en una segunda adición de la misma sesión se reutiliza el mismo carrito y su fecha no cambia"
+   ],
+   "parameters": "Cart.date = marca de tiempo del servidor al crearlo; oid por IncrementGenerator",
+   "edgeCases": [
+    "seu19 ('select a_cart.oid from Cart') no filtra: depende de que el almacén sea por sesión y del ownerFilter WROWNERID (Cart.hbm.xml:23)",
+    "la fecha es la de creación, no la de última actividad"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "La línea se actualiza si la nueva cantidad existe y se borra si llega a cero",
+   "category": "Lifecycle",
+   "priority": "P0",
+   "source": "WEB-INF/descr/inn7.descr:15-23",
+   "plainEnglish": "El resultado de +/− pasa por el conmutador mal llamado 'Cart Is Empty?': si hay valor se modifica la cantidad (oln75 → mfu6, que solo cambia att56); si es null se borra la línea (kln9 → dlu3).",
+   "given": "la línea 12 con cantidad 1",
+   "when": "el cliente pulsa (−)",
+   "then": "la línea 12 se elimina y el total baja en su importe",
+   "and": [
+    "con cantidad 1 y (+) la cantidad pasa a 2",
+    "todos los caminos vuelven a la página del carrito"
+   ],
+   "parameters": "Comprobación de nulo sobre el resultado del script",
+   "edgeCases": [
+    "al borrar la última línea el registro Cart queda vacío (no se borra)",
+    "el enlace 'My Cart' desaparece porque el nº de líneas es 0"
+   ],
+   "suspectedDefect": "El nombre 'Cart Is Empty?' es engañoso; el carrito vacío no se elimina.",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Cada adición crea una línea nueva; no se fusionan líneas del mismo libro",
+   "category": "Lifecycle",
+   "priority": "P1",
+   "source": "WEB-INF/descr/cru7.descr:3-17",
+   "plainEnglish": "Create Cart Item inserta siempre (BulkInsert) una línea nueva con unitaryAmount, product, quantity, title y coverThumbnail, asociada al carrito: añadir dos veces el mismo libro produce dos líneas.",
+   "given": "un carrito con 'Dune' × 2",
+   "when": "el cliente vuelve a añadir 'Dune' × 1",
+   "then": "el carrito muestra dos líneas para el mismo libro",
+   "parameters": "BulkInsert=true; asociación itemCartToCart",
+   "edgeCases": [
+    "libro borrado del catálogo ⇒ línea huérfana (product sin clave ajena)"
+   ],
+   "suspectedDefect": "No hay comprobación de línea existente; lo esperable sería sumar la cantidad.",
+   "confidence": "Medium",
+   "smeQuestion": "¿Añadir un libro que ya está en el carrito debe sumar la cantidad a la línea existente?"
+  },
+  {
+   "name": "La página del carrito alterna entre vista de carrito y vista de pedido",
+   "category": "Lifecycle",
+   "priority": "P1",
+   "source": "page2_miu13.jsp:226-269",
+   "plainEnglish": "La variable showorders (por defecto 'false', page2.descr:77) decide: en modo carrito se ven Detalles (fecha, total, Confirm) y My Books (+/−); tras confirmar (ln17 → miu20) se ve Order Information (Close, exportar PDF) y se oculta el carrito.",
+   "given": "el cliente abre el carrito con showorders='false' y 2 líneas",
+   "when": "se pinta la página",
+   "then": "se ven Detalles con Confirm y My Books; los paneles de pedido quedan ocultos",
+   "and": [
+    "tras Confirm, oln60/ln78 ponen showorders='true' y se ve la información del pedido"
+   ],
+   "parameters": "cexpr11: showorders == \"true\"",
+   "edgeCases": [
+    "Detalles (con Confirm) se muestra mientras exista un Cart, aunque no tenga líneas"
+   ],
+   "suspectedDefect": "Se puede confirmar un pedido desde un carrito sin líneas (total NULL): no hay comprobación de carrito no vacío.",
+   "confidence": "Medium",
+   "smeQuestion": "¿Debe bloquearse la confirmación con el carrito vacío o con total ≤ 0?"
+  },
+  {
+   "name": "Al confirmar el pedido se vacía el carrito de la sesión",
+   "category": "Lifecycle",
+   "priority": "P1",
+   "source": "WEB-INF/descr/dlu4.descr:3-12",
+   "plainEnglish": "Después de crear el pedido (cru3/cru5, módulo Pedidos), 'Delete Cart Items' (dlu4) y 'Delete Cart' (dlu5) borran todas las líneas y el carrito de la sesión.",
+   "given": "un carrito con líneas",
+   "when": "el cliente confirma el pedido (hym55)",
+   "then": "se borran las líneas (dlu4) y el carrito (dlu5)",
+   "parameters": "Selección 'a_cartItem.oid is not null' acotada por la sesión",
+   "edgeCases": [],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Tras añadir al carrito se vuelve a la ficha del libro",
+   "category": "Lifecycle",
+   "priority": "P2",
+   "source": "WEB-INF/descr/oln29.descr:3-21",
+   "plainEnglish": "Cuando Save Cart (miu17) termina, se cierra page4 y se navega a la ficha (page21) del libro recién añadido.",
+   "given": "el cliente añade el libro 42",
+   "when": "miu17 termina",
+   "then": "se muestra page21 con el libro 42 (ocp7) y se cierra page4",
+   "parameters": "",
+   "edgeCases": [
+    "opm14 no tiene salida KO: un fallo no tiene ruta de error definida"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Estado de navegación de la portada: destacados o libros de una categoría",
+   "category": "Lifecycle",
+   "priority": "P2",
+   "source": "WEB-INF/descr/page14.descr:118-135",
+   "plainEnglish": "Por defecto la portada muestra los libros destacados (showhighlighted='true') y oculta la lista de la categoría (showlist='false'); al elegir una categoría se invierten.",
+   "given": "un visitante que llega a la portada",
+   "when": "no ha elegido categoría",
+   "then": "se ve 'Highlighted Books' y no 'Book List'",
+   "and": [
+    "al elegir categoría se ocultan los destacados y se muestran sus libros, 20 por página"
+   ],
+   "parameters": "var6 showhighlighted='true'; var10 showlist='false'; cexpr3 / cexpr10",
+   "edgeCases": [],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "El carrito vive solo lo que dura la sesión (H2 en memoria)",
+   "category": "Policy",
+   "priority": "P0",
+   "source": "WEB-INF/classes/datamodel.xml:82-107",
+   "plainEnglish": "Cart y Cart Item tienen duration='volatileSession' en la base session_vdb (H2 en memoria): cada visitante tiene su propio carrito, que se pierde al expirar la sesión o al cerrar sesión, y no se asocia a la cuenta del cliente.",
+   "given": "un cliente con 2 líneas en el carrito",
+   "when": "su sesión HTTP expira o abre una sesión nueva",
+   "then": "el carrito y sus líneas desaparecen",
+   "parameters": "duration=volatileSession; database=session_vdb; columna WROWNERID con ownerFilter",
+   "edgeCases": [
+    "un usuario que vuelve a entrar en otra sesión no recupera su carrito",
+    "importes en float/double (att32, att46, att29)"
+   ],
+   "suspectedDefect": "Cambio intencionado en el destino: el enunciado pide carrito persistente en PostgreSQL para usuarios y visitantes.",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Comprar y Comentar solo se ofrecen si UserCtxParam no es '0'",
+   "category": "Policy",
+   "priority": "P1",
+   "source": "page21.jsp:523-530",
+   "plainEnglish": "En la ficha, los botones Buy (→ page4) y Comment solo se pintan cuando no se cumple cexpr17 (UserCtxParam == '0', page21.descr:167); Reviews se ve siempre. Es solo visibilidad: page4/miu17 no comprueban permisos.",
+   "given": "un visitante con UserCtxParam = '0'",
+   "when": "abre la ficha de un libro",
+   "then": "Buy y Comment quedan ocultos",
+   "and": [
+    "con otro valor de UserCtxParam se muestran"
+   ],
+   "parameters": "UserCtxParam es parámetro de sesión (_model.descr:50) que fija el login (gtu1)",
+   "edgeCases": [
+    "si UserCtxParam es null y no '0' la condición es falsa y los botones se muestran"
+   ],
+   "suspectedDefect": "La restricción solo está en la interfaz; la operación Save Cart tiene CheckPermission=false.",
+   "confidence": "Medium",
+   "smeQuestion": "¿'0' significa usuario anónimo? ¿Debe el servidor impedir que un anónimo añada al carrito?"
+  },
+  {
+   "name": "El enlace 'My Cart' solo se muestra si el carrito tiene líneas",
+   "category": "Policy",
+   "priority": "P2",
+   "source": "WEB-INF/descr/page14.descr:127-134",
+   "plainEnglish": "En la portada (y en la ficha, page21.descr:160-166) la caja con el enlace al carrito solo es visible si el nº de líneas (dataSize de seu15/seu13) es distinto de 0.",
+   "given": "una sesión con 0 líneas",
+   "when": "se muestra la portada",
+   "then": "la caja 'My Cart' queda oculta",
+   "and": [
+    "con 1 o más líneas se muestra (ln44 en portada, ln47 en ficha)"
+   ],
+   "parameters": "cartvisibility = seu15.dataSize; cexpr4: cartvisibility != 0",
+   "edgeCases": [
+    "cuenta líneas, no unidades"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Los libros destacados son los marcados con HIGHLIGHTED",
+   "category": "Policy",
+   "priority": "P2",
+   "source": "WEB-INF/descr/pwu7.descr:8-23",
+   "plainEnglish": "'Highlighted Books' lista solo libros con highlighted = true, ordenados por título, y se muestra mientras se cumpla cexpr3.",
+   "given": "los libros A (highlighted) y B (no)",
+   "when": "se abre la portada",
+   "then": "solo A aparece en destacados",
+   "parameters": "acond1 highlighted = true; orden por título asc",
+   "edgeCases": [
+    "HIGHLIGHTED es smallint mapeado a booleano; NULL cuenta como no destacado"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Listados del catálogo ordenados por título y paginados",
+   "category": "Policy",
+   "priority": "P2",
+   "source": "WEB-INF/descr/pwu8.descr:5-19",
+   "plainEnglish": "Los libros de una categoría se listan por título ascendente, 20 por página (ventana 2); las categorías por nombre, 20 por página (hinu1); comentarios 10 por página (pwu5); autores 3 por página (pwu6).",
+   "given": "una categoría con 45 libros",
+   "when": "el cliente abre su lista",
+   "then": "la página 1 muestra los libros 1-20 por título y hay 3 páginas",
+   "parameters": "blockFactor 20/20/10/3",
+   "edgeCases": [],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Otros libros del autor excluyen el libro que se estaba viendo",
+   "category": "Policy",
+   "priority": "P2",
+   "source": "WEB-INF/descr/pwu14.descr:8-19",
+   "plainEnglish": "La lista de libros de un autor muestra sus libros salvo el libro desde el que se llegó (oid not in).",
+   "given": "el autor X escribió los libros 7, 8 y 9 y el visitante viene del 7",
+   "when": "se muestra la lista del autor",
+   "then": "solo aparecen 8 y 9",
+   "parameters": "rcond26 (autor) y kcond2 (exclusión)",
+   "edgeCases": [
+    "sin libro actual, la política 'fill' elimina la exclusión y salen todos"
+   ],
+   "suspectedDefect": "",
+   "confidence": "High",
+   "smeQuestion": ""
+  },
+  {
+   "name": "Las categorías se muestran como lista plana; las relacionadas por la relación CATEGORY_RELATED_CATEGORY",
+   "category": "Policy",
+   "priority": "P2",
+   "source": "WEB-INF/descr/hinu1.descr:3-19",
+   "plainEnglish": "El índice 'Categories' es de un solo nivel (sin ChildLevels), ordenado por nombre, aunque el modelo tiene subcategorías (CATEGORY.CATEGORY_OID, structure.sql:165-167). La página de categoría relacionada (hinu3) lista las categorías unidas por CATEGORY_RELATED_CATEGORY.",
+   "given": "categorías con padre e hijas en la BD",
+   "when": "se muestra la portada",
+   "then": "todas aparecen al mismo nivel, ordenadas por nombre",
+   "parameters": "hinu1 blockFactor 20",
+   "edgeCases": [],
+   "suspectedDefect": "La jerarquía padre/hija existe en el modelo pero la interfaz no la usa.",
+   "confidence": "Medium",
+   "smeQuestion": "¿La nueva navegación debe mostrar la jerarquía padre/hija de categorías?"
+  }
+ ],
+ "rejectedRules": [
+  {
+   "name": "Book.price es solo lectura según datamodel.xml:45",
+   "source": "WEB-INF/classes/datamodel.xml:45",
+   "reason": "detalle de la lente Calculations no verificado como regla; se deja como nota del precio"
+  }
+ ],
+ "unverifiedRules": [],
+ "foldedRules": [
+  {
+   "name": "Selling price copied into the cart (lente Lifecycle)",
+   "source": "WEB-INF/descr/sql/structure.sql:217-226",
+   "into": "Precio de venta = precio de lista menos un descuento porcentual"
+  },
+  {
+   "name": "Book selling price … saving (lente Validations)",
+   "source": "WEB-INF/descr/sql/structure.sql:216-226",
+   "into": "Precio de venta = precio de lista menos un descuento porcentual"
+  },
+  {
+   "name": "Line total and cart total (lente Lifecycle)",
+   "source": "WEB-INF/classes/session_vdb.prepare.sql:28-40",
+   "into": "Total del carrito = suma de los importes de línea"
+  },
+  {
+   "name": "A cart line freezes the book's price (lente Validations)",
+   "source": "WEB-INF/descr/seu20.descr:5-13",
+   "into": "El precio unitario de la línea se congela al añadir el libro al carrito"
+  },
+  {
+   "name": "Plus/minus … removes the line (lentes Calculations y Lifecycle)",
+   "source": "WEB-INF/descr/groovy/addORremovefromcart.groovy:6-22",
+   "into": "Los botones + y − cambian la cantidad de una línea en una unidad"
+  },
+  {
+   "name": "Add-to-cart quantity is required (lentes Calculations y Lifecycle)",
+   "source": "WEB-INF/descr/enu2.descr:11-25",
+   "into": "La cantidad al añadir al carrito es obligatoria y entera, sin rango"
+  },
+  {
+   "name": "One session cart created on demand (lentes Calculations y Validations)",
+   "source": "WEB-INF/descr/cru6.descr:3-13",
+   "into": "El carrito se crea en la primera adición de la sesión y se reutiliza después"
+  },
+  {
+   "name": "The cart lasts only as long as the session (lente Lifecycle)",
+   "source": "WEB-INF/classes/datamodel.xml:82-89",
+   "into": "El carrito vive solo lo que dura la sesión (H2 en memoria)"
+  },
+  {
+   "name": "Buy and Comment … identified users (lente Validations)",
+   "source": "page21.jsp:523-530",
+   "into": "Comprar y Comentar solo se ofrecen si UserCtxParam no es '0'"
+  },
+  {
+   "name": "Cart widget visible only when it has items (lentes Calculations y Lifecycle)",
+   "source": "WEB-INF/descr/page14.descr:127-135",
+   "into": "El enlace 'My Cart' solo se muestra si el carrito tiene líneas"
+  },
+  {
+   "name": "Cart page switches between cart and order view (lente Validations)",
+   "source": "page2_miu13.jsp:226-269",
+   "into": "La página del carrito alterna entre vista de carrito y vista de pedido"
+  },
+  {
+   "name": "Rating input 1 to 5 (lente Calculations)",
+   "source": "WEB-INF/descr/enu12.descr:11-25",
+   "into": "Valorar un libro exige elegir una puntuación de 1 a 5"
+  },
+  {
+   "name": "Catalog home navigation state (lente Validations, pwu7)",
+   "source": "WEB-INF/descr/pwu7.descr:8-23",
+   "into": "Estado de navegación de la portada: destacados o libros de una categoría"
+  }
+ ],
+ "dataObjects": [
+  {
+   "name": "Book",
+   "source": "WEB-INF/descr/sql/structure.sql:34-50",
+   "fields": [
+    {
+     "name": "LIST_PRICE",
+     "type": "double",
+     "note": "precio base; destino numeric/BigDecimal"
+    },
+    {
+     "name": "DISCOUNT",
+     "type": "double",
+     "note": "porcentaje; NULL y fuera de rango admitidos"
+    },
+    {
+     "name": "price",
+     "type": "double (derivado)",
+     "note": "LIST_PRICE − LIST_PRICE×DISCOUNT/100 (BOOK_PRICE_VIEW)"
+    },
+    {
+     "name": "saving",
+     "type": "double (derivado)",
+     "note": "LIST_PRICE − price (BOOK_SAVING_VIEW)"
+    },
+    {
+     "name": "HIGHLIGHTED",
+     "type": "smallint/boolean",
+     "note": "libros destacados de la portada"
+    },
+    {
+     "name": "RATING",
+     "type": "integer",
+     "note": "se muestra como 'average'"
+    },
+    {
+     "name": "CATEGORY_OID",
+     "type": "integer FK",
+     "note": "categoría del libro (structure.sql:176)"
+    }
+   ],
+   "consumedBy": [
+    "Precio de venta = precio de lista menos un descuento porcentual",
+    "Ahorro = precio de lista menos precio de venta",
+    "El precio unitario de la línea se congela al añadir el libro al carrito",
+    "Los libros destacados son los marcados con HIGHLIGHTED",
+    "Valorar un libro exige elegir una puntuación de 1 a 5"
+   ]
+  },
+  {
+   "name": "Category",
+   "source": "WEB-INF/descr/sql/structure.sql:87-92",
+   "fields": [
+    {
+     "name": "CATEGORY",
+     "type": "varchar",
+     "note": "nombre"
+    },
+    {
+     "name": "CATEGORY_OID",
+     "type": "integer FK",
+     "note": "categoría padre (structure.sql:166)"
+    },
+    {
+     "name": "# books",
+     "type": "integer (derivado)",
+     "note": "CATEGORY_BOOKS_VIEW"
+    },
+    {
+     "name": "has parent",
+     "type": "integer (derivado)",
+     "note": "CATEGORY_HAS_PARENT_VIEW"
+    }
+   ],
+   "consumedBy": [
+    "Contadores derivados del catálogo",
+    "Las categorías se muestran como lista plana; las relacionadas por la relación CATEGORY_RELATED_CATEGORY"
+   ]
+  },
+  {
+   "name": "Cart",
+   "source": "WEB-INF/classes/session_vdb.prepare.sql:2-7",
+   "fields": [
+    {
+     "name": "OID",
+     "type": "integer",
+     "note": "IncrementGenerator"
+    },
+    {
+     "name": "DATE",
+     "type": "timestamp",
+     "note": "creación (tmu4); no se actualiza"
+    },
+    {
+     "name": "WROWNERID",
+     "type": "integer",
+     "note": "filtro de propietario (Cart.hbm.xml:23)"
+    },
+    {
+     "name": "totalAmount",
+     "type": "double (derivado)",
+     "note": "SUM de importes de línea; NULL si vacío"
+    }
+   ],
+   "consumedBy": [
+    "Total del carrito = suma de los importes de línea",
+    "El carrito se crea en la primera adición de la sesión y se reutiliza después",
+    "El carrito vive solo lo que dura la sesión (H2 en memoria)"
+   ]
+  },
+  {
+   "name": "CartItem",
+   "source": "WEB-INF/classes/session_vdb.prepare.sql:11-21",
+   "fields": [
+    {
+     "name": "UNITARY_AMOUNT",
+     "type": "double",
+     "note": "copia de Book.price al añadir"
+    },
+    {
+     "name": "PRODUCT",
+     "type": "varchar",
+     "note": "oid del libro como texto, sin FK"
+    },
+    {
+     "name": "QUANTITY",
+     "type": "integer",
+     "note": "del formulario; ±1; borrada al llegar a 0"
+    },
+    {
+     "name": "TITLE",
+     "type": "varchar",
+     "note": "copia del título"
+    },
+    {
+     "name": "COVER_THUMBNAIL",
+     "type": "varchar",
+     "note": "copia de la miniatura"
+    },
+    {
+     "name": "CART_OID",
+     "type": "integer FK",
+     "note": "→ CART"
+    },
+    {
+     "name": "partialAmount",
+     "type": "double (derivado)",
+     "note": "QUANTITY × UNITARY_AMOUNT"
+    }
+   ],
+   "consumedBy": [
+    "Importe de línea del carrito = cantidad × precio unitario",
+    "El precio unitario de la línea se congela al añadir el libro al carrito",
+    "Los botones + y − cambian la cantidad de una línea en una unidad",
+    "La cantidad al añadir al carrito es obligatoria y entera, sin rango",
+    "La línea se actualiza si la nueva cantidad existe y se borra si llega a cero",
+    "Cada adición crea una línea nueva; no se fusionan líneas del mismo libro"
+   ]
+  },
+  {
+   "name": "Formulario Add To My Cart (enu2)",
+   "source": "WEB-INF/descr/enu2.descr:11-16",
+   "fields": [
+    {
+     "name": "quantity (fld2)",
+     "type": "integer",
+     "note": "obligatorio, sin rango"
+    },
+    {
+     "name": "bookid (fld3)",
+     "type": "string",
+     "note": "oculto, serverOnly"
+    }
+   ],
+   "consumedBy": [
+    "La cantidad al añadir al carrito es obligatoria y entera, sin rango"
+   ]
+  },
+  {
+   "name": "Variables de navegación",
+   "source": "WEB-INF/descr/page14.descr:118-135",
+   "fields": [
+    {
+     "name": "cartvisibility",
+     "type": "integer",
+     "note": "nº de líneas (seu15/seu13)"
+    },
+    {
+     "name": "showhighlighted / showlist",
+     "type": "string bool",
+     "note": "portada"
+    },
+    {
+     "name": "showorders",
+     "type": "string bool",
+     "note": "page2: vista carrito/pedido"
+    },
+    {
+     "name": "UserCtxParam",
+     "type": "string (sesión)",
+     "note": "'0' oculta Buy/Comment"
+    }
+   ],
+   "consumedBy": [
+    "Estado de navegación de la portada: destacados o libros de una categoría",
+    "La página del carrito alterna entre vista de carrito y vista de pedido",
+    "Comprar y Comentar solo se ofrecen si UserCtxParam no es '0'",
+    "El enlace 'My Cart' solo se muestra si el carrito tiene líneas"
+   ]
+  }
+ ],
+ "injectionFlags": [],
+ "stats": {
+  "depth": "standard (método B, subconjunto Catálogo + Carrito)",
+  "agents": 3,
+  "estimate": "make_shards: 1 fragmento del mapa (11 ficheros, 320 líneas) ampliado a mano a 2 fragmentos, 49 ficheros, ≈4.650 líneas; Standard 20 a 40 agentes con el método A; método B usa 3",
+  "consolidated": 13
+ },
+ "rerunModules": []
+}

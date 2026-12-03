@@ -12,7 +12,7 @@
     "children": [
      {
       "id": "page14",
-      "name": "page14 · Home Page",
+      "name": "Catalogo/page14 · Home Page",
       "kind": "screen",
       "file": "page14.jsp",
       "loc": 668,
@@ -21,7 +21,7 @@
      },
      {
       "id": "page16",
-      "name": "page16 · Related Categories",
+      "name": "Catalogo/page16 · Related Categories",
       "kind": "screen",
       "file": "page16.jsp",
       "loc": 269,
@@ -30,7 +30,7 @@
      },
      {
       "id": "page21",
-      "name": "page21 · Book Details",
+      "name": "Catalogo/page21 · Book Details",
       "kind": "screen",
       "file": "page21.jsp",
       "loc": 801,
@@ -39,7 +39,7 @@
      },
      {
       "id": "page66_miu8",
-      "name": "page66_miu8 · Author",
+      "name": "Catalogo/page66_miu8 · Author",
       "kind": "screen",
       "file": "page66_miu8.jsp",
       "loc": 347,
@@ -55,7 +55,7 @@
     "children": [
      {
       "id": "cru6",
-      "name": "cru6 · Create Cart",
+      "name": "Carrito/cru6 · Create Cart",
       "kind": "module",
       "file": "WEB-INF/descr/cru6.descr",
       "loc": 34,
@@ -63,7 +63,7 @@
      },
      {
       "id": "cru7",
-      "name": "cru7 · Create Cart Item",
+      "name": "Carrito/cru7 · Create Cart Item",
       "kind": "module",
       "file": "WEB-INF/descr/cru7.descr",
       "loc": 41,
@@ -72,7 +72,7 @@
      },
      {
       "id": "dlu3",
-      "name": "dlu3 · Delete Cart Item",
+      "name": "Carrito/dlu3 · Delete Cart Item",
       "kind": "module",
       "file": "WEB-INF/descr/dlu3.descr",
       "loc": 28,
@@ -80,7 +80,7 @@
      },
      {
       "id": "groovy:addORremovefromcart",
-      "name": "addORremovefromcart.groovy",
+      "name": "Carrito/addORremovefromcart.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/addORremovefromcart.groovy",
       "loc": 24,
@@ -88,7 +88,7 @@
      },
      {
       "id": "inn11",
-      "name": "inn11 · Cart Exists?",
+      "name": "Carrito/inn11 · Cart Exists?",
       "kind": "module",
       "file": "WEB-INF/descr/inn11.descr",
       "loc": 27,
@@ -96,7 +96,7 @@
      },
      {
       "id": "inn7",
-      "name": "inn7 · Cart Is Empty?",
+      "name": "Carrito/inn7 · Cart Is Empty?",
       "kind": "module",
       "file": "WEB-INF/descr/inn7.descr",
       "loc": 26,
@@ -104,7 +104,7 @@
      },
      {
       "id": "mfu6",
-      "name": "mfu6 · Modify Cart Item",
+      "name": "Carrito/mfu6 · Modify Cart Item",
       "kind": "module",
       "file": "WEB-INF/descr/mfu6.descr",
       "loc": 31,
@@ -112,7 +112,7 @@
      },
      {
       "id": "page2_miu13",
-      "name": "page2_miu13 · Cart",
+      "name": "Carrito/page2_miu13 · Cart",
       "kind": "screen",
       "file": "page2_miu13.jsp",
       "loc": 427,
@@ -121,7 +121,7 @@
      },
      {
       "id": "page4",
-      "name": "page4 · Add To My Cart",
+      "name": "Carrito/page4 · Add To My Cart",
       "kind": "screen",
       "file": "page4.jsp",
       "loc": 236,
@@ -130,7 +130,7 @@
      },
      {
       "id": "scu6",
-      "name": "scu6 · Plus/Minus",
+      "name": "Carrito/scu6 · Plus/Minus",
       "kind": "module",
       "file": "WEB-INF/descr/scu6.descr",
       "loc": 27,
@@ -138,7 +138,7 @@
      },
      {
       "id": "seu19",
-      "name": "seu19 · Select Cart",
+      "name": "Carrito/seu19 · Select Cart",
       "kind": "module",
       "file": "WEB-INF/descr/seu19.descr",
       "loc": 26,
@@ -146,7 +146,7 @@
      },
      {
       "id": "seu20",
-      "name": "seu20 · Select Book",
+      "name": "Carrito/seu20 · Select Book",
       "kind": "module",
       "file": "WEB-INF/descr/seu20.descr",
       "loc": 35,
@@ -154,7 +154,7 @@
      },
      {
       "id": "tmu4",
-      "name": "tmu4 · Today Time",
+      "name": "Carrito/tmu4 · Today Time",
       "kind": "module",
       "file": "WEB-INF/descr/tmu4.descr",
       "loc": 21,
@@ -169,7 +169,7 @@
     "children": [
      {
       "id": "cru3",
-      "name": "cru3 · Create Order",
+      "name": "Pedidos/cru3 · Create Order",
       "kind": "module",
       "file": "WEB-INF/descr/cru3.descr",
       "loc": 47,
@@ -178,7 +178,7 @@
      },
      {
       "id": "cru5",
-      "name": "cru5 · Create Order Items",
+      "name": "Pedidos/cru5 · Create Order Items",
       "kind": "module",
       "file": "WEB-INF/descr/cru5.descr",
       "loc": 41,
@@ -187,7 +187,7 @@
      },
      {
       "id": "dlu4",
-      "name": "dlu4 · Delete Cart Items",
+      "name": "Pedidos/dlu4 · Delete Cart Items",
       "kind": "module",
       "file": "WEB-INF/descr/dlu4.descr",
       "loc": 35,
@@ -195,7 +195,7 @@
      },
      {
       "id": "dlu5",
-      "name": "dlu5 · Delete Cart",
+      "name": "Pedidos/dlu5 · Delete Cart",
       "kind": "module",
       "file": "WEB-INF/descr/dlu5.descr",
       "loc": 35,
@@ -203,7 +203,7 @@
      },
      {
       "id": "gtu1",
-      "name": "gtu1 · Get Current User",
+      "name": "Pedidos/gtu1 · Get Current User",
       "kind": "module",
       "file": "WEB-INF/descr/gtu1.descr",
       "loc": 26,
@@ -211,7 +211,7 @@
      },
      {
       "id": "mfu18",
-      "name": "mfu18 · Modify Order",
+      "name": "Pedidos/mfu18 · Modify Order",
       "kind": "module",
       "file": "WEB-INF/descr/mfu18.descr",
       "loc": 29,
@@ -219,7 +219,7 @@
      },
      {
       "id": "page42",
-      "name": "page42 · Order Management",
+      "name": "Pedidos/page42 · Order Management",
       "kind": "screen",
       "file": "page42.jsp",
       "loc": 547,
@@ -228,7 +228,7 @@
      },
      {
       "id": "page65_miu7",
-      "name": "page65_miu7 · Order",
+      "name": "Pedidos/page65_miu7 · Order",
       "kind": "screen",
       "file": "page65_miu7.jsp",
       "loc": 263,
@@ -237,7 +237,7 @@
      },
      {
       "id": "page72_miu11",
-      "name": "page72_miu11 · Cart",
+      "name": "Pedidos/page72_miu11 · Cart",
       "kind": "screen",
       "file": "page72_miu11.jsp",
       "loc": 65,
@@ -246,7 +246,7 @@
      },
      {
       "id": "page72_miu6",
-      "name": "page72_miu6 · Cart",
+      "name": "Pedidos/page72_miu6 · Cart",
       "kind": "screen",
       "file": "page72_miu6.jsp",
       "loc": 65,
@@ -255,7 +255,7 @@
      },
      {
       "id": "seu14",
-      "name": "seu14 · Select Items",
+      "name": "Pedidos/seu14 · Select Items",
       "kind": "module",
       "file": "WEB-INF/descr/seu14.descr",
       "loc": 32,
@@ -263,7 +263,7 @@
      },
      {
       "id": "tmu2",
-      "name": "tmu2 · Date Time",
+      "name": "Pedidos/tmu2 · Date Time",
       "kind": "module",
       "file": "WEB-INF/descr/tmu2.descr",
       "loc": 25,
@@ -278,7 +278,7 @@
     "children": [
      {
       "id": "cru16",
-      "name": "cru16 · Create Editorial Review",
+      "name": "Feedback/cru16 · Create Editorial Review",
       "kind": "module",
       "file": "WEB-INF/descr/cru16.descr",
       "loc": 38,
@@ -286,7 +286,7 @@
      },
      {
       "id": "cru8",
-      "name": "cru8 · Create Comment",
+      "name": "Feedback/cru8 · Create Comment",
       "kind": "module",
       "file": "WEB-INF/descr/cru8.descr",
       "loc": 38,
@@ -294,7 +294,7 @@
      },
      {
       "id": "dlu17",
-      "name": "dlu17 · Delete Editorial Review",
+      "name": "Feedback/dlu17 · Delete Editorial Review",
       "kind": "module",
       "file": "WEB-INF/descr/dlu17.descr",
       "loc": 26,
@@ -302,7 +302,7 @@
      },
      {
       "id": "groovy:setratings",
-      "name": "setratings.groovy",
+      "name": "Feedback/setratings.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/setratings.groovy",
       "loc": 13,
@@ -310,7 +310,7 @@
      },
      {
       "id": "inn10",
-      "name": "inn10 · Already Rated?",
+      "name": "Feedback/inn10 · Already Rated?",
       "kind": "module",
       "file": "WEB-INF/descr/inn10.descr",
       "loc": 25,
@@ -318,7 +318,7 @@
      },
      {
       "id": "mfu7",
-      "name": "mfu7 · Modify Editorial Review",
+      "name": "Feedback/mfu7 · Modify Editorial Review",
       "kind": "module",
       "file": "WEB-INF/descr/mfu7.descr",
       "loc": 39,
@@ -326,7 +326,7 @@
      },
      {
       "id": "mfu8",
-      "name": "mfu8 · Modify Book",
+      "name": "Feedback/mfu8 · Modify Book",
       "kind": "module",
       "file": "WEB-INF/descr/mfu8.descr",
       "loc": 28,
@@ -334,7 +334,7 @@
      },
      {
       "id": "page60_miu16",
-      "name": "page60_miu16 · Review",
+      "name": "Feedback/page60_miu16 · Review",
       "kind": "screen",
       "file": "page60_miu16.jsp",
       "loc": 259,
@@ -343,7 +343,7 @@
      },
      {
       "id": "page68_miu14",
-      "name": "page68_miu14 · Editorial Review",
+      "name": "Feedback/page68_miu14 · Editorial Review",
       "kind": "screen",
       "file": "page68_miu14.jsp",
       "loc": 267,
@@ -352,7 +352,7 @@
      },
      {
       "id": "page68_miu15",
-      "name": "page68_miu15 · Editorial Review",
+      "name": "Feedback/page68_miu15 · Editorial Review",
       "kind": "screen",
       "file": "page68_miu15.jsp",
       "loc": 260,
@@ -361,7 +361,7 @@
      },
      {
       "id": "page69_miu14",
-      "name": "page69_miu14 · Editorial Reviews",
+      "name": "Feedback/page69_miu14 · Editorial Reviews",
       "kind": "screen",
       "file": "page69_miu14.jsp",
       "loc": 433,
@@ -370,7 +370,7 @@
      },
      {
       "id": "page69_miu15",
-      "name": "page69_miu15 · Editorial Reviews",
+      "name": "Feedback/page69_miu15 · Editorial Reviews",
       "kind": "screen",
       "file": "page69_miu15.jsp",
       "loc": 400,
@@ -379,7 +379,7 @@
      },
      {
       "id": "page74_miu10",
-      "name": "page74_miu10 · Comment",
+      "name": "Feedback/page74_miu10 · Comment",
       "kind": "screen",
       "file": "page74_miu10.jsp",
       "loc": 251,
@@ -388,7 +388,7 @@
      },
      {
       "id": "pcu2",
-      "name": "pcu2 · Collect Comment Information",
+      "name": "Feedback/pcu2 · Collect Comment Information",
       "kind": "module",
       "file": "WEB-INF/descr/pcu2.descr",
       "loc": 31,
@@ -396,7 +396,7 @@
      },
      {
       "id": "scu9",
-      "name": "scu9 · Set Rating",
+      "name": "Feedback/scu9 · Set Rating",
       "kind": "module",
       "file": "WEB-INF/descr/scu9.descr",
       "loc": 25,
@@ -404,7 +404,7 @@
      },
      {
       "id": "seu17",
-      "name": "seu17 · Select Rating",
+      "name": "Feedback/seu17 · Select Rating",
       "kind": "module",
       "file": "WEB-INF/descr/seu17.descr",
       "loc": 35,
@@ -412,7 +412,7 @@
      },
      {
       "id": "tmu3",
-      "name": "tmu3 · Today Time",
+      "name": "Feedback/tmu3 · Today Time",
       "kind": "module",
       "file": "WEB-INF/descr/tmu3.descr",
       "loc": 26,
@@ -420,7 +420,7 @@
      },
      {
       "id": "tmu5",
-      "name": "tmu5 · Today Time",
+      "name": "Feedback/tmu5 · Today Time",
       "kind": "module",
       "file": "WEB-INF/descr/tmu5.descr",
       "loc": 25,
@@ -428,7 +428,7 @@
      },
      {
       "id": "tmu6",
-      "name": "tmu6 · Today Time",
+      "name": "Feedback/tmu6 · Today Time",
       "kind": "module",
       "file": "WEB-INF/descr/tmu6.descr",
       "loc": 26,
@@ -443,7 +443,7 @@
     "children": [
      {
       "id": "WRDefault_Default.expire",
-      "name": "WRDefault_Default.expire",
+      "name": "Identidad/WRDefault_Default.expire",
       "kind": "screen",
       "file": "WRDefault_Default.expire.jsp",
       "loc": 29,
@@ -451,7 +451,7 @@
      },
      {
       "id": "WRGenericExpire",
-      "name": "WRGenericExpire",
+      "name": "Identidad/WRGenericExpire",
       "kind": "screen",
       "file": "WRGenericExpire.jsp",
       "loc": 29,
@@ -459,7 +459,7 @@
      },
      {
       "id": "WRGenericLogin",
-      "name": "WRGenericLogin",
+      "name": "Identidad/WRGenericLogin",
       "kind": "screen",
       "file": "WRGenericLogin.jsp",
       "loc": 52,
@@ -468,7 +468,7 @@
      },
      {
       "id": "WebRatio_Default.login",
-      "name": "WebRatio_Default.login",
+      "name": "Identidad/WebRatio_Default.login",
       "kind": "screen",
       "file": "WebRatio_Default.login.jsp",
       "loc": 94,
@@ -477,7 +477,7 @@
      },
      {
       "id": "cru9",
-      "name": "cru9 · Create User",
+      "name": "Identidad/cru9 · Create User",
       "kind": "module",
       "file": "WEB-INF/descr/cru9.descr",
       "loc": 49,
@@ -486,7 +486,7 @@
      },
      {
       "id": "groovy:Over18user",
-      "name": "Over18user.groovy",
+      "name": "Identidad/Over18user.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/Over18user.groovy",
       "loc": 29,
@@ -494,7 +494,7 @@
      },
      {
       "id": "inn12",
-      "name": "inn12 · Over 18 Years?",
+      "name": "Identidad/inn12 · Over 18 Years?",
       "kind": "module",
       "file": "WEB-INF/descr/inn12.descr",
       "loc": 26,
@@ -502,7 +502,7 @@
      },
      {
       "id": "lgu2",
-      "name": "lgu2 · Login",
+      "name": "Identidad/lgu2 · Login",
       "kind": "module",
       "file": "WEB-INF/descr/lgu2.descr",
       "loc": 23,
@@ -510,7 +510,7 @@
      },
      {
       "id": "lgu3",
-      "name": "lgu3 · Login",
+      "name": "Identidad/lgu3 · Login",
       "kind": "module",
       "file": "WEB-INF/descr/lgu3.descr",
       "loc": 24,
@@ -518,7 +518,7 @@
      },
      {
       "id": "lou2",
-      "name": "lou2 · Logout",
+      "name": "Identidad/lou2 · Logout",
       "kind": "module",
       "file": "WEB-INF/descr/lou2.descr",
       "loc": 24,
@@ -526,7 +526,7 @@
      },
      {
       "id": "lou4",
-      "name": "lou4 · Logout",
+      "name": "Identidad/lou4 · Logout",
       "kind": "module",
       "file": "WEB-INF/descr/lou4.descr",
       "loc": 23,
@@ -534,7 +534,7 @@
      },
      {
       "id": "mpage1",
-      "name": "mpage1 · página maestra (admin)",
+      "name": "Identidad/mpage1 · página maestra (admin)",
       "kind": "module",
       "file": "WEB-INF/descr/mpage1.descr",
       "loc": 70,
@@ -543,7 +543,7 @@
      },
      {
       "id": "mpage3",
-      "name": "mpage3 · página maestra (pública)",
+      "name": "Identidad/mpage3 · página maestra (pública)",
       "kind": "module",
       "file": "WEB-INF/descr/mpage3.descr",
       "loc": 93,
@@ -552,7 +552,7 @@
      },
      {
       "id": "page70_miu9",
-      "name": "page70_miu9 · Registration",
+      "name": "Identidad/page70_miu9 · Registration",
       "kind": "screen",
       "file": "page70_miu9.jsp",
       "loc": 554,
@@ -561,7 +561,7 @@
      },
      {
       "id": "scu10",
-      "name": "scu10 · Calculate Age",
+      "name": "Identidad/scu10 · Calculate Age",
       "kind": "module",
       "file": "WEB-INF/descr/scu10.descr",
       "loc": 25,
@@ -576,7 +576,7 @@
     "children": [
      {
       "id": "cnu4",
-      "name": "cnu4 · Connect Book And Author",
+      "name": "AdminLibros/cnu4 · Connect Book And Author",
       "kind": "module",
       "file": "WEB-INF/descr/cnu4.descr",
       "loc": 43,
@@ -585,7 +585,7 @@
      },
      {
       "id": "cru13",
-      "name": "cru13 · Create Book",
+      "name": "AdminLibros/cru13 · Create Book",
       "kind": "module",
       "file": "WEB-INF/descr/cru13.descr",
       "loc": 73,
@@ -594,7 +594,7 @@
      },
      {
       "id": "cru15",
-      "name": "cru15 · Create Author",
+      "name": "AdminLibros/cru15 · Create Author",
       "kind": "module",
       "file": "WEB-INF/descr/cru15.descr",
       "loc": 34,
@@ -602,7 +602,7 @@
      },
      {
       "id": "dlu1",
-      "name": "dlu1 · Delete Book",
+      "name": "AdminLibros/dlu1 · Delete Book",
       "kind": "module",
       "file": "WEB-INF/descr/dlu1.descr",
       "loc": 27,
@@ -610,7 +610,7 @@
      },
      {
       "id": "groovy:manageauthors",
-      "name": "manageauthors.groovy",
+      "name": "AdminLibros/manageauthors.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/manageauthors.groovy",
       "loc": 25,
@@ -618,7 +618,7 @@
      },
      {
       "id": "inn5",
-      "name": "inn5 · Book Exists?",
+      "name": "AdminLibros/inn5 · Book Exists?",
       "kind": "module",
       "file": "WEB-INF/descr/inn5.descr",
       "loc": 26,
@@ -626,7 +626,7 @@
      },
      {
       "id": "inn6",
-      "name": "inn6 · Author Exists?",
+      "name": "AdminLibros/inn6 · Author Exists?",
       "kind": "module",
       "file": "WEB-INF/descr/inn6.descr",
       "loc": 26,
@@ -634,7 +634,7 @@
      },
      {
       "id": "lpu4",
-      "name": "lpu4 · Iterate Over Authors",
+      "name": "AdminLibros/lpu4 · Iterate Over Authors",
       "kind": "module",
       "file": "WEB-INF/descr/lpu4.descr",
       "loc": 30,
@@ -642,7 +642,7 @@
      },
      {
       "id": "mathu1",
-      "name": "mathu1 · Compute Saving",
+      "name": "AdminLibros/mathu1 · Compute Saving",
       "kind": "module",
       "file": "WEB-INF/descr/mathu1.descr",
       "loc": 30,
@@ -650,7 +650,7 @@
      },
      {
       "id": "mathu2",
-      "name": "mathu2 · Compute Price",
+      "name": "AdminLibros/mathu2 · Compute Price",
       "kind": "module",
       "file": "WEB-INF/descr/mathu2.descr",
       "loc": 35,
@@ -658,7 +658,7 @@
      },
      {
       "id": "mfu25",
-      "name": "mfu25 · Modify Book",
+      "name": "AdminLibros/mfu25 · Modify Book",
       "kind": "module",
       "file": "WEB-INF/descr/mfu25.descr",
       "loc": 36,
@@ -666,7 +666,7 @@
      },
      {
       "id": "mfu3",
-      "name": "mfu3 · Modify Book",
+      "name": "AdminLibros/mfu3 · Modify Book",
       "kind": "module",
       "file": "WEB-INF/descr/mfu3.descr",
       "loc": 41,
@@ -675,7 +675,7 @@
      },
      {
       "id": "opu3",
-      "name": "opu3 · Cancel",
+      "name": "AdminLibros/opu3 · Cancel",
       "kind": "module",
       "file": "WEB-INF/descr/opu3.descr",
       "loc": 23,
@@ -683,7 +683,7 @@
      },
      {
       "id": "opu5",
-      "name": "opu5 · Cancel Operations",
+      "name": "AdminLibros/opu5 · Cancel Operations",
       "kind": "module",
       "file": "WEB-INF/descr/opu5.descr",
       "loc": 23,
@@ -691,7 +691,7 @@
      },
      {
       "id": "page1",
-      "name": "page1 · Book Management",
+      "name": "AdminLibros/page1 · Book Management",
       "kind": "screen",
       "file": "page1.jsp",
       "loc": 873,
@@ -700,7 +700,7 @@
      },
      {
       "id": "page3",
-      "name": "page3 · Autocomplete authors",
+      "name": "AdminLibros/page3 · Autocomplete authors",
       "kind": "screen",
       "file": "page3.jsp",
       "loc": 19,
@@ -708,7 +708,7 @@
      },
      {
       "id": "page43",
-      "name": "page43 · Book",
+      "name": "AdminLibros/page43 · Book",
       "kind": "screen",
       "file": "page43.jsp",
       "loc": 874,
@@ -717,7 +717,7 @@
      },
      {
       "id": "page6",
-      "name": "page6 · Autocomplete authors",
+      "name": "AdminLibros/page6 · Autocomplete authors",
       "kind": "screen",
       "file": "page6.jsp",
       "loc": 19,
@@ -725,7 +725,7 @@
      },
      {
       "id": "pcu1",
-      "name": "pcu1 · Collect Book Information",
+      "name": "AdminLibros/pcu1 · Collect Book Information",
       "kind": "module",
       "file": "WEB-INF/descr/pcu1.descr",
       "loc": 28,
@@ -733,7 +733,7 @@
      },
      {
       "id": "scu5",
-      "name": "scu5 · Manage Authors String",
+      "name": "AdminLibros/scu5 · Manage Authors String",
       "kind": "module",
       "file": "WEB-INF/descr/scu5.descr",
       "loc": 26,
@@ -741,7 +741,7 @@
      },
      {
       "id": "seu11",
-      "name": "seu11 · Select Author",
+      "name": "AdminLibros/seu11 · Select Author",
       "kind": "module",
       "file": "WEB-INF/descr/seu11.descr",
       "loc": 33,
@@ -749,7 +749,7 @@
      },
      {
       "id": "seu2",
-      "name": "seu2 · Select Category",
+      "name": "AdminLibros/seu2 · Select Category",
       "kind": "module",
       "file": "WEB-INF/descr/seu2.descr",
       "loc": 31,
@@ -764,7 +764,7 @@
     "children": [
      {
       "id": "cru4",
-      "name": "cru4 · Create Category",
+      "name": "AdminCategorias/cru4 · Create Category",
       "kind": "module",
       "file": "WEB-INF/descr/cru4.descr",
       "loc": 51,
@@ -773,7 +773,7 @@
      },
      {
       "id": "dcnu1",
-      "name": "dcnu1 · Delete Subcategories",
+      "name": "AdminCategorias/dcnu1 · Delete Subcategories",
       "kind": "module",
       "file": "WEB-INF/descr/dcnu1.descr",
       "loc": 37,
@@ -781,7 +781,7 @@
      },
      {
       "id": "dlu14",
-      "name": "dlu14 · Delete Category",
+      "name": "AdminCategorias/dlu14 · Delete Category",
       "kind": "module",
       "file": "WEB-INF/descr/dlu14.descr",
       "loc": 26,
@@ -789,7 +789,7 @@
      },
      {
       "id": "dlu6",
-      "name": "dlu6 · Delete Category",
+      "name": "AdminCategorias/dlu6 · Delete Category",
       "kind": "module",
       "file": "WEB-INF/descr/dlu6.descr",
       "loc": 28,
@@ -797,7 +797,7 @@
      },
      {
       "id": "inn4",
-      "name": "inn4 · Category Exists?",
+      "name": "AdminCategorias/inn4 · Category Exists?",
       "kind": "module",
       "file": "WEB-INF/descr/inn4.descr",
       "loc": 26,
@@ -805,7 +805,7 @@
      },
      {
       "id": "mfu4",
-      "name": "mfu4 · Modify Category",
+      "name": "AdminCategorias/mfu4 · Modify Category",
       "kind": "module",
       "file": "WEB-INF/descr/mfu4.descr",
       "loc": 38,
@@ -813,7 +813,7 @@
      },
      {
       "id": "mfu9",
-      "name": "mfu9 · Modify Book",
+      "name": "AdminCategorias/mfu9 · Modify Book",
       "kind": "module",
       "file": "WEB-INF/descr/mfu9.descr",
       "loc": 31,
@@ -821,7 +821,7 @@
      },
      {
       "id": "opu1",
-      "name": "opu1 · Cancel Operations",
+      "name": "AdminCategorias/opu1 · Cancel Operations",
       "kind": "module",
       "file": "WEB-INF/descr/opu1.descr",
       "loc": 23,
@@ -829,7 +829,7 @@
      },
      {
       "id": "page5",
-      "name": "page5 · Category Management",
+      "name": "AdminCategorias/page5 · Category Management",
       "kind": "screen",
       "file": "page5.jsp",
       "loc": 617,
@@ -838,7 +838,7 @@
      },
      {
       "id": "page58_miu3",
-      "name": "page58_miu3 · Edit Parent",
+      "name": "AdminCategorias/page58_miu3 · Edit Parent",
       "kind": "screen",
       "file": "page58_miu3.jsp",
       "loc": 210,
@@ -847,7 +847,7 @@
      },
      {
       "id": "page58_miu4",
-      "name": "page58_miu4 · Edit Parent",
+      "name": "AdminCategorias/page58_miu4 · Edit Parent",
       "kind": "screen",
       "file": "page58_miu4.jsp",
       "loc": 210,
@@ -856,7 +856,7 @@
      },
      {
       "id": "page59_miu1",
-      "name": "page59_miu1 · Category",
+      "name": "AdminCategorias/page59_miu1 · Category",
       "kind": "screen",
       "file": "page59_miu1.jsp",
       "loc": 365,
@@ -865,7 +865,7 @@
      },
      {
       "id": "page9",
-      "name": "page9 · Category",
+      "name": "AdminCategorias/page9 · Category",
       "kind": "screen",
       "file": "page9.jsp",
       "loc": 192,
@@ -874,7 +874,7 @@
      },
      {
       "id": "seu10",
-      "name": "seu10 · Select Parent Category",
+      "name": "AdminCategorias/seu10 · Select Parent Category",
       "kind": "module",
       "file": "WEB-INF/descr/seu10.descr",
       "loc": 13,
@@ -882,7 +882,7 @@
      },
      {
       "id": "seu22",
-      "name": "seu22 · Select Books",
+      "name": "AdminCategorias/seu22 · Select Books",
       "kind": "module",
       "file": "WEB-INF/descr/seu22.descr",
       "loc": 33,
@@ -890,7 +890,7 @@
      },
      {
       "id": "seu57",
-      "name": "seu57 · Select Categories",
+      "name": "AdminCategorias/seu57 · Select Categories",
       "kind": "module",
       "file": "WEB-INF/descr/seu57.descr",
       "loc": 13,
@@ -898,7 +898,7 @@
      },
      {
       "id": "seu7",
-      "name": "seu7 · Select Similar Categories",
+      "name": "AdminCategorias/seu7 · Select Similar Categories",
       "kind": "module",
       "file": "WEB-INF/descr/seu7.descr",
       "loc": 13,
@@ -906,7 +906,7 @@
      },
      {
       "id": "seu9",
-      "name": "seu9 · Select Categories",
+      "name": "AdminCategorias/seu9 · Select Categories",
       "kind": "module",
       "file": "WEB-INF/descr/seu9.descr",
       "loc": 10,
@@ -914,7 +914,7 @@
      },
      {
       "id": "switch6",
-      "name": "switch6 · Category's #Books",
+      "name": "AdminCategorias/switch6 · Category's #Books",
       "kind": "module",
       "file": "WEB-INF/descr/switch6.descr",
       "loc": 27,
@@ -929,7 +929,7 @@
     "children": [
      {
       "id": "WebRatio_Default.error",
-      "name": "WebRatio_Default.error",
+      "name": "Plataforma/WebRatio_Default.error",
       "kind": "screen",
       "file": "WebRatio_Default.error.jsp",
       "loc": 103,
@@ -938,7 +938,7 @@
      },
      {
       "id": "_debug",
-      "name": "_debug",
+      "name": "Plataforma/_debug",
       "kind": "screen",
       "file": "_debug.jsp",
       "loc": 47,
@@ -947,7 +947,7 @@
      },
      {
       "id": "_indexer",
-      "name": "_indexer",
+      "name": "Plataforma/_indexer",
       "kind": "screen",
       "file": "_indexer.jsp",
       "loc": 22,
@@ -955,7 +955,7 @@
      },
      {
       "id": "groovy:computeover18",
-      "name": "computeover18.groovy",
+      "name": "Plataforma/computeover18.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/computeover18.groovy",
       "loc": 34,
@@ -963,7 +963,7 @@
      },
      {
       "id": "groovy:concatenateauthors",
-      "name": "concatenateauthors.groovy",
+      "name": "Plataforma/concatenateauthors.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/concatenateauthors.groovy",
       "loc": 13,
@@ -971,7 +971,7 @@
      },
      {
       "id": "groovy:generateauthors",
-      "name": "generateauthors.groovy",
+      "name": "Plataforma/generateauthors.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/generateauthors.groovy",
       "loc": 42,
@@ -980,7 +980,7 @@
      },
      {
       "id": "groovy:launchSQL",
-      "name": "launchSQL.groovy",
+      "name": "Plataforma/launchSQL.groovy",
       "kind": "module",
       "file": "WEB-INF/descr/groovy/launchSQL.groovy",
       "loc": 21,
@@ -988,7 +988,7 @@
      },
      {
       "id": "iju1",
-      "name": "iju1 · Init Job",
+      "name": "Plataforma/iju1 · Init Job",
       "kind": "module",
       "file": "WEB-INF/descr/iju1.descr",
       "loc": 21,
@@ -996,7 +996,7 @@
      },
      {
       "id": "index",
-      "name": "index",
+      "name": "Plataforma/index",
       "kind": "screen",
       "file": "index.jsp",
       "loc": 6,
@@ -1004,7 +1004,7 @@
      },
      {
       "id": "job:InitDatabase",
-      "name": "Quartz job2 · Init Database",
+      "name": "Plataforma/Quartz job2 · Init Database",
       "kind": "job",
       "file": "WEB-INF/descr/_job.scheduler.xml",
       "loc": 33,
@@ -1012,7 +1012,7 @@
      },
      {
       "id": "job:dockerInit",
-      "name": "docker/InitDatabase.java",
+      "name": "Plataforma/docker/InitDatabase.java",
       "kind": "job",
       "file": "docker/InitDatabase.java",
       "loc": 62,
@@ -1021,7 +1021,7 @@
      },
      {
       "id": "scu2",
-      "name": "scu2 · Create Tables",
+      "name": "Plataforma/scu2 · Create Tables",
       "kind": "module",
       "file": "WEB-INF/descr/scu2.descr",
       "loc": 24,
@@ -1029,7 +1029,7 @@
      },
      {
       "id": "scu3",
-      "name": "scu3 · Insert Data",
+      "name": "Plataforma/scu3 · Insert Data",
       "kind": "module",
       "file": "WEB-INF/descr/scu3.descr",
       "loc": 22,
@@ -1037,7 +1037,7 @@
      },
      {
       "id": "seu13",
-      "name": "seu13 · Select Cart Items",
+      "name": "Plataforma/seu13 · Select Cart Items",
       "kind": "module",
       "file": "WEB-INF/descr/seu13.descr",
       "loc": 8,
@@ -1045,7 +1045,7 @@
      },
      {
       "id": "seu15",
-      "name": "seu15 · Select Cart Items",
+      "name": "Plataforma/seu15 · Select Cart Items",
       "kind": "module",
       "file": "WEB-INF/descr/seu15.descr",
       "loc": 8,
@@ -1053,7 +1053,7 @@
      },
      {
       "id": "seu3",
-      "name": "seu3 · Select Users",
+      "name": "Plataforma/seu3 · Select Users",
       "kind": "module",
       "file": "WEB-INF/descr/seu3.descr",
       "loc": 27,
@@ -1061,7 +1061,7 @@
      },
      {
       "id": "switch1",
-      "name": "switch1 · Has Data",
+      "name": "Plataforma/switch1 · Has Data",
       "kind": "module",
       "file": "WEB-INF/descr/switch1.descr",
       "loc": 25,
@@ -1076,142 +1076,142 @@
     "children": [
      {
       "id": "ds:AUTHOR",
-      "name": "AUTHOR (Derby db5)",
+      "name": "Datos/AUTHOR (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK",
-      "name": "BOOK (Derby db5)",
+      "name": "Datos/BOOK (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_AUTHOR",
-      "name": "BOOK_AUTHOR (Derby db5)",
+      "name": "Datos/BOOK_AUTHOR (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_COMMENTS_VIEW",
-      "name": "BOOK_COMMENTS_VIEW (Derby db5)",
+      "name": "Datos/BOOK_COMMENTS_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_PRICE_VIEW",
-      "name": "BOOK_PRICE_VIEW (Derby db5)",
+      "name": "Datos/BOOK_PRICE_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_RELATED_BOOK",
-      "name": "BOOK_RELATED_BOOK (Derby db5)",
+      "name": "Datos/BOOK_RELATED_BOOK (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_REWIEWS_VIEW",
-      "name": "BOOK_REWIEWS_VIEW (Derby db5)",
+      "name": "Datos/BOOK_REWIEWS_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:BOOK_SAVING_VIEW",
-      "name": "BOOK_SAVING_VIEW (Derby db5)",
+      "name": "Datos/BOOK_SAVING_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:CART",
-      "name": "CART (H2 en memoria)",
+      "name": "Datos/CART (H2 en memoria)",
       "kind": "datastore"
      },
      {
       "id": "ds:CART_ITEM",
-      "name": "CART_ITEM (H2 en memoria)",
+      "name": "Datos/CART_ITEM (H2 en memoria)",
       "kind": "datastore"
      },
      {
       "id": "ds:CART_ITEM_PARTIAL_AMOUNT_VIEW",
-      "name": "CART_ITEM_PARTIAL_AMOUNT_VIEW (H2 en memoria)",
+      "name": "Datos/CART_ITEM_PARTIAL_AMOUNT_VIEW (H2 en memoria)",
       "kind": "datastore"
      },
      {
       "id": "ds:CART_TOTAL_AMOUNT_VIEW",
-      "name": "CART_TOTAL_AMOUNT_VIEW (H2 en memoria)",
+      "name": "Datos/CART_TOTAL_AMOUNT_VIEW (H2 en memoria)",
       "kind": "datastore"
      },
      {
       "id": "ds:CATEGORY",
-      "name": "CATEGORY (Derby db5)",
+      "name": "Datos/CATEGORY (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:CATEGORY_BOOKS_VIEW",
-      "name": "CATEGORY_BOOKS_VIEW (Derby db5)",
+      "name": "Datos/CATEGORY_BOOKS_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:CATEGORY_HAS_PARENT_VIEW",
-      "name": "CATEGORY_HAS_PARENT_VIEW (Derby db5)",
+      "name": "Datos/CATEGORY_HAS_PARENT_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:CATEGORY_RELATED_CATEGORY",
-      "name": "CATEGORY_RELATED_CATEGORY (Derby db5)",
+      "name": "Datos/CATEGORY_RELATED_CATEGORY (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:COMMENT",
-      "name": "COMMENT (Derby db5)",
+      "name": "Datos/COMMENT (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:EDITORIAL_REVIEW",
-      "name": "EDITORIAL_REVIEW (Derby db5)",
+      "name": "Datos/EDITORIAL_REVIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:GROUP",
-      "name": "GROUP (Derby db5)",
+      "name": "Datos/GROUP (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:GROUP_MODULE",
-      "name": "GROUP_MODULE (Derby db5)",
+      "name": "Datos/GROUP_MODULE (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:MODULE",
-      "name": "MODULE (Derby db5)",
+      "name": "Datos/MODULE (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:ORDER",
-      "name": "ORDER (Derby db5)",
+      "name": "Datos/ORDER (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:ORDER_FULL_NAME_VIEW",
-      "name": "ORDER_FULL_NAME_VIEW (Derby db5)",
+      "name": "Datos/ORDER_FULL_NAME_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:ORDER_ITEM",
-      "name": "ORDER_ITEM (Derby db5)",
+      "name": "Datos/ORDER_ITEM (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:ORDER_ITEM_PARTIAL_AMOUNT_VIEW",
-      "name": "ORDER_ITEM_PARTIAL_AMOUNT_VIEW (Derby db5)",
+      "name": "Datos/ORDER_ITEM_PARTIAL_AMOUNT_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:ORDER_TOTAL_AMOUNT_VIEW",
-      "name": "ORDER_TOTAL_AMOUNT_VIEW (Derby db5)",
+      "name": "Datos/ORDER_TOTAL_AMOUNT_VIEW (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:USER",
-      "name": "USER (Derby db5)",
+      "name": "Datos/USER (Derby db5)",
       "kind": "datastore"
      },
      {
       "id": "ds:USER_GROUP",
-      "name": "USER_GROUP (Derby db5)",
+      "name": "Datos/USER_GROUP (Derby db5)",
       "kind": "datastore"
      }
     ]

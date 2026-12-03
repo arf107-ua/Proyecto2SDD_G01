@@ -602,12 +602,20 @@ if os.path.exists(out_path):
     except Exception:
         pass
 
+# Etiqueta de dominio delante del nombre: make_shards.py (extract-rules) filtra por nombre con un único glob,
+# así "Ca[rt]*" selecciona Catalogo/ y Carrito/ (los dos módulos del grupo G01).
+DOMAIN_TAG = {
+    "dom:catalogo": "Catalogo", "dom:carrito": "Carrito", "dom:pedidos": "Pedidos", "dom:feedback": "Feedback",
+    "dom:identidad": "Identidad", "dom:admin_libros": "AdminLibros", "dom:admin_categorias": "AdminCategorias",
+    "dom:plataforma": "Plataforma", "dom:data": "Datos",
+}
 children = []
 for did, dname in DOMAINS + [("dom:data", "Almacenes de datos")]:
     leaves = []
     for n in sorted(nodes.values(), key=lambda x: x["id"]):
         if n["domain"] == did:
             leaf = {k: v for k, v in n.items() if k != "domain"}
+            leaf["name"] = "%s/%s" % (DOMAIN_TAG[did], leaf["name"])
             if n["id"] in prev_desc:
                 leaf["description"] = prev_desc[n["id"]]
             leaves.append(leaf)
